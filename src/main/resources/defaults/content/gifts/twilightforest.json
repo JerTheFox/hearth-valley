@@ -1,0 +1,41 @@
+{
+  "_comment": "What colonists think of The Twilight Forest's items: added after the lists of gifts.json, read only where the mod is installed.",
+  "mod": "twilightforest",
+  "everyone": {
+    "like": [
+      "twilightforest:cooked_venison"
+    ],
+    "dislike": [
+      "twilightforest:raw_meef"
+    ]
+  },
+  "jobs": {
+    "cook": {
+      "like": [
+        "twilightforest:meef_stroganoff"
+      ]
+    },
+    "blacksmith": {
+      "like": [
+        "twilightforest:ironwood_ingot",
+        "twilightforest:knightmetal_ingot"
+      ]
+    }
+  },
+  "characters": {
+    "dreamer": {
+      "like": [
+        "twilightforest:firefly_jar"
+      ]
+    },
+    "curious": {
+      "like": [
+        "twilightforest:magic_map",
+        "twilightforest:torchberries"
+      ]
+    }
+  },
+  "oddLoves": [
+    "twilightforest:cicada_jar"
+  ]
+}

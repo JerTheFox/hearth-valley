@@ -1,0 +1,61 @@
+{
+  "_comment": "What colonists think of Immersive Engineering's items: added after the lists of gifts.json, read only where the mod is installed.",
+  "mod": "immersiveengineering",
+  "everyone": {
+    "neutral": [
+      "immersiveengineering:hemp_fiber"
+    ],
+    "dislike": [
+      "immersiveengineering:creosote_bucket"
+    ]
+  },
+  "jobs": {
+    "blacksmith": {
+      "love": [
+        "immersiveengineering:ingot_steel"
+      ],
+      "like": [
+        "immersiveengineering:plate_steel"
+      ]
+    },
+    "mechanic": {
+      "love": [
+        "immersiveengineering:component_electronic"
+      ],
+      "like": [
+        "immersiveengineering:hammer",
+        "immersiveengineering:toolbox"
+      ],
+      "neutral": [
+        "immersiveengineering:connector_lv"
+      ]
+    },
+    "miner": {
+      "like": [
+        "immersiveengineering:survey_tools"
+      ]
+    },
+    "farmer": {
+      "like": [
+        "immersiveengineering:fertilizer"
+      ]
+    },
+    "researcher": {
+      "like": [
+        "immersiveengineering:manual"
+      ]
+    }
+  },
+  "characters": {
+    "thinker": {
+      "like": [
+        "immersiveengineering:blueprint"
+      ]
+    },
+    "worrier": {
+      "like": [
+        "immersiveengineering:earmuffs"
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "hearthvalley:learn_taste",
+  "display": {
+    "icon": {
+      "id": "minecraft:emerald"
+    },
+    "title": {
+      "translate": "advancements.hearthvalley.loved_gift.title"
+    },
+    "description": {
+      "translate": "advancements.hearthvalley.loved_gift.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

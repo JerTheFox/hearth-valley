@@ -1,0 +1,196 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+    id 'idea'
+}
+
+tasks.named('wrapper', Wrapper).configure {
+    distributionType = Wrapper.DistributionType.BIN
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'LDTTeam'
+        url = 'https://ldtteam.jfrog.io/ldtteam/modding/'
+        content { includeGroup 'com.ldtteam' }
+    }
+}
+
+// Dev-only code for live runs in a real world: only the live run script loads it (liveRunFiles below), never the built jar.
+sourceSets {
+    dev {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+
+configurations {
+    devImplementation.extendsFrom implementation
+}
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    runs {
+        client {
+            client()
+        }
+
+        server {
+            server()
+            programArgument '--nogui'
+            // Its own folder, so the server doesn't share the world and settings with runClient.
+            gameDirectory = project.file('run-server')
+        }
+
+        configureEach {
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+    }
+
+    addModdingDependenciesTo(sourceSets.dev)
+
+    mods {
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+
+    // Tests can use Minecraft and MineColonies classes, with stand-ins (Mockito) for colonists and colonies.
+    unitTest {
+        enable()
+        testedMod = mods."${mod_id}"
+    }
+}
+
+// localRuntime: mods needed only to run the dev environment; they do not
+// become dependencies of the built jar.
+configurations {
+    runtimeClasspath.extendsFrom localRuntime
+    testRuntimeClasspath.extendsFrom localRuntime
+}
+
+dependencies {
+    // Transitive dependencies are off: ldtteam POMs pull in older Structurize
+    // and BlockUI, JEI and build tooling. The set is declared explicitly.
+    implementation("com.ldtteam:minecolonies:${minecolonies_version}") { transitive = false }
+    // MineColonies' settings and its window's interactions name classes of these. MineColonies itself brings them into the game.
+    compileOnly("com.ldtteam:blockui:${blockui_version}") { transitive = false }
+    compileOnly("com.ldtteam:structurize:${structurize_version}") { transitive = false }
+    localRuntime("com.ldtteam:structurize:${structurize_version}") { transitive = false }
+    localRuntime("com.ldtteam:blockui:${blockui_version}") { transitive = false }
+    localRuntime("com.ldtteam:domum-ornamentum:${domum_ornamentum_version}:main") { transitive = false }
+    // Dev code implements MineColonies interactions, whose signatures use BlockUI and ldtteam network types.
+    devCompileOnly("com.ldtteam:blockui:${blockui_version}") { transitive = false }
+    devCompileOnly("com.ldtteam:structurize:${structurize_version}") { transitive = false }
+
+    testImplementation platform("org.junit:junit-bom:${junit_version}")
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testImplementation 'org.junit.platform:junit-platform-launcher'
+    testImplementation 'org.mockito:mockito-core:5.14.2'
+}
+
+tasks.named('test', Test) {
+    // Scenario tests hold Minecraft, MineColonies and many mocks at once.
+    maxHeapSize = '2g'
+    // LangTest looks in the code for the keys it uses; the tests themselves run in a folder of their own.
+    systemProperty 'hearthvalley.source', file('src/main')
+    // OwnGameFolder keeps the processes out of each other's files.
+    if (project.hasProperty('withSlow')) {
+        // Long simulations run only on purpose: ./gradlew test -PwithSlow --tests '<class>'. A separate Test task lacks the game's launch files.
+        // Each has a process of its own: what one leaves behind in the game would change the numbers of the next.
+        maxParallelForks = 8
+        forkEvery = 1
+        // The same dice in every run (Stage), so what a change does to the numbers can be told from luck.
+        systemProperty 'hearthvalley.seed', '1'
+        var sources = file('src/test/java')
+        fileTree(sources).filter { it.text.contains('@Tag("slow")') }.each {
+            include sources.toPath().relativize(it.toPath()).toString().replace('\\', '/').replace('.java', '.class')
+        }
+        useJUnitPlatform { includeTags 'slow' }
+    } else {
+        // Each process loads the game anew, so more of them win nothing; they end before the JVM's second compiler pays off.
+        maxParallelForks = 4
+        jvmArgs '-XX:TieredStopAtLevel=1'
+        useJUnitPlatform { excludeTags 'slow' }
+    }
+}
+
+// ./gradlew build -Ppublic makes the jar to publish, without /hvdebug: CurseForge wants no debug commands in released files.
+tasks.named('jar', Jar) {
+    from('LICENSE') { into 'META-INF' }
+    if (project.hasProperty('public')) {
+        exclude 'me/bytefox/hearthvalley/debug/**'
+    } else {
+        archiveClassifier = 'debug'
+    }
+}
+
+// What a live run starts the games with. The script runs them itself, not Gradle: each run has its own folder, ports and
+// copy of the classes, and several can go at once.
+tasks.register('liveRunFiles') {
+    dependsOn 'prepareClientRun', 'prepareServerRun', 'downloadAssets', 'classes', 'devClasses'
+    var java = javaToolchains.launcherFor(project.java.toolchain).map { it.executablePath.asFile.path }
+    var client = files(provider { tasks.named('runClient').get().classpathProvider })
+    var server = files(provider { tasks.named('runServer').get().classpathProvider })
+    var mod = files(sourceSets.main.output, sourceSets.dev.output)
+    var moddev = layout.buildDirectory.dir('moddev').get().asFile
+    var file = new File(moddev, 'liveRun.json')
+    inputs.files(client, server, mod)
+    outputs.file(file)
+    doLast {
+        var made = [java: java.get(), classpath: [client: client.files*.path, server: server.files*.path], mod: mod.files*.path]
+        ['client', 'server'].each { side ->
+            ['VmArgs', 'ProgramArgs'].each { made[side + it] = new File(moddev, side + 'Run' + it + '.txt').path }
+        }
+        file.setText(groovy.json.JsonOutput.toJson(made), 'UTF-8')
+    }
+}
+
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            minecolonies_version   : minecolonies_version,
+            minecolonies_range     : minecolonies_range,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from "src/main/templates"
+    into "build/generated/sources/modMetadata"
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
+}

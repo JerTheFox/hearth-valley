@@ -1,0 +1,23 @@
+{
+    bonds: {
+        "1@minecraft/overworld:12:00000000-0000-0000-0000-000000000001": {
+            contact: 9L,
+            hurt: -1L,
+            missed: 0,
+            praised: -1L,
+            rapport: 100,
+            reached: 8,
+            talked: 9L
+        },
+        "1@minecraft/overworld:3:00000000-0000-0000-0000-000000000001": {
+            contact: 0L,
+            hurt: -1L,
+            missed: 0,
+            praised: -1L,
+            rapport: 29,
+            reached: 5,
+            talked: -1L
+        }
+    },
+    formatVersion: 2
+}

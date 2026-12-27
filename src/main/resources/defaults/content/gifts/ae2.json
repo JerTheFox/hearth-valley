@@ -1,0 +1,21 @@
+{
+  "_comment": "What colonists think of Applied Energistics 2's items: added after the lists of gifts.json, read only where the mod is installed.",
+  "mod": "ae2",
+  "everyone": {
+    "neutral": [
+      "ae2:silicon"
+    ]
+  },
+  "jobs": {
+    "miner": {
+      "like": [
+        "ae2:certus_quartz_crystal"
+      ]
+    },
+    "quarrier": {
+      "neutral": [
+        "ae2:sky_stone_block"
+      ]
+    }
+  }
+}

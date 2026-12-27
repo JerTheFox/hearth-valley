@@ -1,0 +1,26 @@
+{
+  "branch": "hearthvalley:community",
+  "costs": [
+    {
+      "count": 4,
+      "item": "minecolonies:mint_tea"
+    }
+  ],
+  "effects": [
+    {
+      "id": "hearthvalley:effects/get_togethers",
+      "level": 1
+    }
+  ],
+  "icon": "minecolonies:mint_tea",
+  "requirements": [
+    {
+      "type": "minecolonies:building",
+      "building": "minecolonies:tavern",
+      "level": 2
+    }
+  ],
+  "researchLevel": 1,
+  "sortOrder": 1,
+  "subtitle": "com.hearthvalley.research.community.get_togethers.subtitle"
+}

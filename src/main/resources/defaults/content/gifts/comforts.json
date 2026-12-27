@@ -1,0 +1,21 @@
+{
+  "_comment": "What colonists think of Comforts's items: added after the lists of gifts.json, read only where the mod is installed.",
+  "mod": "comforts",
+  "characters": {
+    "idler": {
+      "love": [
+        "comforts:hammock_white"
+      ]
+    },
+    "workhorse": {
+      "dislike": [
+        "comforts:hammock_white"
+      ]
+    },
+    "veteran": {
+      "like": [
+        "comforts:sleeping_bag_brown"
+      ]
+    }
+  }
+}

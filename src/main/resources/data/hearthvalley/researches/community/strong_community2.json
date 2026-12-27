@@ -1,0 +1,35 @@
+{
+  "branch": "hearthvalley:community",
+  "costs": [
+    {
+      "count": 1,
+      "item": "minecolonies:colony_banner"
+    },
+    {
+      "count": 4,
+      "item": "minecolonies:cheese_pizza"
+    },
+    {
+      "count": 2,
+      "item": "minecolonies:steak_dinner"
+    }
+  ],
+  "effects": [
+    {
+      "id": "hearthvalley:effects/strong_community",
+      "level": 2
+    }
+  ],
+  "icon": "minecolonies:colony_banner",
+  "parentResearch": "hearthvalley:community/strong_community",
+  "requirements": [
+    {
+      "type": "minecolonies:single-building",
+      "building": "minecolonies:townhall",
+      "level": 4
+    }
+  ],
+  "researchLevel": 3,
+  "sortOrder": 1,
+  "subtitle": "com.hearthvalley.research.community.strong_community2.subtitle"
+}

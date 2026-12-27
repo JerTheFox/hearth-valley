@@ -1,0 +1,6 @@
+{
+    formatVersion: 2,
+    pairs: {
+        "1@minecraft/overworld:3:12": 12
+    }
+}

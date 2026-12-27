@@ -1,0 +1,9 @@
+{
+    day: 9L,
+    done: {
+        "1@minecraft/overworld:1:00000000-0000-0000-0000-000000000001|likes": 1,
+        "1@minecraft/overworld:2:00000000-0000-0000-0000-000000000001|likes": 1,
+        "2@minecraft/the_nether:1:00000000-0000-0000-0000-000000000001|likes": 1
+    },
+    formatVersion: 1
+}

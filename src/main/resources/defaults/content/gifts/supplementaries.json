@@ -1,0 +1,98 @@
+{
+  "_comment": "What colonists think of Supplementaries's items: added after the lists of gifts.json, read only where the mod is installed.",
+  "mod": "supplementaries",
+  "everyone": {
+    "like": [
+      "supplementaries:pancake",
+      "supplementaries:candy"
+    ],
+    "neutral": [
+      "supplementaries:jar"
+    ]
+  },
+  "oddLoves": [
+    "supplementaries:globe",
+    "supplementaries:hourglass",
+    "supplementaries:bubble_blower"
+  ],
+  "jobs": {
+    "planter": {
+      "like": [
+        "supplementaries:flax_seeds"
+      ]
+    },
+    "deliveryman": {
+      "like": [
+        "supplementaries:sack"
+      ],
+      "love": [
+        "supplementaries:lunch_basket"
+      ]
+    },
+    "researcher": {
+      "like": [
+        "supplementaries:globe",
+        "supplementaries:antique_ink"
+      ]
+    },
+    "teacher": {
+      "like": [
+        "supplementaries:blackboard"
+      ]
+    },
+    "healer": {
+      "like": [
+        "supplementaries:soap"
+      ]
+    },
+    "florist": {
+      "like": [
+        "supplementaries:flower_box",
+        "supplementaries:planter"
+      ]
+    },
+    "cowboy": {
+      "like": [
+        "supplementaries:fodder"
+      ]
+    },
+    "swineherder": {
+      "like": [
+        "supplementaries:fodder"
+      ]
+    },
+    "chickenherder": {
+      "like": [
+        "supplementaries:fodder"
+      ]
+    }
+  },
+  "characters": {
+    "chatterbox": {
+      "like": [
+        "supplementaries:confetti_popper"
+      ]
+    },
+    "joker": {
+      "like": [
+        "supplementaries:confetti_popper",
+        "supplementaries:bubble_blower"
+      ]
+    },
+    "curious": {
+      "like": [
+        "supplementaries:altimeter"
+      ]
+    },
+    "worrier": {
+      "dislike": [
+        "supplementaries:bomb"
+      ]
+    },
+    "child": {
+      "like": [
+        "supplementaries:candy"
+      ]
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "_comment": "What colonists think of Aquaculture 2's items: added after the lists of gifts.json, read only where the mod is installed.",
+  "mod": "aquaculture",
+  "everyone": {
+    "like": [
+      "aquaculture:sushi"
+    ],
+    "dislike": [
+      "aquaculture:algae"
+    ],
+    "hate": [
+      "aquaculture:leech"
+    ]
+  },
+  "jobs": {
+    "fisherman": {
+      "love": [
+        "aquaculture:iron_fishing_rod",
+        "aquaculture:tackle_box"
+      ],
+      "like": [
+        "aquaculture:worm",
+        "aquaculture:iron_hook",
+        "aquaculture:fish_fillet_cooked"
+      ],
+      "neutral": [
+        "aquaculture:fishing_line"
+      ],
+      "dislike": [
+        "aquaculture:fish_bones"
+      ]
+    }
+  },
+  "oddLoves": [
+    "aquaculture:message_in_a_bottle"
+  ]
+}

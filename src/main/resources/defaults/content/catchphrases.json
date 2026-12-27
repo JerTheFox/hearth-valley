@@ -1,0 +1,644 @@
+{
+  "chance": 0.05,
+  "phraseCooldownDays": 7,
+  "replyChance": 0.6,
+  "heardChance": 0.25,
+  "languages": {
+    "ru_ru": {
+      "any": [
+        {
+          "line": "Как же я ненавижу порталы."
+        },
+        {
+          "line": "Сыграем в гвинт?"
+        },
+        {
+          "line": "Плотва опять на крыше."
+        },
+        {
+          "line": "Раньше и меня тянуло на приключения, а потом стрела в колено."
+        },
+        {
+          "line": "Стой, преступное отребье! Ты нарушил закон!"
+        },
+        {
+          "line": "Фус Ро Да!"
+        },
+        {
+          "line": "За Орду!",
+          "reply": "За Альянс!"
+        },
+        {
+          "line": "Вы не готовы!"
+        },
+        {
+          "line": "Мргл-мргл!"
+        },
+        {
+          "line": "Локтар огар!"
+        },
+        {
+          "line": "Чики-брики и в дамки!"
+        },
+        {
+          "line": "Война… война никогда не меняется."
+        },
+        {
+          "line": "Моя пре-е-елесть."
+        },
+        {
+          "line": "Это не та курица, которую ты ищешь."
+        },
+        {
+          "line": "Ты волшебник, {neighbour}.",
+          "reply": "Я — кто?"
+        },
+        {
+          "line": "Вингардиум Левиоса-а-а!",
+          "reply": "Леви-О-са, а не Левио-СА."
+        },
+        {
+          "line": "Добби свободен!"
+        },
+        {
+          "line": "А вот и наша новая знаменитость."
+        },
+        {
+          "line": "Ланнистеры всегда платят свои долги."
+        },
+        {
+          "line": "Ты ничего не знаешь, {neighbour}."
+        },
+        {
+          "line": "Огры как лук.",
+          "reply": "Воняют?"
+        },
+        {
+          "line": "Мы уже приехали?",
+          "reply": "Нет."
+        },
+        {
+          "line": "Я огурчик Ри-и-ик!"
+        },
+        {
+          "line": "Для чего я создан?",
+          "reply": "Ты передаёшь масло."
+        },
+        {
+          "line": "Я мистер Мисикс, посмотрите на меня!"
+        },
+        {
+          "line": "Не отступать — вот мой путь ниндзя!"
+        },
+        {
+          "line": "Сила юности пылает!"
+        },
+        {
+          "line": "Как всё муторно."
+        },
+        {
+          "line": "КОШКИ. КОШКИ — ЭТО ХОРОШО."
+        },
+        {
+          "line": "Шанс один на миллион выпадает в девяти случаях из десяти."
+        },
+        {
+          "line": "Дорогие сапоги служат десять лет, дешёвые — сезон."
+        },
+        {
+          "line": "Счастье для всех, даром, и пусть никто не уйдёт обиженный!"
+        },
+        {
+          "line": "Трудно быть богом."
+        },
+        {
+          "line": "Будете у нас на Колыме — милости просим.",
+          "reply": "Нет уж, лучше вы к нам."
+        },
+        {
+          "line": "Кто ж его посадит? Он же памятник!"
+        },
+        {
+          "line": "Надо, {neighbour}, надо."
+        },
+        {
+          "line": "Птичку жалко!"
+        },
+        {
+          "line": "Лёд тронулся, господа присяжные заседатели!"
+        },
+        {
+          "line": "Бамбарбия! Киргуду!",
+          "reply": "Если откажешься, тебя зарежут."
+        },
+        {
+          "line": "Абырвалг!"
+        },
+        {
+          "line": "Это неправильные пчёлы, и мёд у них неправильный."
+        },
+        {
+          "line": "Спокойствие, только спокойствие."
+        },
+        {
+          "line": "Неправильно ты, {neighbour}, бутерброд ешь."
+        },
+        {
+          "line": "Восток — дело тонкое."
+        },
+        {
+          "line": "Я художник, я так вижу."
+        },
+        {
+          "line": "Вам шашечки или ехать?"
+        },
+        {
+          "line": "Вот это поворот!"
+        },
+        {
+          "line": "Это фиаско, братан."
+        },
+        {
+          "line": "Я в своём познании настолько преисполнился…"
+        },
+        {
+          "line": "Галя, у нас отмена!"
+        },
+        {
+          "line": "А что, так можно было?"
+        },
+        {
+          "line": "Совпадение? Не думаю."
+        },
+        {
+          "line": "Это Спарта!"
+        },
+        {
+          "line": "Я вернусь."
+        }
+      ],
+      "sick": [
+        {
+          "line": "Хьюстон, у нас проблемы."
+        },
+        {
+          "line": "Вабба-лабба-дуб-дуб!"
+        },
+        {
+          "line": "Существовать — это больно!"
+        },
+        {
+          "line": "Шеф, всё пропало!"
+        }
+      ],
+      "hungry": [
+        {
+          "line": "Кто-то украл мой сладкий рулет!"
+        },
+        {
+          "line": "Маловато будет!"
+        },
+        {
+          "line": "Огласите весь список, пожалуйста."
+        }
+      ],
+      "homeless": [
+        {
+          "line": "Ключ от квартиры, где деньги лежат."
+        },
+        {
+          "line": "Не лезь в моё болото!"
+        }
+      ],
+      "cold": [
+        {
+          "line": "Ты кто такой? Давай, до свидания!"
+        },
+        {
+          "line": "Чего надобно?"
+        },
+        {
+          "line": "Меня терзают смутные сомнения."
+        },
+        {
+          "line": "Тебя посадят, а ты не воруй."
+        },
+        {
+          "line": "Пасть порву, моргалы выколю!"
+        },
+        {
+          "line": "Ты не пройдёшь!"
+        },
+        {
+          "line": "Хотели как лучше, а получилось как всегда."
+        },
+        {
+          "line": "Ребята, давайте жить дружно!"
+        }
+      ],
+      "friend": [
+        {
+          "line": "{neighbour}, после стольких лет?",
+          "reply": "Всегда."
+        },
+        {
+          "line": "Ну ты это… заходи, если что."
+        },
+        {
+          "line": "Да пребудет с тобой Сила."
+        },
+        {
+          "line": "Удачной охоты, сталкер."
+        },
+        {
+          "line": "Кто молодец? Я молодец!"
+        },
+        {
+          "line": "Улыбаемся и машем."
+        },
+        {
+          "line": "Сто очков Гриффиндору!"
+        }
+      ],
+      "rain": [
+        {
+          "line": "Ветер воет…"
+        },
+        {
+          "line": "Ты туда не ходи, ты сюда ходи, а то снег башка попадёт."
+        },
+        {
+          "line": "Зима близко."
+        },
+        {
+          "line": "Слабоумие и отвага!"
+        }
+      ],
+      "morning": [
+        {
+          "line": "Понедельник начинается в субботу."
+        },
+        {
+          "line": "Опять работа?"
+        },
+        {
+          "line": "Цигель, цигель, ай-лю-лю."
+        },
+        {
+          "line": "Работа-работа."
+        },
+        {
+          "line": "Лирой Дженкинс!"
+        },
+        {
+          "line": "Ещё одно поселение нуждается в нашей помощи."
+        },
+        {
+          "line": "Я стану Хокаге, даттебайо!"
+        }
+      ],
+      "day": [
+        {
+          "line": "Нам нужно больше золота."
+        },
+        {
+          "line": "Главное правило: никогда не копай прямо вниз."
+        },
+        {
+          "line": "Где мои алмазы?"
+        },
+        {
+          "line": "Акцио, кирка!"
+        },
+        {
+          "line": "Таможня даёт добро."
+        },
+        {
+          "line": "Техника теневого клонирования!"
+        },
+        {
+          "line": "Глубина, глубина, я не твой."
+        }
+      ],
+      "evening": [
+        {
+          "line": "Я требую продолжения банкета!"
+        },
+        {
+          "line": "Дело на двадцать минут: зашли и вышли."
+        },
+        {
+          "line": "Красота-то какая! Лепота!"
+        },
+        {
+          "line": "Щас спою!"
+        },
+        {
+          "line": "Нельзя просто так взять и уйти с работы пораньше."
+        },
+        {
+          "line": "Жить, как говорится, хорошо.",
+          "reply": "А хорошо жить — ещё лучше."
+        }
+      ],
+      "night": [
+        {
+          "line": "Медальон дрожит."
+        },
+        {
+          "line": "Зима близко."
+        },
+        {
+          "line": "Торжественно клянусь, что замышляю только шалость."
+        },
+        {
+          "line": "Тролль! В подземелье! Я подумал, вам следует знать."
+        },
+        {
+          "line": "Держи дверь!",
+          "reply": "Ходор."
+        },
+        {
+          "line": "НЕТ НИКАКОЙ СПРАВЕДЛИВОСТИ. ЕСТЬ ТОЛЬКО Я."
+        }
+      ],
+      "heard": [
+        "Знакомая песня.",
+        "Опять двадцать пять.",
+        "Ну-ну.",
+        "Слышали уже.",
+        "Каждый день одно и то же.",
+        "Началось.",
+        "Зараза!",
+        "Д'оу!",
+        "Ха-ха!",
+        "Позор!",
+        "Хм-м-м."
+      ]
+    },
+    "en_us": {
+      "any": [
+        {
+          "line": "Damn, I hate portals."
+        },
+        {
+          "line": "Fancy a round of Gwent?"
+        },
+        {
+          "line": "Roach is on the roof again."
+        },
+        {
+          "line": "I used to be an adventurer like you, then I took an arrow in the knee."
+        },
+        {
+          "line": "Stop right there, criminal scum!"
+        },
+        {
+          "line": "Fus Ro Dah!"
+        },
+        {
+          "line": "For the Horde!",
+          "reply": "For the Alliance!"
+        },
+        {
+          "line": "You are not prepared!"
+        },
+        {
+          "line": "Mrglglgl!"
+        },
+        {
+          "line": "Stay a while and listen."
+        },
+        {
+          "line": "It's dangerous to go alone!"
+        },
+        {
+          "line": "Hey, listen!"
+        },
+        {
+          "line": "Get over here!"
+        },
+        {
+          "line": "Do a barrel roll!"
+        },
+        {
+          "line": "The cake is a lie."
+        },
+        {
+          "line": "War. War never changes."
+        },
+        {
+          "line": "My precious."
+        },
+        {
+          "line": "These aren't the chickens you're looking for."
+        },
+        {
+          "line": "You're a wizard, {neighbour}.",
+          "reply": "I'm a what?"
+        },
+        {
+          "line": "Wingardium Leviosa!",
+          "reply": "It's Levi-O-sa, not Levio-SA."
+        },
+        {
+          "line": "Dobby is free!"
+        },
+        {
+          "line": "Ah, our new celebrity."
+        },
+        {
+          "line": "A Lannister always pays his debts."
+        },
+        {
+          "line": "You know nothing, {neighbour}."
+        },
+        {
+          "line": "Ogres are like onions.",
+          "reply": "They stink?"
+        },
+        {
+          "line": "Are we there yet?",
+          "reply": "No."
+        },
+        {
+          "line": "To infinity and beyond!"
+        },
+        {
+          "line": "I'm Pickle Rick!"
+        },
+        {
+          "line": "What is my purpose?",
+          "reply": "You pass butter."
+        },
+        {
+          "line": "I'm Mr. Meeseeks, look at me!"
+        },
+        {
+          "line": "Not giving up, that's my ninja way!"
+        },
+        {
+          "line": "The power of youth!"
+        },
+        {
+          "line": "What a drag."
+        },
+        {
+          "line": "CATS. CATS ARE NICE."
+        },
+        {
+          "line": "Million-to-one chances crop up nine times out of ten."
+        },
+        {
+          "line": "A good pair of boots lasts ten years. A cheap pair, a season."
+        },
+        {
+          "line": "I'll be back."
+        },
+        {
+          "line": "This is Sparta!"
+        },
+        {
+          "line": "Hasta la vista, baby."
+        },
+        {
+          "line": "Elementary, my dear Watson."
+        },
+        {
+          "line": "I'm the king of the world!"
+        },
+        {
+          "line": "Here's Johnny!"
+        },
+        {
+          "line": "Why so serious?"
+        }
+      ],
+      "sick": [
+        {
+          "line": "Houston, we have a problem."
+        },
+        {
+          "line": "Wubba lubba dub dub!"
+        },
+        {
+          "line": "Existence is pain!"
+        }
+      ],
+      "hungry": [
+        {
+          "line": "Someone stole my sweetroll!"
+        }
+      ],
+      "homeless": [
+        {
+          "line": "Get out of my swamp!"
+        }
+      ],
+      "cold": [
+        {
+          "line": "You shall not pass!"
+        }
+      ],
+      "friend": [
+        {
+          "line": "{neighbour}, after all this time?",
+          "reply": "Always."
+        },
+        {
+          "line": "May the Force be with you."
+        },
+        {
+          "line": "Good hunting, stalker."
+        },
+        {
+          "line": "Smile and wave, boys."
+        },
+        {
+          "line": "A hundred points to Gryffindor!"
+        }
+      ],
+      "rain": [
+        {
+          "line": "Wind's howling."
+        },
+        {
+          "line": "Winter is coming."
+        }
+      ],
+      "morning": [
+        {
+          "line": "Work, work."
+        },
+        {
+          "line": "More work?"
+        },
+        {
+          "line": "Leeroy Jenkins!"
+        },
+        {
+          "line": "Another settlement needs our help."
+        },
+        {
+          "line": "I'm going to be Hokage, believe it!"
+        }
+      ],
+      "day": [
+        {
+          "line": "We require more gold."
+        },
+        {
+          "line": "Never dig straight down."
+        },
+        {
+          "line": "Where are my diamonds?"
+        },
+        {
+          "line": "Accio pickaxe!"
+        },
+        {
+          "line": "Shadow Clone Jutsu!"
+        }
+      ],
+      "evening": [
+        {
+          "line": "One does not simply leave work early."
+        },
+        {
+          "line": "In and out, twenty-minute adventure."
+        }
+      ],
+      "night": [
+        {
+          "line": "Medallion's humming."
+        },
+        {
+          "line": "Winter is coming."
+        },
+        {
+          "line": "I solemnly swear that I am up to no good."
+        },
+        {
+          "line": "Troll in the dungeon! Thought you ought to know."
+        },
+        {
+          "line": "Hold the door!",
+          "reply": "Hodor."
+        },
+        {
+          "line": "THERE IS NO JUSTICE. THERE IS JUST ME."
+        }
+      ],
+      "heard": [
+        "Heard that one before.",
+        "Here we go again.",
+        "Sure, sure.",
+        "Every single day.",
+        "And off we go.",
+        "Not this again.",
+        "D'oh!",
+        "Hmm."
+      ]
+    }
+  }
+}

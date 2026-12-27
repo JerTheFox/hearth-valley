@@ -1,0 +1,94 @@
+{
+    births: {
+        "1@minecraft/overworld:12": 2,
+        "1@minecraft/overworld:3": 2
+    },
+    colonies: {
+        "1@minecraft/overworld": {
+            candles: [],
+            chronicle: [],
+            countedOn: 0L,
+            day: 2,
+            departed: [
+                {
+                    born: -1,
+                    candle: 0b,
+                    citizen: "",
+                    close: [],
+                    day: -1,
+                    id: [I; -1381489357, -621983101, -1929446360, 1795423637],
+                    job: "",
+                    name: "Rowan Hale",
+                    visited: -1,
+                    visitors: []
+                },
+                {
+                    born: 2,
+                    candle: 0b,
+                    citizen: "",
+                    close: [
+                        {
+                            barely: 0b,
+                            citizen: "1@minecraft/overworld:12"
+                        },
+                        {
+                            barely: 0b,
+                            citizen: "1@minecraft/overworld:3"
+                        },
+                        {
+                            barely: 1b,
+                            citizen: "1@minecraft/overworld:1"
+                        }
+                    ],
+                    day: 2,
+                    id: [I; -727966485, 856837053, -1912082544, 1395461471],
+                    job: "",
+                    name: "Ann Abbott",
+                    visited: -1,
+                    visitors: []
+                }
+            ],
+            died: 1b,
+            honors: {
+                fair: [
+                    {
+                        citizen: "1@minecraft/overworld:12",
+                        day: 2,
+                        days: 48
+                    }
+                ],
+                tournament: []
+            },
+            last: {
+                arrived: 0,
+                birthdays: 0,
+                born: 0,
+                died: 0,
+                holidays: 0
+            },
+            near: 0L,
+            nearOn: -1L,
+            spent: [],
+            year: {
+                arrived: 0,
+                birthdays: 3,
+                born: 0,
+                died: 3,
+                holidays: 0
+            },
+            yearOf: 1
+        }
+    },
+    formatVersion: 3,
+    greeted: {
+        "1@minecraft/overworld:12:00000000-0000-0000-0000-000000000001": 1
+    },
+    known: [
+        "1@minecraft/overworld:12:00000000-0000-0000-0000-000000000001"
+    ],
+    wished: {
+        "1@minecraft/overworld:00000000-0000-0000-0000-000000000001": {
+            year1: 1
+        }
+    }
+}

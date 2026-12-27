@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PSP",
+    "PRP",
+    "PGP"
+  ],
+  "key": {
+    "P": {"item": "minecraft:paper"},
+    "S": {"item": "minecraft:string"},
+    "R": {"item": "minecraft:red_dye"},
+    "G": {"item": "minecraft:gunpowder"}
+  },
+  "result": {
+    "count": 1,
+    "id": "hearthvalley:present_box"
+  }
+}

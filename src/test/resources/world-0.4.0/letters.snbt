@@ -1,0 +1,33 @@
+{
+    formatVersion: 1,
+    next: 3,
+    players: {
+        00000000-0000-0000-0000-000000000001: [
+            {
+                author: "Tom Abbott",
+                colony: 1,
+                day: 2,
+                holiday: "",
+                id: 1,
+                key: "hearthvalley.line.letter.gift_special.optimist.1",
+                present: '{count:1,id:"minecraft:fishing_rod"}',
+                read: 0b,
+                taken: 0b
+            },
+            {
+                author: "Mia Kerr",
+                colony: 2,
+                day: 0,
+                holiday: "",
+                id: 2,
+                key: "hearthvalley.line.letter.note.optimist.1",
+                present: "",
+                read: 0b,
+                taken: 1b
+            }
+        ]
+    },
+    special: {
+        00000000-0000-0000-0000-000000000001: 2
+    }
+}

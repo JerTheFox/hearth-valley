@@ -1,0 +1,27 @@
+{
+    cohesion: {
+        "1@minecraft/overworld": 57,
+        "2@minecraft/the_nether": 42
+    },
+    colonies: {
+        "1@minecraft/overworld": 1L,
+        "2@minecraft/the_nether": 1L
+    },
+    formatVersion: 2,
+    lonelyNews: {},
+    seen: {
+        "1@minecraft/overworld:1": 1L,
+        "1@minecraft/overworld:2": 1L,
+        "1@minecraft/overworld:3": 1L,
+        "2@minecraft/the_nether:1": 1L,
+        "2@minecraft/the_nether:2": 1L
+    },
+    talks: {
+        "1@minecraft/overworld": [
+            [I; 1, 2]
+        ],
+        "2@minecraft/the_nether": [
+            [I; 1]
+        ]
+    }
+}

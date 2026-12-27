@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "lit=false": { "model": "minecraft:block/candle_one_candle" },
+    "lit=true": { "model": "minecraft:block/candle_one_candle_lit" }
+  }
+}

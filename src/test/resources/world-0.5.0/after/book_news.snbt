@@ -1,0 +1,15 @@
+{
+    formatVersion: 2,
+    unseen: {
+        "1@minecraft/overworld:12:00000000-0000-0000-0000-000000000001": [
+            "#level",
+            "minecraft:cake",
+            "minecraft:cooked_salmon",
+            "minecraft:pufferfish",
+            "minecraft:sunflower"
+        ],
+        "1@minecraft/overworld:3:00000000-0000-0000-0000-000000000001": [
+            "#level"
+        ]
+    }
+}

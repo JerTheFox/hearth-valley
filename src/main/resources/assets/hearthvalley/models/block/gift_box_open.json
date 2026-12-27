@@ -1,0 +1,150 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "hearthvalley:block/gift_box_particle",
+    "box": "hearthvalley:block/gift_box"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        6,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.25,
+            6,
+            2.75,
+            7.5
+          ],
+          "texture": "#box"
+        },
+        "east": {
+          "uv": [
+            3,
+            6,
+            5.5,
+            7.5
+          ],
+          "texture": "#box"
+        },
+        "south": {
+          "uv": [
+            5.75,
+            6,
+            8.25,
+            7.5
+          ],
+          "texture": "#box"
+        },
+        "west": {
+          "uv": [
+            8.5,
+            6,
+            11,
+            7.5
+          ],
+          "texture": "#box"
+        },
+        "up": {
+          "uv": [
+            6.75,
+            7.75,
+            9.25,
+            10.25
+          ],
+          "texture": "#box"
+        },
+        "down": {
+          "uv": [
+            9.5,
+            7.75,
+            12,
+            10.25
+          ],
+          "texture": "#box"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        0,
+        13
+      ],
+      "to": [
+        14,
+        12,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            7.75,
+            6.5,
+            10.75
+          ],
+          "texture": "#box",
+          "rotation": 180
+        },
+        "east": {
+          "uv": [
+            3.5,
+            11.25,
+            6.5,
+            11.75
+          ],
+          "texture": "#box",
+          "rotation": 270
+        },
+        "south": {
+          "uv": [
+            0.25,
+            7.75,
+            3.25,
+            10.75
+          ],
+          "texture": "#box"
+        },
+        "west": {
+          "uv": [
+            10,
+            11.25,
+            13,
+            11.75
+          ],
+          "texture": "#box",
+          "rotation": 90
+        },
+        "up": {
+          "uv": [
+            0.25,
+            11.25,
+            3.25,
+            11.75
+          ],
+          "texture": "#box",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [
+            6.75,
+            11.25,
+            9.75,
+            11.75
+          ],
+          "texture": "#box"
+        }
+      }
+    }
+  ]
+}

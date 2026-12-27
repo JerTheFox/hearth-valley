@@ -1,0 +1,51 @@
+{
+    closed: {
+        "1@minecraft/overworld:2:00000000-0000-0000-0000-000000000001": {
+            order: 6L,
+            worked: 0
+        }
+    },
+    deeds: {
+        "1@minecraft/overworld:1": {
+            well: {
+                day: 9L,
+                order: 1L
+            }
+        },
+        "1@minecraft/overworld:1:00000000-0000-0000-0000-000000000001": {
+            help: {
+                day: 9L,
+                order: 2L
+            }
+        },
+        "1@minecraft/overworld:2": {
+            well: {
+                day: 9L,
+                order: 3L
+            }
+        },
+        "1@minecraft/overworld:2:00000000-0000-0000-0000-000000000001": {
+            help: {
+                day: 9L,
+                order: 4L
+            }
+        },
+        "2@minecraft/the_nether:1": {
+            well: {
+                day: 9L,
+                order: 5L
+            }
+        },
+        "2@minecraft/the_nether:1:00000000-0000-0000-0000-000000000001": {
+            help: {
+                day: 9L,
+                order: 6L
+            }
+        }
+    },
+    formatVersion: 1,
+    order: 6L,
+    worked: {
+        "1@minecraft/overworld:1": 1
+    }
+}

@@ -1,0 +1,54 @@
+{
+  "_comment": "What colonists think of Spectrum's items: added after the lists of gifts.json, read only where the mod is installed.",
+  "mod": "spectrum",
+  "everyone": {
+    "love": [
+      "spectrum:moonstone_shard"
+    ]
+  },
+  "oddLoves": [
+    "spectrum:amethyst_rock_candy"
+  ],
+  "jobs": {
+    "miner": {
+      "love": [
+        "spectrum:topaz_shard"
+      ]
+    },
+    "healer": {
+      "love": [
+        "spectrum:restoration_tea"
+      ],
+      "like": [
+        "spectrum:aloe_leaf"
+      ]
+    },
+    "beekeeper": {
+      "like": [
+        "spectrum:honey_pastry"
+      ]
+    },
+    "alchemist": {
+      "like": [
+        "spectrum:amethyst_powder"
+      ]
+    },
+    "glassblower": {
+      "like": [
+        "spectrum:amethyst_glass"
+      ]
+    },
+    "dyer": {
+      "like": [
+        "spectrum:cyan_pigment"
+      ]
+    }
+  },
+  "characters": {
+    "dreamer": {
+      "like": [
+        "spectrum:colorful_shooting_star"
+      ]
+    }
+  }
+}

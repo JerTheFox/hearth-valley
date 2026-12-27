@@ -1,0 +1,11 @@
+{
+    formatVersion: 2,
+    mourners: {
+        "1@minecraft/overworld:12": {
+            comforted: -1L,
+            deceased: "1@minecraft/overworld:2",
+            name: "Ann Abbott",
+            until: 12L
+        }
+    }
+}

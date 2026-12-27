@@ -1,0 +1,19 @@
+{
+    cohesion: {
+        "1@minecraft/overworld": 57
+    },
+    colonies: {
+        "1@minecraft/overworld": 1L
+    },
+    formatVersion: 2,
+    lonelyNews: {},
+    seen: {
+        "1@minecraft/overworld:12": 1L,
+        "1@minecraft/overworld:3": 1L
+    },
+    talks: {
+        "1@minecraft/overworld": [
+            [I; -1, -1]
+        ]
+    }
+}

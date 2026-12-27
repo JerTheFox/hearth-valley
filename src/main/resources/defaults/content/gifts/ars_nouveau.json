@@ -1,0 +1,40 @@
+{
+  "_comment": "What colonists think of Ars Nouveau's items: added after the lists of gifts.json, read only where the mod is installed.",
+  "mod": "ars_nouveau",
+  "everyone": {
+    "like": [
+      "ars_nouveau:source_berry_pie"
+    ],
+    "neutral": [
+      "ars_nouveau:magebloom_fiber"
+    ]
+  },
+  "jobs": {
+    "researcher": {
+      "like": [
+        "ars_nouveau:blank_parchment",
+        "ars_nouveau:novice_spell_book"
+      ]
+    },
+    "alchemist": {
+      "like": [
+        "ars_nouveau:potion_flask"
+      ]
+    }
+  },
+  "characters": {
+    "child": {
+      "like": [
+        "ars_nouveau:starbuncle_plush"
+      ]
+    },
+    "superstitious": {
+      "like": [
+        "ars_nouveau:source_gem"
+      ]
+    }
+  },
+  "oddLoves": [
+    "ars_nouveau:starbuncle_plush"
+  ]
+}

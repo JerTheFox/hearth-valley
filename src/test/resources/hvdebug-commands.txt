@@ -1,0 +1,154 @@
+hvdebug advancements
+hvdebug advancements give all
+hvdebug advancements give all_requests
+hvdebug advancements give all_requests <part>
+hvdebug advancements give all_seasons
+hvdebug advancements give all_seasons <part>
+hvdebug advancements give be_there
+hvdebug advancements give best_friend
+hvdebug advancements give birthday
+hvdebug advancements give bouquet
+hvdebug advancements give care
+hvdebug advancements give family
+hvdebug advancements give first_friend
+hvdebug advancements give first_talk
+hvdebug advancements give friend_letter
+hvdebug advancements give learn_taste
+hvdebug advancements give loved_gift
+hvdebug advancements give make_peace
+hvdebug advancements give root
+hvdebug advancements give take_request
+hvdebug advancements take all
+hvdebug advancements take all_requests
+hvdebug advancements take all_requests <part>
+hvdebug advancements take all_seasons
+hvdebug advancements take all_seasons <part>
+hvdebug advancements take be_there
+hvdebug advancements take best_friend
+hvdebug advancements take birthday
+hvdebug advancements take bouquet
+hvdebug advancements take care
+hvdebug advancements take family
+hvdebug advancements take first_friend
+hvdebug advancements take first_talk
+hvdebug advancements take friend_letter
+hvdebug advancements take learn_taste
+hvdebug advancements take loved_gift
+hvdebug advancements take make_peace
+hvdebug advancements take root
+hvdebug advancements take take_request
+hvdebug airtime
+hvdebug airtime reset
+hvdebug bark <colonist>
+hvdebug bell
+hvdebug birthday <colonist>
+hvdebug birthday <colonist> learn
+hvdebug birthday <colonist> today
+hvdebug bond <first> <second>
+hvdebug bond <first> <second> <rapport>
+hvdebug bonds <colonist>
+hvdebug bonus <colonist>
+hvdebug book give
+hvdebug book handover
+hvdebug calendar
+hvdebug calendar next
+hvdebug calendar set <season> <day>
+hvdebug care
+hvdebug care <colonist>
+hvdebug care bandage <colonist>
+hvdebug care boost <colonist>
+hvdebug care cheer <colonist>
+hvdebug care fight
+hvdebug care guards
+hvdebug care hurt
+hvdebug care reset
+hvdebug catchphrase <colonist>
+hvdebug character <colonist>
+hvdebug character <colonist> <archetype>
+hvdebug cohesion
+hvdebug colonists
+hvdebug drift
+hvdebug feed
+hvdebug feed add <kind> <colonist>
+hvdebug festival
+hvdebug festival box
+hvdebug festival box <name>
+hvdebug festival candle
+hvdebug festival candle <name>
+hvdebug festival evening
+hvdebug festival reset
+hvdebug festival unwrap
+hvdebug festival visit
+hvdebug friendship <colonist>
+hvdebug friendship <colonist> <rapport>
+hvdebug friendship newday
+hvdebug giftbox
+hvdebug gifts reset <colonist>
+hvdebug grief <colonist>
+hvdebug grief <colonist> start
+hvdebug grow <colonist>
+hvdebug grow first
+hvdebug holiday <id>
+hvdebug learn <colonist>
+hvdebug learn <colonist> all
+hvdebug letter <colonist>
+hvdebug letter <colonist> <tier>
+hvdebug letters
+hvdebug lonely
+hvdebug lonely day
+hvdebug memory <colonist>
+hvdebug memory <colonist> bring <count>
+hvdebug memory <colonist> check_on <count>
+hvdebug memory <colonist> deliver <count>
+hvdebug memory <colonist> hunt <count>
+hvdebug memory <colonist> reconcile <count>
+hvdebug menu <colonist>
+hvdebug mood
+hvdebug mood raise <occasion>
+hvdebug needs
+hvdebug needs back
+hvdebug needs note
+hvdebug needs snooze <id>
+hvdebug occasions <colonist>
+hvdebug occasions <colonist> <kind>
+hvdebug presents <colonist>
+hvdebug reload
+hvdebug request
+hvdebug request bring <colonist>
+hvdebug request close <colonist>
+hvdebug request day
+hvdebug request decline <colonist>
+hvdebug request done <colonist>
+hvdebug request fail <colonist>
+hvdebug request give <colonist>
+hvdebug request give <colonist> <kind>
+hvdebug request give <colonist> <kind> easy
+hvdebug request give <colonist> <kind> hard
+hvdebug request give <colonist> <kind> medium
+hvdebug request giveup <colonist>
+hvdebug request handin <colonist>
+hvdebug request hunt <colonist> <target>
+hvdebug request kill <colonist>
+hvdebug request kill <colonist> <count>
+hvdebug request meet <colonist>
+hvdebug request meet <colonist> give
+hvdebug request meet <colonist> joke
+hvdebug request meet <colonist> listen
+hvdebug request meet <colonist> plain
+hvdebug request reward <colonist>
+hvdebug request reward <colonist> easy
+hvdebug request reward <colonist> hard
+hvdebug request reward <colonist> medium
+hvdebug request take <colonist>
+hvdebug research <effect> <level>
+hvdebug research finish <node>
+hvdebug research tree
+hvdebug say <colonist> <occasion>
+hvdebug talk <colonist>
+hvdebug talk <colonist> <option>
+hvdebug tastes <colonist>
+hvdebug title
+hvdebug title give <colonist> <title>
+hvdebug title take <colonist> <title>
+hvdebug village
+hvdebug village day

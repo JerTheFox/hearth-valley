@@ -1,0 +1,31 @@
+{
+  "branch": "hearthvalley:community",
+  "costs": [
+    {
+      "count": 1,
+      "item": "minecraft:bell"
+    },
+    {
+      "count": 4,
+      "item": "minecolonies:plain_cheesecake"
+    }
+  ],
+  "effects": [
+    {
+      "id": "hearthvalley:effects/strong_community",
+      "level": 1
+    }
+  ],
+  "icon": "minecraft:bell",
+  "parentResearch": "hearthvalley:community/get_togethers",
+  "requirements": [
+    {
+      "type": "minecolonies:single-building",
+      "building": "minecolonies:townhall",
+      "level": 3
+    }
+  ],
+  "researchLevel": 2,
+  "sortOrder": 1,
+  "subtitle": "com.hearthvalley.research.community.strong_community.subtitle"
+}

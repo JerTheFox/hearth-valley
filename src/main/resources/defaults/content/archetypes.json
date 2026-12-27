@@ -1,0 +1,188 @@
+[
+  {
+    "id": "optimist",
+    "family": "cheerful",
+    "weight": 9,
+    "contrariness": 0.15,
+    "skills": {
+      "Adaptability": 0.4,
+      "Mana": 0.3
+    }
+  },
+  {
+    "id": "joker",
+    "family": "cheerful",
+    "weight": 8,
+    "contrariness": 0.4,
+    "skills": {
+      "Creativity": 0.4,
+      "Agility": 0.4
+    }
+  },
+  {
+    "id": "dreamer",
+    "family": "cheerful",
+    "weight": 8,
+    "contrariness": 0.3,
+    "skills": {
+      "Creativity": 0.6,
+      "Intelligence": 0.4,
+      "Strength": -0.4
+    }
+  },
+  {
+    "id": "caring",
+    "family": "cheerful",
+    "weight": 8,
+    "contrariness": 0.15,
+    "skills": {
+      "Knowledge": 0.4,
+      "Mana": 0.3,
+      "Strength": -0.2
+    }
+  },
+  {
+    "id": "simple",
+    "family": "cheerful",
+    "weight": 7,
+    "contrariness": 0.1,
+    "skills": {
+      "Strength": 0.4,
+      "Stamina": 0.3,
+      "Intelligence": -0.5
+    }
+  },
+  {
+    "id": "grumbler",
+    "family": "grumpy",
+    "weight": 10,
+    "contrariness": 0.6,
+    "skills": {
+      "Strength": 0.6,
+      "Stamina": 0.5,
+      "Intelligence": -0.4,
+      "Adaptability": -0.3
+    }
+  },
+  {
+    "id": "idler",
+    "family": "grumpy",
+    "weight": 7,
+    "contrariness": 0.25,
+    "skills": {
+      "Stamina": -0.5,
+      "Focus": -0.5,
+      "Adaptability": 0.2
+    }
+  },
+  {
+    "id": "workhorse",
+    "family": "grumpy",
+    "weight": 10,
+    "contrariness": 0.35,
+    "skills": {
+      "Stamina": 0.6,
+      "Strength": 0.4,
+      "Focus": 0.4
+    }
+  },
+  {
+    "id": "proud",
+    "family": "grumpy",
+    "weight": 7,
+    "contrariness": 0.55,
+    "skills": {
+      "Dexterity": 0.5,
+      "Focus": 0.3,
+      "Adaptability": -0.4
+    }
+  },
+  {
+    "id": "quiet",
+    "family": "quiet",
+    "weight": 8,
+    "contrariness": 0.3,
+    "skills": {
+      "Focus": 0.6,
+      "Knowledge": 0.3,
+      "Adaptability": -0.4
+    }
+  },
+  {
+    "id": "thinker",
+    "family": "quiet",
+    "weight": 8,
+    "contrariness": 0.45,
+    "skills": {
+      "Intelligence": 0.6,
+      "Knowledge": 0.5,
+      "Mana": 0.3
+    }
+  },
+  {
+    "id": "worrier",
+    "family": "quiet",
+    "weight": 8,
+    "contrariness": 0.3,
+    "skills": {
+      "Knowledge": 0.3,
+      "Athletics": -0.4,
+      "Strength": -0.3
+    }
+  },
+  {
+    "id": "superstitious",
+    "family": "quiet",
+    "weight": 7,
+    "contrariness": 0.35,
+    "skills": {
+      "Mana": 0.5,
+      "Creativity": 0.3,
+      "Intelligence": -0.4
+    }
+  },
+  {
+    "id": "veteran",
+    "family": "quiet",
+    "weight": 7,
+    "contrariness": 0.3,
+    "skills": {
+      "Stamina": 0.4,
+      "Athletics": 0.4,
+      "Adaptability": 0.3
+    }
+  },
+  {
+    "id": "chatterbox",
+    "family": "chatty",
+    "weight": 10,
+    "contrariness": 0.25,
+    "skills": {
+      "Adaptability": 0.5,
+      "Agility": 0.3,
+      "Focus": -0.5
+    }
+  },
+  {
+    "id": "gossip",
+    "family": "chatty",
+    "weight": 8,
+    "contrariness": 0.3,
+    "skills": {
+      "Adaptability": 0.4,
+      "Creativity": 0.3,
+      "Focus": -0.3
+    }
+  },
+  {
+    "id": "curious",
+    "family": "chatty",
+    "weight": 8,
+    "contrariness": 0.2,
+    "skills": {
+      "Knowledge": 0.4,
+      "Intelligence": 0.3,
+      "Focus": -0.3
+    }
+  }
+]

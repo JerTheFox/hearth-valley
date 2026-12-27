@@ -1,0 +1,10 @@
+{
+    formatVersion: 2,
+    snoozed: {
+        "00000000-0000-0000-0000-000000000001|1@minecraft/overworld|homeless|citizen:12": 400000L
+    },
+    waits: {
+        "1@minecraft/overworld|homeless|citizen:1": 8L,
+        "1@minecraft/overworld|quarrel|pair:1,2": 8L
+    }
+}

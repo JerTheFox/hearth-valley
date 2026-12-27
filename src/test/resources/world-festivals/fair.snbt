@@ -1,0 +1,84 @@
+{
+    births: {
+        "1@minecraft/overworld:1": 19,
+        "1@minecraft/overworld:2": 76,
+        "1@minecraft/overworld:3": 48,
+        "1@minecraft/overworld:4": 87,
+        "1@minecraft/overworld:5": 94
+    },
+    colonies: {
+        "1@minecraft/overworld": {
+            chronicle: [
+                {
+                    event: "fair.won",
+                    holiday: "fair",
+                    names: [
+                        "Colonist 2",
+                        "com.minecolonies.job.blacksmith",
+                        "hearthvalley.holiday.fair.kind.craft",
+                        "Alex",
+                        "Colonist 1, Colonist 5"
+                    ],
+                    year: 1
+                }
+            ],
+            countedOn: 0L,
+            day: 24,
+            departed: [],
+            died: 0b,
+            festival: {
+                bouquets: {},
+                day: 24,
+                nominees: [
+                    {
+                        citizen: "1@minecraft/overworld:1",
+                        kind: "master"
+                    },
+                    {
+                        citizen: "1@minecraft/overworld:2",
+                        kind: "craft"
+                    },
+                    {
+                        citizen: "1@minecraft/overworld:5",
+                        kind: "helper"
+                    }
+                ],
+                told: [
+                    [I; 0, 0, 0, 1]
+                ],
+                treated: {},
+                winner: {
+                    citizen: "1@minecraft/overworld:2",
+                    name: "Colonist 2"
+                }
+            },
+            honors: {
+                fair: {
+                    citizen: "1@minecraft/overworld:2",
+                    day: 24
+                }
+            },
+            last: {
+                arrived: 0,
+                birthdays: 0,
+                born: 0,
+                died: 0,
+                holidays: 0
+            },
+            near: 0L,
+            nearOn: -1L,
+            year: {
+                arrived: 5,
+                birthdays: 0,
+                born: 0,
+                died: 0,
+                holidays: 1
+            },
+            yearOf: 1
+        }
+    },
+    formatVersion: 2,
+    greeted: {},
+    known: [],
+    wished: {}
+}

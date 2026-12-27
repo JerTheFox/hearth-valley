@@ -1,0 +1,73 @@
+{
+  "_comment": "What colonists think of Create's items: added after the lists of gifts.json, read only where the mod is installed.",
+  "mod": "create",
+  "everyone": {
+    "like": [
+      "create:sweet_roll"
+    ],
+    "dislike": [
+      "create:cinder_flour"
+    ]
+  },
+  "oddLoves": [
+    "create:goggles"
+  ],
+  "jobs": {
+    "baker": {
+      "neutral": [
+        "create:dough"
+      ],
+      "love": [
+        "create:sweet_roll"
+      ]
+    },
+    "blacksmith": {
+      "like": [
+        "create:brass_ingot"
+      ],
+      "neutral": [
+        "create:iron_sheet",
+        "create:zinc_ingot"
+      ]
+    },
+    "smelter": {
+      "neutral": [
+        "create:crushed_raw_iron"
+      ]
+    },
+    "miner": {
+      "neutral": [
+        "create:raw_zinc"
+      ]
+    },
+    "builder": {
+      "love": [
+        "create:builders_tea"
+      ]
+    },
+    "beekeeper": {
+      "like": [
+        "create:honeyed_apple"
+      ]
+    },
+    "enchanter": {
+      "like": [
+        "create:experience_nugget"
+      ]
+    },
+    "mechanic": {
+      "love": [
+        "create:goggles",
+        "create:precision_mechanism"
+      ],
+      "like": [
+        "create:cogwheel",
+        "create:wrench"
+      ],
+      "neutral": [
+        "create:shaft",
+        "create:andesite_alloy"
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "_comment": "What stirs a colony's mood, in game days. calm: how strong a mood must be to be felt at all. occasions: for each, the mood (panic, grief, joy, pride, relief, worry, gloom, festive), its strength, fadeDays (game days until it is gone; those it touches closely, like a dead colonist's family, feel it twice as long), ongoing (true: it holds as long as the trouble lasts, a raid or an outbreak, and fades after), urgent (true: it breaks into any mood at once), waits (true: a raid or another urgent trouble that lasts doesn't use up its days, it is felt after) and, in place of fadeDays, mourning: the village mourns for days, and daysByClose times the share of its people who were close to the dead (family and the friends who grieve), at most most, and no more than mostAWeek in seven days whoever dies. Other occasions of one mood add up: one new building is hardly felt, a busy day makes the colony proud. A mood holds for at least half a day unless a much stronger one or an urgent one comes. format: which rules the file is for; a file of older ones isn't used.",
+  "format": 2,
+  "calm": 2,
+  "occasions": {
+    "raid": {"mood": "panic", "strength": 5, "fadeDays": 0.05, "ongoing": true, "urgent": true},
+    "raid_over": {"mood": "relief", "strength": 3, "fadeDays": 0.4},
+    "death": {"mood": "grief", "strength": 5, "urgent": true, "mourning": {"days": 0.25, "daysByClose": 1.5, "most": 1, "mostAWeek": 1}},
+    "birth": {"mood": "joy", "strength": 4, "fadeDays": 1.5, "waits": true},
+    "grown_up": {"mood": "joy", "strength": 2, "fadeDays": 0.5},
+    "newcomer": {"mood": "joy", "strength": 1.5, "fadeDays": 0.5},
+    "building_built": {"mood": "pride", "strength": 1.5, "fadeDays": 0.5},
+    "building_upgraded": {"mood": "pride", "strength": 1, "fadeDays": 0.25},
+    "illness": {"mood": "worry", "strength": 3, "fadeDays": 1, "ongoing": true},
+    "unhappy": {"mood": "gloom", "strength": 3, "fadeDays": 0.5, "ongoing": true},
+    "holiday": {"mood": "festive", "strength": 3, "fadeDays": 1}
+  }
+}

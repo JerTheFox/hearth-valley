@@ -1,0 +1,20 @@
+{
+  "parent": "hearthvalley:first_friend",
+  "display": {
+    "icon": {
+      "id": "minecraft:shield"
+    },
+    "title": {
+      "translate": "advancements.hearthvalley.care.title"
+    },
+    "description": {
+      "translate": "advancements.hearthvalley.care.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

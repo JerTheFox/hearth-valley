@@ -1,0 +1,69 @@
+{
+  "_comment": "What colonists think of Croptopia's items: added after the lists of gifts.json, read only where the mod is installed.",
+  "mod": "croptopia",
+  "everyone": {
+    "love": [
+      "croptopia:cheese_cake"
+    ],
+    "like": [
+      "croptopia:apple_pie",
+      "croptopia:toast_with_jam",
+      "croptopia:chocolate"
+    ],
+    "neutral": [
+      "croptopia:flour",
+      "croptopia:salt"
+    ]
+  },
+  "jobs": {
+    "cook": {
+      "love": [
+        "croptopia:cooking_pot"
+      ],
+      "like": [
+        "croptopia:butter",
+        "croptopia:cheese"
+      ]
+    },
+    "chef": {
+      "love": [
+        "croptopia:frying_pan"
+      ],
+      "like": [
+        "croptopia:knife"
+      ]
+    },
+    "baker": {
+      "like": [
+        "croptopia:fruit_cake",
+        "croptopia:dough"
+      ]
+    },
+    "farmer": {
+      "like": [
+        "croptopia:coffee_seed",
+        "croptopia:tea_seed"
+      ]
+    }
+  },
+  "characters": {
+    "idler": {
+      "like": [
+        "croptopia:doughnut"
+      ]
+    },
+    "thinker": {
+      "like": [
+        "croptopia:coffee"
+      ]
+    },
+    "caring": {
+      "like": [
+        "croptopia:tea"
+      ]
+    }
+  },
+  "oddLoves": [
+    "croptopia:peanut_butter_and_jam"
+  ]
+}

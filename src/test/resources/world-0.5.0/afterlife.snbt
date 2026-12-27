@@ -1,0 +1,9 @@
+{
+    formatVersion: 2,
+    graves: {
+        "1@minecraft/overworld:4": {
+            diedAt: 6000L,
+            name: "Rowan Hale"
+        }
+    }
+}

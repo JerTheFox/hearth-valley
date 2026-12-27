@@ -1,0 +1,84 @@
+{
+  "_comment": "What colonists think of Farmer's Delight's items: added after the lists of gifts.json, read only where the mod is installed.",
+  "mod": "farmersdelight",
+  "everyone": {
+    "love": [
+      "farmersdelight:chocolate_pie_slice"
+    ],
+    "like": [
+      "farmersdelight:steak_and_potatoes",
+      "farmersdelight:fruit_salad"
+    ],
+    "neutral": [
+      "farmersdelight:rice",
+      "farmersdelight:onion",
+      "farmersdelight:straw"
+    ],
+    "hate": [
+      "farmersdelight:rotten_tomato"
+    ]
+  },
+  "jobs": {
+    "cook": {
+      "like": [
+        "farmersdelight:fruit_salad",
+        "farmersdelight:chicken_soup"
+      ]
+    },
+    "chef": {
+      "love": [
+        "farmersdelight:skillet",
+        "farmersdelight:iron_knife"
+      ],
+      "like": [
+        "farmersdelight:tomato_sauce",
+        "farmersdelight:cabbage"
+      ],
+      "neutral": [
+        "farmersdelight:cutting_board",
+        "farmersdelight:tomato"
+      ],
+      "dislike": [
+        "farmersdelight:dog_food"
+      ]
+    },
+    "baker": {
+      "like": [
+        "farmersdelight:pie_crust",
+        "farmersdelight:honey_cookie"
+      ]
+    },
+    "farmer": {
+      "like": [
+        "farmersdelight:cabbage_seeds",
+        "farmersdelight:tomato_seeds",
+        "farmersdelight:organic_compost"
+      ],
+      "neutral": [
+        "farmersdelight:straw"
+      ]
+    },
+    "lumberjack": {
+      "neutral": [
+        "farmersdelight:tree_bark"
+      ]
+    },
+    "healer": {
+      "like": [
+        "farmersdelight:bone_broth"
+      ]
+    },
+    "composter": {
+      "like": [
+        "farmersdelight:organic_compost"
+      ]
+    }
+  },
+  "characters": {
+    "caring": {
+      "like": [
+        "farmersdelight:chicken_soup"
+      ]
+    }
+  }
+}

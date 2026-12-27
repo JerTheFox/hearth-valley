@@ -1,0 +1,32 @@
+{
+  "parent": "hearthvalley:make_peace",
+  "display": {
+    "icon": {
+      "id": "minecraft:compass"
+    },
+    "title": {
+      "translate": "advancements.hearthvalley.all_requests.title"
+    },
+    "description": {
+      "translate": "advancements.hearthvalley.all_requests.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "check_on": {
+      "trigger": "minecraft:impossible"
+    },
+    "deliver": {
+      "trigger": "minecraft:impossible"
+    },
+    "bring": {
+      "trigger": "minecraft:impossible"
+    },
+    "reconcile": {
+      "trigger": "minecraft:impossible"
+    },
+    "hunt": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

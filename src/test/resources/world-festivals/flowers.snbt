@@ -1,0 +1,57 @@
+{
+    births: {
+        "1@minecraft/overworld:1": 27,
+        "1@minecraft/overworld:2": 92,
+        "1@minecraft/overworld:3": 53,
+        "1@minecraft/overworld:4": 36,
+        "1@minecraft/overworld:5": 52
+    },
+    colonies: {
+        "1@minecraft/overworld": {
+            chronicle: [],
+            countedOn: 0L,
+            day: 5,
+            departed: [],
+            died: 0b,
+            festival: {
+                bouquets: {
+                    00000000-0000-0000-0000-000000000001: {
+                        delivered: 0b,
+                        from: "1@minecraft/overworld:1",
+                        id: [I; 414035730, -117356098, -1509250913, 2013120926],
+                        kind: "stranger",
+                        to: "1@minecraft/overworld:4"
+                    }
+                },
+                day: 5,
+                nominees: [],
+                told: [
+                    [I; 0, 0, 0, 1]
+                ],
+                treated: {}
+            },
+            honors: {},
+            last: {
+                arrived: 0,
+                birthdays: 0,
+                born: 0,
+                died: 0,
+                holidays: 0
+            },
+            near: 0L,
+            nearOn: -1L,
+            year: {
+                arrived: 5,
+                birthdays: 0,
+                born: 0,
+                died: 0,
+                holidays: 1
+            },
+            yearOf: 1
+        }
+    },
+    formatVersion: 2,
+    greeted: {},
+    known: [],
+    wished: {}
+}

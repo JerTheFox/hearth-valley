@@ -1,0 +1,98 @@
+{
+    entries: [
+        {
+            citizens: [
+                1
+            ],
+            colony: "1@minecraft/overworld",
+            day: 0L,
+            kind: "birthday",
+            names: [
+                "Tom Abbott"
+            ]
+        },
+        {
+            citizens: [
+                2
+            ],
+            colony: "1@minecraft/overworld",
+            day: 0L,
+            kind: "birthday",
+            names: [
+                "Ann Abbott"
+            ]
+        },
+        {
+            citizens: [
+                1
+            ],
+            colony: "1@minecraft/overworld",
+            day: 0L,
+            kind: "milestone.best",
+            names: [
+                "Alex",
+                "Tom Abbott"
+            ]
+        },
+        {
+            citizens: [
+                1,
+                2
+            ],
+            colony: "1@minecraft/overworld",
+            day: 0L,
+            kind: "bond.friends",
+            names: [
+                "Ann Abbott",
+                "Tom Abbott"
+            ]
+        },
+        {
+            citizens: [
+                3
+            ],
+            colony: "1@minecraft/overworld",
+            day: 0L,
+            kind: "birthday",
+            names: [
+                "Kim Lee"
+            ]
+        },
+        {
+            citizens: [
+                3
+            ],
+            colony: "1@minecraft/overworld",
+            day: 0L,
+            kind: "grown_up",
+            names: [
+                "Kim Lee"
+            ]
+        },
+        {
+            citizens: [
+                3
+            ],
+            colony: "1@minecraft/overworld",
+            day: 0L,
+            kind: "milestone.friend",
+            names: [
+                "Alex",
+                "Kim Lee"
+            ]
+        },
+        {
+            citizens: [
+                2
+            ],
+            colony: "1@minecraft/overworld",
+            day: 9L,
+            kind: "milestone.close",
+            names: [
+                "Alex",
+                "Ann Abbott"
+            ]
+        }
+    ],
+    formatVersion: 2
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "hearthvalley:first_talk",
+  "display": {
+    "icon": {
+      "id": "minecraft:poppy"
+    },
+    "title": {
+      "translate": "advancements.hearthvalley.first_friend.title"
+    },
+    "description": {
+      "translate": "advancements.hearthvalley.first_friend.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "_comment": "What colonists think of Iron's Spells 'n Spellbooks's items: added after the lists of gifts.json, read only where the mod is installed.",
+  "mod": "irons_spellbooks",
+  "everyone": {
+    "neutral": [
+      "irons_spellbooks:common_ink"
+    ],
+    "dislike": [
+      "irons_spellbooks:blood_vial"
+    ]
+  },
+  "jobs": {
+    "alchemist": {
+      "love": [
+        "irons_spellbooks:arcane_essence"
+      ]
+    },
+    "healer": {
+      "like": [
+        "irons_spellbooks:greater_healing_potion"
+      ]
+    },
+    "researcher": {
+      "like": [
+        "irons_spellbooks:rare_ink"
+      ]
+    },
+    "blacksmith": {
+      "like": [
+        "irons_spellbooks:mithril_ingot"
+      ]
+    }
+  },
+  "characters": {
+    "proud": {
+      "like": [
+        "irons_spellbooks:silver_ring"
+      ]
+    }
+  }
+}

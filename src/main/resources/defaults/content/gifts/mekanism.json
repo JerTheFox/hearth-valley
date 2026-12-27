@@ -1,0 +1,49 @@
+{
+  "_comment": "What colonists think of Mekanism's items: added after the lists of gifts.json, read only where the mod is installed.",
+  "mod": "mekanism",
+  "everyone": {
+    "neutral": [
+      "mekanism:ingot_tin"
+    ]
+  },
+  "jobs": {
+    "chef": {
+      "like": [
+        "mekanism:salt"
+      ]
+    },
+    "blacksmith": {
+      "love": [
+        "mekanism:ingot_steel"
+      ],
+      "like": [
+        "mekanism:ingot_osmium",
+        "mekanism:ingot_bronze"
+      ]
+    },
+    "smelter": {
+      "like": [
+        "mekanism:ingot_osmium",
+        "mekanism:ingot_lead"
+      ]
+    },
+    "miner": {
+      "like": [
+        "mekanism:raw_osmium"
+      ],
+      "neutral": [
+        "mekanism:dust_coal"
+      ]
+    },
+    "mechanic": {
+      "like": [
+        "mekanism:configurator"
+      ]
+    },
+    "composter": {
+      "neutral": [
+        "mekanism:bio_fuel"
+      ]
+    }
+  }
+}

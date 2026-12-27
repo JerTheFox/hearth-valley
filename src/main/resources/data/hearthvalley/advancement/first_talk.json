@@ -1,0 +1,20 @@
+{
+  "parent": "hearthvalley:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:oak_sign"
+    },
+    "title": {
+      "translate": "advancements.hearthvalley.first_talk.title"
+    },
+    "description": {
+      "translate": "advancements.hearthvalley.first_talk.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

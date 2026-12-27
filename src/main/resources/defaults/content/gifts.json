@@ -1,0 +1,408 @@
+{
+  "_comment": "Each colonist's own tastes, as in Stardew Valley: a set of things they love, like, don't mind, dislike and hate (sizes), picked from the lists below by the colonist's id, so it stays the same and every colonist is a little different. Half of each taste comes from their job (jobs), the rest from their character (characters) and everyone's lists (everyone); one of the loves is their odd love (oddLoves); always puts an item in a taste for everyone, character by character. Anyone is glad of what is in birthday on their birthday. What isn't in a colonist's set but is a love or a like of their job or character is a fair guess and will do; anything else means nothing to them: it isn't a gift. Only items that exist in the game are picked, so items of other mods can be listed: they are used where the mod is installed.",
+  "sizes": {
+    "love": 3,
+    "like": 5,
+    "neutral": 9,
+    "dislike": 5,
+    "hate": 2
+  },
+  "always": {
+    "minecraft:cake": {
+      "default": "neutral",
+      "child": "like",
+      "optimist": "like",
+      "caring": "like",
+      "idler": "like",
+      "simple": "like",
+      "grumbler": "dislike"
+    }
+  },
+  "birthday": ["minecraft:cake"],
+  "oddLoves": ["minecraft:feather", "minecraft:slime_ball", "minecraft:clock", "minecraft:compass", "minecraft:candle", "minecraft:music_disc_cat", "minecraft:nautilus_shell", "minecraft:prismarine_shard", "minecraft:rabbit_foot", "minecraft:sea_pickle", "minecraft:sunflower", "minecraft:amethyst_shard", "minecraft:lily_pad", "minecraft:snowball", "minecraft:bone", "minecraft:goat_horn", "minecraft:glow_ink_sac", "minecraft:flower_pot", "minecraft:pink_petals", "minecraft:pointed_dripstone"],
+  "everyone": {
+    "love": ["minecraft:golden_apple", "minecraft:pumpkin_pie", "minecraft:cookie", "minecraft:music_disc_cat", "minecraft:amethyst_shard", "minecraft:painting"],
+    "like": ["minecraft:bread", "minecraft:apple", "minecraft:baked_potato", "minecraft:cooked_beef", "minecraft:cooked_chicken", "minecraft:mushroom_stew", "minecraft:rabbit_stew", "minecraft:sweet_berries", "minecraft:melon_slice", "minecraft:glow_berries", "minecraft:gold_ingot", "minecraft:candle", "minecraft:lantern", "minecraft:book", "minecraft:flower_pot", "minecraft:poppy", "minecraft:dandelion", "minecraft:cornflower", "minecraft:oxeye_daisy", "minecraft:honey_bottle", "minecraft:cooked_porkchop", "minecraft:golden_carrot", "minecolonies:apple_pie", "minecolonies:potato_soup"],
+    "neutral": ["minecraft:oak_planks", "minecraft:stone", "minecraft:torch", "minecraft:iron_ingot", "minecraft:copper_ingot", "minecraft:coal", "minecraft:paper", "minecraft:leather", "minecraft:wheat", "minecraft:carrot", "minecraft:potato", "minecraft:beetroot", "minecraft:egg", "minecraft:white_wool", "minecraft:glass", "minecraft:bucket", "minecraft:clay_ball", "minecraft:brick", "minecraft:redstone", "minecraft:lapis_lazuli", "minecraft:feather", "minecraft:arrow", "minecraft:oak_log", "minecraft:sugar_cane", "minecraft:bowl", "minecraft:ladder", "minecraft:chest", "minecraft:barrel", "minecraft:quartz", "minecraft:ink_sac", "minecraft:cobblestone_slab", "minecraft:oak_fence", "minecraft:glass_bottle", "minecraft:item_frame", "minecraft:shears", "minecraft:flint_and_steel", "minecraft:compass", "minecraft:clock", "minecraft:spruce_planks", "minecraft:birch_log"],
+    "dislike": ["minecraft:dirt", "minecraft:coarse_dirt", "minecraft:netherrack", "minecraft:dead_bush", "minecraft:gunpowder", "minecraft:tuff", "minecraft:cobbled_deepslate", "minecraft:bone", "minecraft:clay", "minecraft:basalt", "minecraft:black_dye", "minecraft:dried_kelp", "minecraft:cactus", "minecraft:vine", "minecraft:mutton", "minecraft:chicken", "minecraft:beef", "minecraft:soul_soil"],
+    "hate": ["minecraft:rotten_flesh", "minecraft:poisonous_potato", "minecraft:spider_eye", "minecraft:pufferfish", "minecraft:fermented_spider_eye", "minecraft:suspicious_stew", "minecraft:cobweb"]
+  },
+  "characters": {
+    "optimist": {
+      "love": ["minecraft:sunflower", "minecraft:firework_rocket"],
+      "like": ["minecraft:glow_berries", "minecraft:orange_tulip", "minecraft:honey_bottle"],
+      "dislike": ["minecraft:dead_bush", "minecraft:black_candle"],
+      "hate": ["minecraft:soul_lantern"]
+    },
+    "joker": {
+      "love": ["minecraft:firework_rocket", "minecraft:jack_o_lantern"],
+      "like": ["minecraft:slime_ball", "minecraft:egg", "minecraft:note_block"],
+      "dislike": ["minecraft:clock", "minecraft:book"],
+      "hate": ["minecraft:lectern"]
+    },
+    "dreamer": {
+      "love": ["minecraft:painting", "minecraft:amethyst_shard"],
+      "like": ["minecraft:spyglass", "minecraft:map", "minecraft:blue_orchid"],
+      "dislike": ["minecraft:coal", "minecraft:iron_shovel"],
+      "hate": ["minecraft:iron_pickaxe"]
+    },
+    "grumbler": {
+      "love": ["minecraft:cooked_mutton", "minecraft:leather_boots"],
+      "like": ["minecraft:coal", "minecraft:iron_ingot", "minecraft:baked_potato"],
+      "dislike": ["minecraft:poppy", "minecraft:dandelion", "minecraft:cornflower", "minecraft:cookie"],
+      "hate": ["minecraft:firework_rocket"]
+    },
+    "idler": {
+      "love": ["minecraft:white_bed", "minecraft:pumpkin_pie"],
+      "like": ["minecraft:cookie", "minecraft:cooked_chicken", "minecraft:white_carpet"],
+      "dislike": ["minecraft:stone_hoe", "minecraft:iron_shovel"],
+      "hate": ["minecraft:iron_pickaxe"]
+    },
+    "workhorse": {
+      "love": ["minecraft:iron_shovel", "minecraft:cooked_beef"],
+      "like": ["minecraft:iron_ingot", "minecraft:torch", "minecraft:bread"],
+      "dislike": ["minecraft:painting", "minecraft:firework_rocket"],
+      "hate": ["minecraft:white_bed"]
+    },
+    "quiet": {
+      "love": ["minecraft:book", "minecraft:moss_block"],
+      "like": ["minecraft:candle", "minecraft:flower_pot", "minecraft:sweet_berries"],
+      "dislike": ["minecraft:bell", "minecraft:firework_rocket"],
+      "hate": ["minecraft:note_block"]
+    },
+    "thinker": {
+      "love": ["minecraft:clock", "minecraft:writable_book"],
+      "like": ["minecraft:book", "minecraft:compass", "minecraft:lantern"],
+      "dislike": ["minecraft:slime_ball", "minecraft:jack_o_lantern"],
+      "hate": ["minecraft:firework_rocket"]
+    },
+    "worrier": {
+      "love": ["minecraft:shield", "minecraft:lantern"],
+      "like": ["minecraft:torch", "minecraft:milk_bucket", "minecraft:white_wool"],
+      "dislike": ["minecraft:gunpowder", "minecraft:flint_and_steel"],
+      "hate": ["minecraft:tnt"]
+    },
+    "chatterbox": {
+      "love": ["minecraft:note_block", "minecraft:pumpkin_pie"],
+      "like": ["minecraft:bell", "minecraft:writable_book", "minecraft:melon_slice"],
+      "dislike": ["minecraft:candle", "minecraft:lectern"]
+    },
+    "gossip": {
+      "love": ["minecraft:spyglass", "minecraft:writable_book"],
+      "like": ["minecraft:ink_sac", "minecraft:pumpkin_pie", "minecraft:sweet_berries"],
+      "dislike": ["minecraft:oak_door"],
+      "hate": ["minecraft:iron_door"]
+    },
+    "caring": {
+      "love": ["minecraft:milk_bucket", "minecraft:honey_bottle"],
+      "like": ["minecraft:bread", "minecraft:mushroom_stew", "minecraft:white_wool"],
+      "dislike": ["minecraft:arrow", "minecraft:flint_and_steel"],
+      "hate": ["minecraft:iron_sword"]
+    },
+    "superstitious": {
+      "love": ["minecraft:rabbit_foot", "minecraft:lily_of_the_valley"],
+      "like": ["minecraft:candle", "minecraft:honeycomb", "minecraft:lantern"],
+      "dislike": ["minecraft:black_wool", "minecraft:bone"],
+      "hate": ["minecraft:black_candle"]
+    },
+    "veteran": {
+      "love": ["minecraft:iron_sword", "minecraft:cooked_beef"],
+      "like": ["minecraft:shield", "minecraft:leather_boots", "minecraft:bread"],
+      "dislike": ["minecraft:wooden_sword", "minecraft:firework_rocket"],
+      "hate": ["minecraft:tnt"]
+    },
+    "proud": {
+      "love": ["minecraft:golden_apple", "minecraft:emerald"],
+      "like": ["minecraft:gold_ingot", "minecraft:painting", "minecraft:lapis_lazuli"],
+      "dislike": ["minecraft:baked_potato", "minecraft:bowl"],
+      "hate": ["minecraft:wooden_hoe"]
+    },
+    "curious": {
+      "love": ["minecraft:spyglass", "minecraft:nautilus_shell"],
+      "like": ["minecraft:compass", "minecraft:map", "minecraft:amethyst_shard"],
+      "dislike": ["minecraft:oak_planks", "minecraft:stone", "minecraft:cobblestone"]
+    },
+    "simple": {
+      "love": ["minecraft:mushroom_stew", "minecraft:apple"],
+      "like": ["minecraft:bread", "minecraft:baked_potato", "minecraft:poppy"],
+      "dislike": ["minecraft:clock", "minecraft:lapis_lazuli"]
+    },
+    "child": {
+      "love": ["minecraft:cookie", "minecraft:slime_ball", "minecraft:firework_rocket"],
+      "like": ["minecraft:sweet_berries", "minecraft:melon_slice", "minecraft:snowball", "minecraft:glow_berries", "minecraft:apple", "minecolonies:apple_pie"],
+      "dislike": ["minecraft:beetroot"],
+      "hate": ["minecraft:beetroot_soup"]
+    }
+  },
+  "jobs": {
+    "chef": {
+      "love": ["minecraft:honey_bottle", "minecolonies:plain_cheesecake"],
+      "like": ["minecraft:cocoa_beans", "minecraft:milk_bucket", "minecolonies:cheddar_cheese"],
+      "neutral": ["minecraft:sugar", "minecraft:wheat", "minecraft:egg", "minecraft:bowl", "minecraft:smoker"],
+      "dislike": ["minecraft:kelp"],
+      "hate": ["minecraft:poisonous_potato"]
+    },
+    "cook": {
+      "love": ["minecolonies:mint_tea", "minecraft:pumpkin_pie"],
+      "like": ["minecraft:bread", "minecraft:candle", "minecolonies:potato_soup"],
+      "neutral": ["minecraft:flower_pot", "minecraft:apple", "minecraft:bowl", "minecraft:glass_bottle", "minecraft:white_carpet"]
+    },
+    "baker": {
+      "love": ["minecraft:cookie", "minecolonies:apple_pie"],
+      "like": ["minecraft:cocoa_beans", "minecraft:milk_bucket", "minecraft:egg"],
+      "neutral": ["minecraft:sugar", "minecraft:wheat", "minecraft:bowl", "minecraft:furnace"],
+      "dislike": ["minecraft:kelp"]
+    },
+    "farmer": {
+      "love": ["minecraft:golden_carrot", "minecraft:iron_hoe"],
+      "like": ["minecraft:bone_meal", "minecraft:pumpkin", "minecolonies:corn"],
+      "neutral": ["minecraft:beetroot_seeds", "minecraft:wheat_seeds", "minecraft:carrot", "minecraft:potato", "minecraft:composter", "minecraft:water_bucket"],
+      "dislike": ["minecraft:dead_bush"],
+      "hate": ["minecraft:poisonous_potato"]
+    },
+    "planter": {
+      "love": ["minecraft:cherry_sapling", "minecraft:flowering_azalea"],
+      "like": ["minecraft:bone_meal", "minecraft:cocoa_beans", "minecraft:bamboo"],
+      "neutral": ["minecraft:pumpkin_seeds", "minecraft:melon_seeds", "minecraft:oak_sapling", "minecraft:composter", "minecraft:water_bucket"],
+      "dislike": ["minecraft:dead_bush"]
+    },
+    "fisherman": {
+      "love": ["minecraft:fishing_rod", "minecraft:nautilus_shell"],
+      "like": ["minecraft:cooked_salmon", "minecraft:cooked_cod", "minecraft:lily_pad"],
+      "neutral": ["minecraft:salmon", "minecraft:cod", "minecraft:string", "minecraft:kelp"],
+      "hate": ["minecraft:pufferfish"]
+    },
+    "blacksmith": {
+      "love": ["minecraft:anvil", "minecraft:iron_sword"],
+      "like": ["minecraft:diamond", "minecraft:gold_ingot", "minecraft:copper_ingot"],
+      "neutral": ["minecraft:coal", "minecraft:iron_ingot", "minecraft:raw_iron", "minecraft:iron_nugget", "minecraft:charcoal"],
+      "dislike": ["minecraft:wooden_sword"]
+    },
+    "smelter": {
+      "love": ["minecraft:blast_furnace", "minecraft:lantern"],
+      "like": ["minecraft:gold_ingot", "minecraft:coal_block", "minecraft:copper_ingot"],
+      "neutral": ["minecraft:raw_gold", "minecraft:coal", "minecraft:raw_iron", "minecraft:furnace", "minecraft:charcoal"],
+      "dislike": ["minecraft:water_bucket"]
+    },
+    "miner": {
+      "love": ["minecraft:diamond", "minecraft:lantern"],
+      "like": ["minecraft:iron_pickaxe", "minecraft:torch", "minecraft:cooked_beef"],
+      "neutral": ["minecraft:stone_pickaxe", "minecraft:raw_iron", "minecraft:coal"],
+      "dislike": ["minecraft:gravel"],
+      "hate": ["minecraft:tnt"]
+    },
+    "quarrier": {
+      "love": ["minecraft:amethyst_shard", "minecraft:lantern"],
+      "like": ["minecraft:iron_pickaxe", "minecraft:torch", "minecraft:calcite"],
+      "neutral": ["minecraft:smooth_stone", "minecraft:stone_pickaxe", "minecraft:stone", "minecraft:polished_andesite"]
+    },
+    "lumberjack": {
+      "love": ["minecraft:iron_axe", "minecraft:cherry_sapling"],
+      "like": ["minecraft:cooked_porkchop", "minecraft:apple", "minecraft:campfire"],
+      "neutral": ["minecraft:spruce_sapling", "minecraft:oak_log", "minecraft:spruce_log", "minecraft:oak_sapling", "minecraft:stick"]
+    },
+    "builder": {
+      "love": ["minecraft:lantern", "minecolonies:build_goggles"],
+      "like": ["minecraft:bricks", "minecraft:stone_bricks", "minecolonies:clipboard"],
+      "neutral": ["minecraft:glass", "minecraft:oak_planks", "minecraft:smooth_stone", "minecraft:ladder", "minecraft:scaffolding", "minecraft:cobblestone"],
+      "dislike": ["minecraft:dirt"]
+    },
+    "stonemason": {
+      "love": ["minecraft:stonecutter", "minecraft:chiseled_stone_bricks"],
+      "like": ["minecraft:stone_bricks", "minecraft:bricks", "minecraft:calcite"],
+      "neutral": ["minecraft:smooth_stone", "minecraft:stone", "minecraft:cobblestone", "minecraft:andesite", "minecraft:polished_andesite"]
+    },
+    "sawmill": {
+      "love": ["minecraft:bookshelf", "minecraft:iron_axe"],
+      "like": ["minecraft:cherry_planks", "minecraft:honeycomb", "minecraft:item_frame"],
+      "neutral": ["minecraft:oak_planks", "minecraft:oak_log", "minecraft:spruce_log", "minecraft:birch_log", "minecraft:stick"]
+    },
+    "deliveryman": {
+      "love": ["minecraft:leather_boots", "minecraft:compass"],
+      "like": ["minecraft:map", "minecraft:saddle", "minecraft:bread"],
+      "neutral": ["minecraft:barrel", "minecraft:chest", "minecraft:paper", "minecraft:lead"]
+    },
+    "knight": {
+      "love": ["minecraft:iron_sword", "minecraft:shield"],
+      "like": ["minecraft:iron_helmet", "minecraft:iron_chestplate", "minecraft:cooked_beef"],
+      "neutral": ["minecraft:iron_ingot", "minecraft:leather", "minecraft:bread"],
+      "dislike": ["minecraft:wooden_sword"]
+    },
+    "huscarl": {
+      "love": ["minecraft:iron_axe", "minecraft:shield"],
+      "like": ["minecraft:cooked_mutton", "minecraft:campfire", "minecraft:honey_bottle"],
+      "neutral": ["minecraft:iron_helmet", "minecraft:leather", "minecraft:bread", "minecraft:oak_log"],
+      "dislike": ["minecraft:wooden_sword"]
+    },
+    "cavalry": {
+      "love": ["minecraft:saddle", "minecraft:golden_carrot"],
+      "like": ["minecraft:iron_sword", "minecraft:apple", "minecraft:leather_horse_armor"],
+      "neutral": ["minecraft:lead", "minecraft:hay_block", "minecraft:leather", "minecraft:wheat"]
+    },
+    "ranger": {
+      "love": ["minecraft:bow", "minecraft:crossbow"],
+      "like": ["minecraft:arrow", "minecraft:feather", "minecraft:cooked_chicken"],
+      "neutral": ["minecraft:string", "minecraft:target", "minecraft:flint", "minecraft:leather"]
+    },
+    "marksman": {
+      "love": ["minecraft:crossbow", "minecraft:spyglass"],
+      "like": ["minecraft:spectral_arrow", "minecraft:target", "minecraft:arrow"],
+      "neutral": ["minecraft:string", "minecraft:tripwire_hook", "minecraft:flint"]
+    },
+    "archertraining": {
+      "love": ["minecraft:bow", "minecraft:target"],
+      "like": ["minecraft:arrow", "minecraft:feather", "minecraft:cooked_chicken"],
+      "neutral": ["minecraft:string", "minecraft:stick", "minecraft:leather", "minecraft:flint"]
+    },
+    "combattraining": {
+      "love": ["minecraft:shield", "minecraft:iron_sword"],
+      "like": ["minecraft:iron_helmet", "minecraft:bread", "minecraft:cooked_beef"],
+      "neutral": ["minecraft:stone_sword", "minecraft:leather", "minecraft:iron_ingot"],
+      "dislike": ["minecraft:wooden_sword"]
+    },
+    "druid": {
+      "love": ["minecraft:lily_of_the_valley", "minecraft:glow_berries"],
+      "like": ["minecraft:poppy", "minecraft:glow_lichen", "minecraft:flowering_azalea"],
+      "neutral": ["minecraft:moss_block", "minecraft:dandelion", "minecraft:oak_sapling"]
+    },
+    "researcher": {
+      "love": ["minecraft:writable_book", "minecraft:spyglass"],
+      "like": ["minecraft:book", "minecraft:ink_sac", "minecraft:clock"],
+      "neutral": ["minecraft:lectern", "minecraft:paper", "minecraft:feather", "minecraft:candle"]
+    },
+    "teacher": {
+      "love": ["minecraft:writable_book", "minecraft:painting"],
+      "like": ["minecraft:book", "minecraft:ink_sac", "minecraft:apple"],
+      "neutral": ["minecraft:lectern", "minecraft:paper", "minecraft:feather", "minecraft:candle"]
+    },
+    "student": {
+      "love": ["minecraft:book", "minecraft:candle"],
+      "like": ["minecraft:writable_book", "minecraft:cookie", "minecraft:clock"],
+      "neutral": ["minecraft:ink_sac", "minecraft:paper", "minecraft:feather", "minecraft:lectern"]
+    },
+    "pupil": {
+      "love": ["minecraft:painting", "minecraft:compass", "minecraft:spyglass"],
+      "like": ["minecraft:apple", "minecraft:feather", "minecraft:map", "minecraft:writable_book", "minecraft:clock", "minecraft:honey_bottle"],
+      "neutral": ["minecraft:paper", "minecraft:book", "minecraft:stick", "minecraft:bowl"]
+    },
+    "healer": {
+      "love": ["minecraft:glistering_melon_slice", "minecraft:golden_apple"],
+      "like": ["minecraft:honey_bottle", "minecraft:milk_bucket", "minecolonies:mint_tea"],
+      "neutral": ["minecraft:glass_bottle", "minecraft:white_wool", "minecraft:golden_carrot", "minecraft:sugar"],
+      "hate": ["minecraft:fermented_spider_eye"]
+    },
+    "undertaker": {
+      "love": ["minecraft:candle", "minecraft:lily_of_the_valley"],
+      "like": ["minecraft:white_tulip", "minecraft:soul_lantern", "minecraft:book"],
+      "neutral": ["minecraft:cornflower", "minecraft:iron_shovel", "minecraft:flower_pot", "minecraft:stone_bricks"]
+    },
+    "florist": {
+      "love": ["minecraft:peony", "minecraft:rose_bush", "minecraft:flower_pot"],
+      "like": ["minecraft:allium", "minecraft:blue_orchid", "minecraft:lily_of_the_valley"],
+      "neutral": ["minecraft:pink_tulip", "minecraft:poppy", "minecraft:dandelion", "minecraft:cornflower", "minecraft:bone_meal"],
+      "dislike": ["minecraft:dead_bush"]
+    },
+    "beekeeper": {
+      "love": ["minecraft:sunflower", "minecraft:honey_bottle"],
+      "like": ["minecraft:lilac", "minecraft:cornflower", "minecraft:allium"],
+      "neutral": ["minecraft:campfire", "minecraft:honeycomb", "minecraft:glass_bottle", "minecraft:oxeye_daisy", "minecraft:shears"]
+    },
+    "cowboy": {
+      "love": ["minecraft:hay_block", "minecolonies:cheddar_cheese"],
+      "like": ["minecraft:milk_bucket", "minecraft:leather", "minecraft:lead"],
+      "neutral": ["minecraft:wheat", "minecraft:bucket", "minecraft:brown_mushroom"]
+    },
+    "shepherd": {
+      "love": ["minecraft:shears", "minecraft:loom"],
+      "like": ["minecraft:white_carpet", "minecraft:blue_dye", "minecraft:lead"],
+      "neutral": ["minecraft:white_wool", "minecraft:wheat", "minecraft:string"]
+    },
+    "swineherder": {
+      "love": ["minecraft:carrot_on_a_stick", "minecraft:golden_carrot"],
+      "like": ["minecraft:baked_potato", "minecraft:beetroot_soup", "minecraft:apple"],
+      "neutral": ["minecraft:lead", "minecraft:carrot", "minecraft:potato", "minecraft:beetroot"]
+    },
+    "chickenherder": {
+      "love": ["minecraft:hay_block", "minecraft:pumpkin_pie"],
+      "like": ["minecraft:egg", "minecraft:feather", "minecraft:pumpkin_seeds"],
+      "neutral": ["minecraft:wheat_seeds", "minecraft:melon_seeds", "minecraft:lead"]
+    },
+    "rabbitherder": {
+      "love": ["minecraft:golden_carrot", "minecraft:hay_block"],
+      "like": ["minecraft:carrot", "minecraft:dandelion", "minecraft:sweet_berries"],
+      "neutral": ["minecraft:lead", "minecraft:wheat", "minecraft:rabbit_hide"]
+    },
+    "stablemaster": {
+      "love": ["minecraft:saddle", "minecraft:hay_block"],
+      "like": ["minecraft:apple", "minecraft:lead", "minecraft:leather_horse_armor"],
+      "neutral": ["minecraft:golden_carrot", "minecraft:wheat", "minecraft:leather", "minecraft:water_bucket"]
+    },
+    "alchemist": {
+      "love": ["minecraft:brewing_stand", "minecraft:ghast_tear"],
+      "like": ["minecraft:blaze_powder", "minecraft:glowstone_dust", "minecraft:rabbit_foot"],
+      "neutral": ["minecraft:glass_bottle", "minecraft:nether_wart", "minecraft:sugar", "minecraft:redstone", "minecraft:magma_cream"]
+    },
+    "enchanter": {
+      "love": ["minecraft:bookshelf", "minecraft:ender_pearl"],
+      "like": ["minecraft:book", "minecraft:lapis_lazuli", "minecraft:amethyst_shard"],
+      "neutral": ["minecraft:glowstone_dust", "minecraft:paper", "minecraft:candle", "minecraft:glass_bottle"]
+    },
+    "glassblower": {
+      "love": ["minecraft:tinted_glass", "minecraft:blue_stained_glass"],
+      "like": ["minecraft:glass_pane", "minecraft:glass_bottle", "minecraft:amethyst_shard"],
+      "neutral": ["minecraft:glass", "minecraft:sand", "minecraft:furnace", "minecraft:light_blue_dye"]
+    },
+    "dyer": {
+      "love": ["minecraft:painting", "minecraft:glow_ink_sac"],
+      "like": ["minecraft:blue_dye", "minecraft:purple_dye", "minecraft:red_dye"],
+      "neutral": ["minecraft:cornflower", "minecraft:white_wool", "minecraft:poppy", "minecraft:dandelion", "minecraft:yellow_dye"]
+    },
+    "fletcher": {
+      "love": ["minecraft:bow", "minecraft:target"],
+      "like": ["minecraft:feather", "minecraft:leather", "minecraft:spectral_arrow"],
+      "neutral": ["minecraft:flint", "minecraft:string", "minecraft:stick", "minecraft:arrow"]
+    },
+    "composter": {
+      "love": ["minecraft:moss_block", "minecraft:flowering_azalea"],
+      "like": ["minecraft:bone_meal", "minecraft:brown_mushroom", "minecraft:pumpkin"],
+      "neutral": ["minecraft:oak_leaves", "minecraft:wheat_seeds", "minecraft:composter"]
+    },
+    "netherworker": {
+      "love": ["minecraft:glowstone", "minecraft:golden_boots"],
+      "like": ["minecraft:gold_ingot", "minecraft:quartz", "minecraft:cooked_porkchop"],
+      "neutral": ["minecraft:magma_cream", "minecraft:gold_nugget", "minecraft:soul_sand", "minecraft:blackstone"]
+    },
+    "mechanic": {
+      "love": ["minecraft:clock", "minecraft:redstone_lamp"],
+      "like": ["minecraft:piston", "minecraft:comparator", "minecraft:copper_ingot"],
+      "neutral": ["minecraft:redstone", "minecraft:repeater", "minecraft:lever", "minecraft:iron_ingot"]
+    },
+    "concretemixer": {
+      "love": ["minecraft:white_concrete", "minecraft:iron_shovel"],
+      "like": ["minecraft:bricks", "minecraft:blue_dye", "minecraft:water_bucket"],
+      "neutral": ["minecraft:sand", "minecraft:gravel", "minecraft:bucket", "minecraft:white_concrete_powder"]
+    },
+    "crusher": {
+      "love": ["minecraft:iron_pickaxe", "minecraft:amethyst_shard"],
+      "like": ["minecraft:quartz", "minecraft:cooked_beef", "minecraft:calcite"],
+      "neutral": ["minecraft:flint", "minecraft:gravel", "minecraft:cobblestone", "minecraft:stone", "minecraft:sand"]
+    },
+    "sifter": {
+      "love": ["minecraft:brush", "minecraft:emerald"],
+      "like": ["minecraft:amethyst_shard", "minecraft:gold_nugget", "minecraft:flint"],
+      "neutral": ["minecraft:iron_nugget", "minecraft:sand", "minecraft:gravel", "minecraft:string", "minecraft:clay_ball"]
+    },
+    "stonesmeltery": {
+      "love": ["minecraft:flower_pot", "minecraft:light_blue_glazed_terracotta"],
+      "like": ["minecraft:bricks", "minecraft:terracotta", "minecraft:smooth_stone"],
+      "neutral": ["minecraft:charcoal", "minecraft:clay_ball", "minecraft:brick", "minecraft:furnace", "minecraft:coal"]
+    },
+    "cookassistant": {
+      "love": ["minecraft:honey_bottle", "minecolonies:plain_cheesecake"],
+      "like": ["minecraft:cocoa_beans", "minecraft:milk_bucket", "minecolonies:cheddar_cheese"],
+      "neutral": ["minecraft:sugar", "minecraft:wheat", "minecraft:egg", "minecraft:bowl", "minecraft:smoker"],
+      "dislike": ["minecraft:kelp"],
+      "hate": ["minecraft:poisonous_potato"]
+    }
+  }
+}

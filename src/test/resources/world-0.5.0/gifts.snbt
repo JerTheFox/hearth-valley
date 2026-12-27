@@ -1,0 +1,208 @@
+{
+    birthdayGifts: {
+        "1@minecraft/overworld:1:00000000-0000-0000-0000-000000000001": 0L
+    },
+    counted: {
+        "1@minecraft/overworld:1:00000000-0000-0000-0000-000000000001": [L; 9L],
+        "1@minecraft/overworld:2:00000000-0000-0000-0000-000000000001": [L; 9L],
+        "2@minecraft/the_nether:1:00000000-0000-0000-0000-000000000001": [L; 9L]
+    },
+    dislikesTold: {
+        "1@minecraft/overworld:1:00000000-0000-0000-0000-000000000001": 9L,
+        "1@minecraft/overworld:2:00000000-0000-0000-0000-000000000001": 9L,
+        "2@minecraft/the_nether:1:00000000-0000-0000-0000-000000000001": 9L
+    },
+    formatVersion: 2,
+    given: {
+        "1@minecraft/overworld:1:00000000-0000-0000-0000-000000000001": {
+            "minecraft:cake": 9L
+        },
+        "1@minecraft/overworld:2:00000000-0000-0000-0000-000000000001": {
+            "minecraft:cake": 9L
+        },
+        "2@minecraft/the_nether:1:00000000-0000-0000-0000-000000000001": {
+            "minecraft:cake": 9L
+        }
+    },
+    known: {
+        "1@minecraft/overworld:1:00000000-0000-0000-0000-000000000001": {
+            "minecraft:cake": "LIKE",
+            "minecraft:cooked_salmon": "LOVE",
+            "minecraft:pufferfish": "HATE",
+            "minecraft:sunflower": "LIKE"
+        },
+        "1@minecraft/overworld:2:00000000-0000-0000-0000-000000000001": {
+            "minecraft:cake": "LIKE",
+            "minecraft:orange_tulip": "LIKE",
+            "minecraft:soul_lantern": "HATE"
+        },
+        "2@minecraft/the_nether:1:00000000-0000-0000-0000-000000000001": {
+            "minecraft:cake": "LIKE",
+            "minecraft:orange_tulip": "LIKE",
+            "minecraft:poisonous_potato": "HATE"
+        }
+    },
+    missed: {
+        "2@minecraft/the_nether:1:00000000-0000-0000-0000-000000000001": [
+            "minecraft:command_block"
+        ]
+    },
+    sets: {
+        "1@minecraft/overworld:1": {
+            character: "optimist",
+            job: "fisherman",
+            own: {
+                DISLIKE: [
+                    "minecraft:clay",
+                    "minecraft:dead_bush",
+                    "minecraft:wither_rose"
+                ],
+                HATE: [
+                    "minecraft:pufferfish"
+                ],
+                LIKE: [
+                    "minecraft:cake",
+                    "minecraft:orange_tulip",
+                    "minecraft:sunflower"
+                ],
+                LOVE: [
+                    "minecraft:prismarine_shard"
+                ],
+                NEUTRAL: [
+                    "minecraft:bowl",
+                    "minecraft:cobblestone_slab",
+                    "minecraft:glass",
+                    "minecraft:lapis_lazuli",
+                    "minecraft:torch"
+                ]
+            },
+            work: {
+                DISLIKE: [
+                    "minecraft:dirt",
+                    "minecraft:nether_wart"
+                ],
+                HATE: [
+                    "minecraft:phantom_membrane"
+                ],
+                LIKE: [
+                    "minecraft:cooked_cod",
+                    "minecraft:salmon"
+                ],
+                LOVE: [
+                    "minecraft:cooked_salmon"
+                ],
+                NEUTRAL: [
+                    "minecraft:chest",
+                    "minecraft:cod",
+                    "minecraft:ink_sac",
+                    "minecraft:kelp",
+                    "minecraft:redstone"
+                ]
+            }
+        },
+        "1@minecraft/overworld:2": {
+            character: "optimist",
+            job: "",
+            own: {
+                DISLIKE: [
+                    "minecraft:black_candle",
+                    "minecraft:dead_bush",
+                    "minecraft:dirt"
+                ],
+                HATE: [
+                    "minecraft:soul_lantern"
+                ],
+                LIKE: [
+                    "minecraft:cake",
+                    "minecraft:glow_berries",
+                    "minecraft:orange_tulip"
+                ],
+                LOVE: [
+                    "minecraft:firework_rocket",
+                    "minecraft:snowball"
+                ],
+                NEUTRAL: [
+                    "minecraft:brick",
+                    "minecraft:feather",
+                    "minecraft:glass_bottle",
+                    "minecraft:item_frame",
+                    "minecraft:quartz"
+                ]
+            },
+            work: {
+                DISLIKE: [
+                    "minecraft:cactus",
+                    "minecraft:mutton"
+                ],
+                HATE: [
+                    "minecraft:cobweb"
+                ],
+                LIKE: [
+                    "minecraft:gold_ingot",
+                    "minecraft:oxeye_daisy"
+                ],
+                LOVE: [
+                    "minecraft:cookie"
+                ],
+                NEUTRAL: [
+                    "minecraft:flint_and_steel",
+                    "minecraft:lapis_lazuli",
+                    "minecraft:oak_fence",
+                    "minecraft:stone"
+                ]
+            }
+        },
+        "2@minecraft/the_nether:1": {
+            character: "optimist",
+            job: "",
+            own: {
+                DISLIKE: [
+                    "minecraft:kelp",
+                    "minecraft:sand",
+                    "minecraft:wither_rose"
+                ],
+                HATE: [
+                    "minecraft:poisonous_potato"
+                ],
+                LIKE: [
+                    "minecraft:cake",
+                    "minecraft:glow_berries",
+                    "minecraft:orange_tulip"
+                ],
+                LOVE: [
+                    "minecraft:rabbit_foot"
+                ],
+                NEUTRAL: [
+                    "minecraft:brick",
+                    "minecraft:oak_planks",
+                    "minecraft:paper",
+                    "minecraft:potato",
+                    "minecraft:white_wool"
+                ]
+            },
+            work: {
+                DISLIKE: [
+                    "minecraft:cobbled_deepslate",
+                    "minecraft:stick"
+                ],
+                HATE: [
+                    "minecraft:fermented_spider_eye"
+                ],
+                LIKE: [
+                    "minecraft:oxeye_daisy",
+                    "minecraft:painting"
+                ],
+                LOVE: [
+                    "minecraft:cookie"
+                ],
+                NEUTRAL: [
+                    "minecraft:compass",
+                    "minecraft:flint_and_steel",
+                    "minecraft:lapis_lazuli",
+                    "minecraft:leather",
+                    "minecraft:sugar_cane"
+                ]
+            }
+        }
+    }
+}

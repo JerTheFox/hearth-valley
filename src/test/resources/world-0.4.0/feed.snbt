@@ -1,0 +1,122 @@
+{
+    entries: [
+        {
+            citizens: [
+                1
+            ],
+            colony: 1,
+            day: 0L,
+            kind: "birthday",
+            names: [
+                "Tom Abbott"
+            ]
+        },
+        {
+            citizens: [
+                2
+            ],
+            colony: 1,
+            day: 0L,
+            kind: "birthday",
+            names: [
+                "Ann Abbott"
+            ]
+        },
+        {
+            citizens: [
+                1
+            ],
+            colony: 2,
+            day: 0L,
+            kind: "birthday",
+            names: [
+                "Mia Kerr"
+            ]
+        },
+        {
+            citizens: [
+                1
+            ],
+            colony: 1,
+            day: 0L,
+            kind: "milestone.best",
+            names: [
+                "Tom Abbott",
+                "Alex"
+            ]
+        },
+        {
+            citizens: [
+                1
+            ],
+            colony: 2,
+            day: 0L,
+            kind: "milestone.good",
+            names: [
+                "Mia Kerr",
+                "Alex"
+            ]
+        },
+        {
+            citizens: [
+                1,
+                2
+            ],
+            colony: 1,
+            day: 0L,
+            kind: "bond.friends",
+            names: [
+                "Tom Abbott",
+                "Ann Abbott"
+            ]
+        },
+        {
+            citizens: [
+                1,
+                2
+            ],
+            colony: 2,
+            day: 0L,
+            kind: "bond.odds",
+            names: [
+                "Mia Kerr",
+                "Darcy Abbott"
+            ]
+        },
+        {
+            citizens: [
+                3
+            ],
+            colony: 1,
+            day: 0L,
+            kind: "birthday",
+            names: [
+                "Kim Lee"
+            ]
+        },
+        {
+            citizens: [
+                3
+            ],
+            colony: 1,
+            day: 0L,
+            kind: "grown_up",
+            names: [
+                "Kim Lee"
+            ]
+        },
+        {
+            citizens: [
+                3
+            ],
+            colony: 1,
+            day: 0L,
+            kind: "milestone.friend",
+            names: [
+                "Kim Lee",
+                "Alex"
+            ]
+        }
+    ],
+    formatVersion: 1
+}

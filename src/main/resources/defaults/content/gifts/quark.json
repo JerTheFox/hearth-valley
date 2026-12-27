@@ -1,0 +1,64 @@
+{
+  "_comment": "What colonists think of Quark's items: added after the lists of gifts.json, read only where the mod is installed.",
+  "mod": "quark",
+  "oddLoves": [
+    "quark:tiny_potato"
+  ],
+  "jobs": {
+    "farmer": {
+      "like": [
+        "quark:seed_pouch"
+      ]
+    },
+    "builder": {
+      "like": [
+        "quark:trowel"
+      ],
+      "neutral": [
+        "quark:framed_glass"
+      ]
+    },
+    "fletcher": {
+      "like": [
+        "quark:torch_arrow"
+      ]
+    },
+    "researcher": {
+      "like": [
+        "quark:abacus"
+      ]
+    },
+    "cowboy": {
+      "like": [
+        "quark:feeding_trough"
+      ]
+    },
+    "swineherder": {
+      "like": [
+        "quark:feeding_trough"
+      ]
+    },
+    "chickenherder": {
+      "like": [
+        "quark:feeding_trough"
+      ]
+    },
+    "enchanter": {
+      "like": [
+        "quark:ancient_tome"
+      ]
+    },
+    "glassblower": {
+      "like": [
+        "quark:framed_glass"
+      ]
+    }
+  },
+  "characters": {
+    "thinker": {
+      "like": [
+        "quark:abacus"
+      ]
+    }
+  }
+}

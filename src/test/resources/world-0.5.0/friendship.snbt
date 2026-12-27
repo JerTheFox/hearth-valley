@@ -1,0 +1,41 @@
+{
+    bonds: {
+        "1@minecraft/overworld:1:00000000-0000-0000-0000-000000000001": {
+            contact: 9L,
+            hurt: -1L,
+            missed: 0,
+            praised: -1L,
+            rapport: 100,
+            reached: 8,
+            talked: 9L
+        },
+        "1@minecraft/overworld:2:00000000-0000-0000-0000-000000000001": {
+            contact: 9L,
+            hurt: -1L,
+            missed: 0,
+            praised: -1L,
+            rapport: 66,
+            reached: 7,
+            talked: 9L
+        },
+        "1@minecraft/overworld:3:00000000-0000-0000-0000-000000000001": {
+            contact: 0L,
+            hurt: -1L,
+            missed: 0,
+            praised: -1L,
+            rapport: 30,
+            reached: 5,
+            talked: -1L
+        },
+        "2@minecraft/the_nether:1:00000000-0000-0000-0000-000000000001": {
+            contact: 9L,
+            hurt: -1L,
+            missed: 0,
+            praised: -1L,
+            rapport: 100,
+            reached: 8,
+            talked: 9L
+        }
+    },
+    formatVersion: 2
+}

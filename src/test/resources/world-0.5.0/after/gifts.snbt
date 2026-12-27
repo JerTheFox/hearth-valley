@@ -1,0 +1,80 @@
+{
+    birthdayGifts: {
+        "1@minecraft/overworld:12:00000000-0000-0000-0000-000000000001": 0L
+    },
+    counted: {
+        "1@minecraft/overworld:12:00000000-0000-0000-0000-000000000001": [L; 9L]
+    },
+    dislikesTold: {
+        "1@minecraft/overworld:12:00000000-0000-0000-0000-000000000001": 9L
+    },
+    formatVersion: 2,
+    given: {
+        "1@minecraft/overworld:12:00000000-0000-0000-0000-000000000001": {
+            "minecraft:cake": 9L
+        }
+    },
+    known: {
+        "1@minecraft/overworld:12:00000000-0000-0000-0000-000000000001": {
+            "minecraft:cake": "LIKE",
+            "minecraft:cooked_salmon": "LOVE",
+            "minecraft:pufferfish": "HATE",
+            "minecraft:sunflower": "LIKE"
+        }
+    },
+    missed: {},
+    sets: {
+        "1@minecraft/overworld:12": {
+            character: "optimist",
+            job: "fisherman",
+            own: {
+                DISLIKE: [
+                    "minecraft:clay",
+                    "minecraft:dead_bush",
+                    "minecraft:wither_rose"
+                ],
+                HATE: [
+                    "minecraft:pufferfish"
+                ],
+                LIKE: [
+                    "minecraft:cake",
+                    "minecraft:orange_tulip",
+                    "minecraft:sunflower"
+                ],
+                LOVE: [
+                    "minecraft:prismarine_shard"
+                ],
+                NEUTRAL: [
+                    "minecraft:bowl",
+                    "minecraft:cobblestone_slab",
+                    "minecraft:glass",
+                    "minecraft:lapis_lazuli",
+                    "minecraft:torch"
+                ]
+            },
+            work: {
+                DISLIKE: [
+                    "minecraft:dirt",
+                    "minecraft:nether_wart"
+                ],
+                HATE: [
+                    "minecraft:phantom_membrane"
+                ],
+                LIKE: [
+                    "minecraft:cooked_cod",
+                    "minecraft:salmon"
+                ],
+                LOVE: [
+                    "minecraft:cooked_salmon"
+                ],
+                NEUTRAL: [
+                    "minecraft:chest",
+                    "minecraft:cod",
+                    "minecraft:ink_sac",
+                    "minecraft:kelp",
+                    "minecraft:redstone"
+                ]
+            }
+        }
+    }
+}

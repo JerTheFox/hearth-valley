@@ -1,0 +1,29 @@
+{
+  "parent": "hearthvalley:bouquet",
+  "display": {
+    "icon": {
+      "id": "minecraft:clock"
+    },
+    "title": {
+      "translate": "advancements.hearthvalley.all_seasons.title"
+    },
+    "description": {
+      "translate": "advancements.hearthvalley.all_seasons.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "spring": {
+      "trigger": "minecraft:impossible"
+    },
+    "summer": {
+      "trigger": "minecraft:impossible"
+    },
+    "autumn": {
+      "trigger": "minecraft:impossible"
+    },
+    "winter": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

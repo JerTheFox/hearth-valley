@@ -1,0 +1,26 @@
+{
+    bonds: {
+        "1:1:00000000-0000-0000-0000-000000000001": {
+            contact: 0L,
+            praised: -1L,
+            rapport: 96,
+            reached: 8,
+            talked: -1L
+        },
+        "1:3:00000000-0000-0000-0000-000000000001": {
+            contact: 0L,
+            praised: -1L,
+            rapport: 30,
+            reached: 5,
+            talked: -1L
+        },
+        "2:1:00000000-0000-0000-0000-000000000001": {
+            contact: 0L,
+            praised: -1L,
+            rapport: 47,
+            reached: 6,
+            talked: 0L
+        }
+    },
+    formatVersion: 1
+}

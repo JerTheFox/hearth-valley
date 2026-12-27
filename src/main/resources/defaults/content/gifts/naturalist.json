@@ -1,0 +1,15 @@
+{
+  "_comment": "What colonists think of Naturalist's items: added after the lists of gifts.json, read only where the mod is installed.",
+  "mod": "naturalist",
+  "oddLoves": [
+    "naturalist:plush_bear",
+    "naturalist:snail_shell"
+  ],
+  "characters": {
+    "child": {
+      "like": [
+        "naturalist:plush_bear"
+      ]
+    }
+  }
+}

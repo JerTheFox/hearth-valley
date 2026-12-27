@@ -1,0 +1,228 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "hearthvalley:block/gift_box_particle",
+    "box": "hearthvalley:block/gift_box"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        6,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.25,
+            0.25,
+            2.75,
+            1.75
+          ],
+          "texture": "#box"
+        },
+        "east": {
+          "uv": [
+            3,
+            0.25,
+            5.5,
+            1.75
+          ],
+          "texture": "#box"
+        },
+        "south": {
+          "uv": [
+            5.75,
+            0.25,
+            8.25,
+            1.75
+          ],
+          "texture": "#box"
+        },
+        "west": {
+          "uv": [
+            8.5,
+            0.25,
+            11,
+            1.75
+          ],
+          "texture": "#box"
+        },
+        "up": {
+          "uv": [
+            6.75,
+            7.75,
+            9.25,
+            10.25
+          ],
+          "texture": "#box"
+        },
+        "down": {
+          "uv": [
+            9.5,
+            7.75,
+            12,
+            10.25
+          ],
+          "texture": "#box"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        6,
+        2
+      ],
+      "to": [
+        14,
+        8,
+        14
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            2,
+            6.5,
+            2.5
+          ],
+          "texture": "#box"
+        },
+        "east": {
+          "uv": [
+            3.5,
+            2.75,
+            6.5,
+            3.25
+          ],
+          "texture": "#box"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            3.5,
+            6.5,
+            4
+          ],
+          "texture": "#box"
+        },
+        "west": {
+          "uv": [
+            3.5,
+            4.25,
+            6.5,
+            4.75
+          ],
+          "texture": "#box"
+        },
+        "up": {
+          "uv": [
+            0.25,
+            2,
+            3.25,
+            5
+          ],
+          "texture": "#box"
+        },
+        "down": {
+          "uv": [
+            3.5,
+            7.75,
+            6.5,
+            10.75
+          ],
+          "texture": "#box"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        8,
+        8
+      ],
+      "to": [
+        14,
+        15,
+        8
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            7,
+            2,
+            10,
+            3.75
+          ],
+          "texture": "#box"
+        },
+        "south": {
+          "uv": [
+            7,
+            2,
+            10,
+            3.75
+          ],
+          "texture": "#box"
+        }
+      }
+    },
+    {
+      "from": [
+        8,
+        8,
+        2
+      ],
+      "to": [
+        8,
+        15,
+        14
+      ],
+      "rotation": {
+        "angle": 45,
+        "axis": "y",
+        "origin": [
+          8,
+          8,
+          8
+        ]
+      },
+      "faces": {
+        "east": {
+          "uv": [
+            7,
+            2,
+            10,
+            3.75
+          ],
+          "texture": "#box"
+        },
+        "west": {
+          "uv": [
+            7,
+            2,
+            10,
+            3.75
+          ],
+          "texture": "#box"
+        }
+      }
+    }
+  ]
+}

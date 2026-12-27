@@ -1,0 +1,24 @@
+{
+  "_comment": "Requests: a colonist asks, a player does it and is rewarded. pace: new requests a day are (perPlayer x players + extra) / days, but never more than one for every grownUpsPerRequest grown-ups; players are those who played in the colony that day, and a part of a request adds up over the days. No more than players + freeOverPlayers wait at once for someone to take them, one nobody takes goes after freeDays days, a player has up to takenByPlayer taken. askers: a colonist asks once in everyDays days at most, and doesn't ask a player who let them down for waryDays days; known and alone are the shares of requests that come from those the players know and from the lonely and the new, the rest come from anyone. rest: a kind just asked for weighs fresh times its weight, and more each day until after days days it weighs rested times. difficulties: bag is how many of each are in a bag, drawn one by one until it is empty; days is the time to do it once taken; done, failed and givenUp change the friendship with whoever asked; emeralds is the pay, from and to; thing comes once in oneIn requests, instead of the pay or with it, and is an ordinary one or a good one. kinds: weight is how often a kind comes beside the others, 0 for never, and difficulties are those it can have. approaches: which way of talking makes a colonist ready to make up after a quarrel, by the ids of characters; one that isn't here goes by its family (cheerful, grumpy, quiet, chatty). format: which rules the file is for; a file of others isn't used.",
+  "format": 1,
+  "pace": {"perPlayer": 4, "extra": 1, "days": 7, "grownUpsPerRequest": 3, "freeOverPlayers": 1, "freeDays": 2, "takenByPlayer": 2},
+  "askers": {"everyDays": 3, "waryDays": 14, "known": 0.5, "alone": 0.25},
+  "rest": {"fresh": 0.25, "rested": 1.5, "days": 14},
+  "difficulties": {
+    "easy":   {"bag": 6, "days": 3,  "done": 5,  "failed": -2, "givenUp": -1, "emeralds": [3, 6],   "thing": {"oneIn": 3, "instead": true,  "good": false}},
+    "medium": {"bag": 3, "days": 5,  "done": 8,  "failed": -4, "givenUp": -2, "emeralds": [8, 14],  "thing": {"oneIn": 2, "instead": false, "good": false}},
+    "hard":   {"bag": 1, "days": 10, "done": 12, "failed": -6, "givenUp": -3, "emeralds": [20, 32], "thing": {"oneIn": 1, "instead": false, "good": true}}
+  },
+  "kinds": {
+    "check_on":  {"weight": 1, "difficulties": ["easy"]},
+    "deliver":   {"weight": 1, "difficulties": ["easy", "medium"]},
+    "bring":     {"weight": 1, "difficulties": ["easy", "medium", "hard"]},
+    "reconcile": {"weight": 2, "difficulties": ["medium"]},
+    "hunt":      {"weight": 1, "difficulties": ["medium", "hard"]}
+  },
+  "approaches": {
+    "calm":  ["caring", "quiet", "worrier", "dreamer", "superstitious", "proud", "chatterbox", "chatty"],
+    "joke":  ["optimist", "joker", "idler", "gossip", "cheerful"],
+    "plain": ["thinker", "simple", "grumbler", "workhorse", "veteran", "curious", "grumpy"]
+  }
+}

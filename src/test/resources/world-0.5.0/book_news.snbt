@@ -1,0 +1,27 @@
+{
+    formatVersion: 2,
+    unseen: {
+        "1@minecraft/overworld:1:00000000-0000-0000-0000-000000000001": [
+            "#level",
+            "minecraft:cake",
+            "minecraft:cooked_salmon",
+            "minecraft:pufferfish",
+            "minecraft:sunflower"
+        ],
+        "1@minecraft/overworld:2:00000000-0000-0000-0000-000000000001": [
+            "#level",
+            "minecraft:cake",
+            "minecraft:orange_tulip",
+            "minecraft:soul_lantern"
+        ],
+        "1@minecraft/overworld:3:00000000-0000-0000-0000-000000000001": [
+            "#level"
+        ],
+        "2@minecraft/the_nether:1:00000000-0000-0000-0000-000000000001": [
+            "#level",
+            "minecraft:cake",
+            "minecraft:orange_tulip",
+            "minecraft:poisonous_potato"
+        ]
+    }
+}

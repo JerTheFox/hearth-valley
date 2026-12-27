@@ -1,0 +1,78 @@
+{
+    formatVersion: 3,
+    marked: {},
+    next: 9,
+    players: {
+        00000000-0000-0000-0000-000000000001: [
+            {
+                author: "Tom Abbott",
+                colony: "1@minecraft/overworld",
+                day: 2,
+                holiday: "",
+                id: 1,
+                key: "hearthvalley.line.letter.gift_special.optimist.1",
+                present: '{count:1,id:"minecraft:fishing_rod"}',
+                read: 0b,
+                taken: 0b
+            },
+            {
+                author: "Tom Abbott",
+                colony: "1@minecraft/overworld",
+                day: 2,
+                holiday: "",
+                id: 3,
+                key: "hearthvalley.line.letter.gift_special.optimist.1.f",
+                present: '{components:{"minecraft:lore":[\'{"color":"gray","italic":false,"translate":"hearthvalley.present.from","with":["Tom Abbott",{"translate":"com.minecolonies.job.fisherman"}]}\',\'{"color":"gray","italic":false,"translate":"hearthvalley.book.village.date","with":[{"translate":"hearthvalley.season.spring"},3,1]}\']},count:1,id:"minecraft:decorated_pot"}',
+                read: 0b,
+                taken: 0b
+            },
+            {
+                author: "Tom Abbott",
+                colony: "1@minecraft/overworld",
+                day: 2,
+                holiday: "",
+                id: 4,
+                key: "hearthvalley.line.letter.gift_first.optimist.1.f",
+                present: '{count:1,id:"minecraft:nautilus_shell"}',
+                read: 0b,
+                taken: 0b
+            },
+            {
+                author: "Ann Abbott",
+                colony: "1@minecraft/overworld",
+                day: 2,
+                holiday: "",
+                id: 5,
+                key: "hearthvalley.line.letter.note.optimist.1",
+                present: "",
+                read: 0b,
+                taken: 1b
+            },
+            {
+                author: "Ann Abbott",
+                colony: "1@minecraft/overworld",
+                day: 2,
+                holiday: "",
+                id: 6,
+                key: "hearthvalley.line.letter.gift_first.optimist.1",
+                present: '{count:4,id:"minecraft:orange_tulip"}',
+                read: 0b,
+                taken: 0b
+            }
+        ]
+    },
+    special: {
+        00000000-0000-0000-0000-000000000001: {
+            "1@minecraft/overworld": 2
+        }
+    },
+    specials: {
+        "1@minecraft/overworld:12:00000000-0000-0000-0000-000000000001": 1
+    },
+    waiting: [],
+    written: {
+        00000000-0000-0000-0000-000000000001: {
+            "1@minecraft/overworld": [I; 2, 2, 2, 2, 2]
+        }
+    }
+}

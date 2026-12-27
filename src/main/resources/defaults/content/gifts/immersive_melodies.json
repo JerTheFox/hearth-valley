@@ -1,0 +1,29 @@
+{
+  "_comment": "What colonists think of Immersive Melodies's items: added after the lists of gifts.json, read only where the mod is installed.",
+  "mod": "immersive_melodies",
+  "characters": {
+    "quiet": {
+      "dislike": [
+        "immersive_melodies:trumpet"
+      ]
+    },
+    "grumbler": {
+      "dislike": [
+        "immersive_melodies:bagpipe"
+      ]
+    },
+    "chatterbox": {
+      "love": [
+        "immersive_melodies:tiny_drum"
+      ]
+    },
+    "dreamer": {
+      "like": [
+        "immersive_melodies:flute"
+      ],
+      "love": [
+        "immersive_melodies:lute"
+      ]
+    }
+  }
+}

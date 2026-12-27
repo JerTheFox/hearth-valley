@@ -1,0 +1,127 @@
+{
+    birthdayGifts: {
+        "1:1:00000000-0000-0000-0000-000000000001": 0L
+    },
+    counted: {
+        "1:1:00000000-0000-0000-0000-000000000001": [L;],
+        "2:1:00000000-0000-0000-0000-000000000001": [L; 0L]
+    },
+    formatVersion: 1,
+    known: {
+        "1:1:00000000-0000-0000-0000-000000000001": {
+            "minecraft:cake": "LIKE",
+            "minecraft:sunflower": "LIKE"
+        }
+    },
+    missed: {
+        "2:1:00000000-0000-0000-0000-000000000001": [
+            "minecraft:command_block"
+        ]
+    },
+    sets: {
+        "1:1": {
+            character: "optimist",
+            job: "fisherman",
+            own: {
+                DISLIKE: [
+                    "minecraft:wither_rose",
+                    "minecraft:clay",
+                    "minecraft:dead_bush"
+                ],
+                HATE: [
+                    "minecraft:pufferfish"
+                ],
+                LIKE: [
+                    "minecraft:cake",
+                    "minecraft:sunflower",
+                    "minecraft:orange_tulip"
+                ],
+                LOVE: [
+                    "minecraft:prismarine_shard"
+                ],
+                NEUTRAL: [
+                    "minecraft:bowl",
+                    "minecraft:lapis_lazuli",
+                    "minecraft:cobblestone_slab",
+                    "minecraft:glass",
+                    "minecraft:torch"
+                ]
+            },
+            work: {
+                DISLIKE: [
+                    "minecraft:dirt",
+                    "minecraft:nether_wart"
+                ],
+                HATE: [
+                    "minecraft:phantom_membrane"
+                ],
+                LIKE: [
+                    "minecraft:salmon",
+                    "minecraft:cooked_cod"
+                ],
+                LOVE: [
+                    "minecraft:cooked_salmon"
+                ],
+                NEUTRAL: [
+                    "minecraft:kelp",
+                    "minecraft:cod",
+                    "minecraft:chest",
+                    "minecraft:ink_sac",
+                    "minecraft:redstone"
+                ]
+            }
+        },
+        "2:1": {
+            character: "optimist",
+            job: "",
+            own: {
+                DISLIKE: [
+                    "minecraft:wither_rose",
+                    "minecraft:sand",
+                    "minecraft:kelp"
+                ],
+                HATE: [
+                    "minecraft:poisonous_potato"
+                ],
+                LIKE: [
+                    "minecraft:cake",
+                    "minecraft:orange_tulip",
+                    "minecraft:glow_berries"
+                ],
+                LOVE: [
+                    "minecraft:rabbit_foot"
+                ],
+                NEUTRAL: [
+                    "minecraft:oak_planks",
+                    "minecraft:paper",
+                    "minecraft:brick",
+                    "minecraft:white_wool",
+                    "minecraft:potato"
+                ]
+            },
+            work: {
+                DISLIKE: [
+                    "minecraft:stick",
+                    "minecraft:cobbled_deepslate"
+                ],
+                HATE: [
+                    "minecraft:fermented_spider_eye"
+                ],
+                LIKE: [
+                    "minecraft:oxeye_daisy",
+                    "minecraft:painting"
+                ],
+                LOVE: [
+                    "minecraft:cookie"
+                ],
+                NEUTRAL: [
+                    "minecraft:sugar_cane",
+                    "minecraft:flint_and_steel",
+                    "minecraft:lapis_lazuli",
+                    "minecraft:compass",
+                    "minecraft:leather"
+                ]
+            }
+        }
+    }
+}

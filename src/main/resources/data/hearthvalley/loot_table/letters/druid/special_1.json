@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:empty",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:decorated_pot",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:pot_decorations": [
+                  "minecraft:guster_pottery_sherd",
+                  "minecraft:guster_pottery_sherd",
+                  "minecraft:guster_pottery_sherd",
+                  "minecraft:guster_pottery_sherd"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "_comment": "Cohesion of a colony, 0 to 100: how much its people get along with each other and with its mayors (owner and officers), beside MineColonies' happiness. It starts at base and each part adds or takes up to its weight, whatever the size of the colony; nobody left unvisited takes anything away. fondness: how fond the colony is of its mayors, on average over the circle of those closest to them, all of the weight at rapport full. talks: the mayors' talks over the last days, up to aDay different people a day and aWeekWithOne with one person a week, all of the weight at goalPerGrownUp for each grown-up but never more than goal. friends: friendships between colonists, all of the weight at one pair for every grownUpsPerPair grown-ups. requests: how the requests of the last 28 days ended, each by its share of all that ended, counted as if there were atLeast. Those done add up to done, all of it at doneShare. Those nobody answered take up to ignored: nothing until ignoredOver, all of it when nobody answered any; saying no is an answer. Those failed take up to failed, all of it at failedShare. Those closed because someone died or left don't count. grudges: those whose rapport with the mayors is at from or below; they take the whole weight when they are the share of the grown-ups. Days no mayor played don't count. bands: from which value the colony reads as warm, calm or cool; below cool it is apart. format: which formula the file is for; a file of another one isn't used.",
+  "format": 2,
+  "base": 45,
+  "fondness": {"weight": 20, "circle": 20, "full": 60},
+  "talks": {"weight": 10, "days": 28, "aDay": 5, "aWeekWithOne": 2, "goal": 56, "goalPerGrownUp": 8},
+  "friends": {"weight": 10, "grownUpsPerPair": 2},
+  "requests": {"done": 15, "doneShare": 0.5, "ignored": 5, "ignoredOver": 0.5, "failed": 5, "failedShare": 0.25, "atLeast": 10},
+  "grudges": {"weight": 15, "from": -20, "share": 0.25},
+  "bands": {"warm": 65, "calm": 45, "cool": 30}
+}

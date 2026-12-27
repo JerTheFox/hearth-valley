@@ -1,0 +1,34 @@
+{
+  "_comment": "What colonists think of Handcrafted's items: added after the lists of gifts.json, read only where the mod is installed.",
+  "mod": "handcrafted",
+  "everyone": {
+    "like": [
+      "handcrafted:white_cushion"
+    ],
+    "neutral": [
+      "handcrafted:wood_plate"
+    ]
+  },
+  "jobs": {
+    "baker": {
+      "neutral": [
+        "handcrafted:oven"
+      ]
+    },
+    "builder": {
+      "like": [
+        "handcrafted:hammer"
+      ]
+    },
+    "teacher": {
+      "like": [
+        "handcrafted:stackable_book"
+      ]
+    },
+    "florist": {
+      "neutral": [
+        "handcrafted:terracotta_medium_pot"
+      ]
+    }
+  }
+}

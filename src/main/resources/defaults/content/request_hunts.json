@@ -1,0 +1,39 @@
+{
+  "_comment": "What colonists ask to hunt in requests, and how many. kill: monsters to kill, by difficulty; count is how many, also names others that count as well. \"hostile\" is any monster, those of raids and of other mods too. loot: what monsters drop, brought to whoever asks; wherever it is from. One of the difficulty's kill and loot is asked for. Kills count when made by hand or with something shot or thrown by whoever took the request, or by another player of the colony no further than helperBlocks from them; so do those that burn down within five seconds of such a blow. Those by traps, guards and lava don't. eager: those with these jobs or characters ask to hunt times as often as the others. nether: asked for only once one of the colony's players who are in the game has been to the Nether. restDays: what nobody took on, or somebody failed, isn't asked for in the colony for so many days. Nobody asks for loot they dislike. Without monsters (on peaceful, or with their spawning turned off) nobody asks at all. Monsters and items of mods that aren't installed are left out. format: which rules the file is for; a file of others isn't used.",
+  "format": 1,
+  "restDays": 14,
+  "helperBlocks": 32,
+  "eager": {
+    "times": 2,
+    "jobs": ["knight", "huscarl", "cavalry", "druid", "ranger", "marksman", "combattraining", "archertraining", "alchemist"],
+    "characters": ["worrier"]
+  },
+  "nether": ["minecraft:blaze", "minecraft:wither_skeleton", "minecraft:blaze_rod", "minecraft:ghast_tear"],
+  "kill": {
+    "medium": {
+      "minecraft:zombie": {"count": 10, "also": ["minecraft:husk", "minecraft:drowned", "minecraft:zombie_villager"]},
+      "minecraft:skeleton": {"count": 8, "also": ["minecraft:stray", "minecraft:bogged"]},
+      "minecraft:spider": {"count": 6, "also": ["minecraft:cave_spider"]},
+      "minecraft:creeper": {"count": 4}
+    },
+    "hard": {
+      "hostile": {"count": 25},
+      "minecraft:enderman": {"count": 2},
+      "minecraft:blaze": {"count": 6},
+      "minecraft:wither_skeleton": {"count": 3}
+    }
+  },
+  "loot": {
+    "medium": {
+      "minecraft:rotten_flesh": {"count": 16},
+      "minecraft:bone": {"count": 12},
+      "minecraft:spider_eye": {"count": 4},
+      "minecraft:gunpowder": {"count": 5}
+    },
+    "hard": {
+      "minecraft:ender_pearl": {"count": 2},
+      "minecraft:blaze_rod": {"count": 3},
+      "minecraft:ghast_tear": {"count": 1}
+    }
+  }
+}

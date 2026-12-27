@@ -1,0 +1,44 @@
+{
+  "type": "minecraft:empty",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:beehive",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:bees": [
+                  {
+                    "entity_data": {
+                      "id": "minecraft:bee"
+                    },
+                    "ticks_in_hive": 0,
+                    "min_ticks_in_hive": 600
+                  },
+                  {
+                    "entity_data": {
+                      "id": "minecraft:bee"
+                    },
+                    "ticks_in_hive": 0,
+                    "min_ticks_in_hive": 600
+                  },
+                  {
+                    "entity_data": {
+                      "id": "minecraft:bee"
+                    },
+                    "ticks_in_hive": 0,
+                    "min_ticks_in_hive": 600
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

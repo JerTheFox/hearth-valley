@@ -1,0 +1,20 @@
+{
+  "parent": "hearthvalley:take_request",
+  "display": {
+    "icon": {
+      "id": "minecraft:white_tulip"
+    },
+    "title": {
+      "translate": "advancements.hearthvalley.be_there.title"
+    },
+    "description": {
+      "translate": "advancements.hearthvalley.be_there.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

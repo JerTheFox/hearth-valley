@@ -1,0 +1,53 @@
+{
+  "type": "minecraft:empty",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_rocket",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 8
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:fireworks": {
+                  "flight_duration": 2,
+                  "explosions": [
+                    {
+                      "shape": "large_ball",
+                      "colors": [
+                        11743532,
+                        14602026
+                      ],
+                      "fade_colors": [
+                        15790320
+                      ],
+                      "has_twinkle": true
+                    },
+                    {
+                      "shape": "star",
+                      "colors": [
+                        6719955,
+                        4312372
+                      ],
+                      "has_trail": true
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:cake"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "_comment": "What colonists think of Productive Bees's items: added after the lists of gifts.json, read only where the mod is installed.",
+  "mod": "productivebees",
+  "everyone": {
+    "neutral": [
+      "productivebees:wax"
+    ],
+    "dislike": [
+      "productivebees:bee_bomb"
+    ]
+  },
+  "jobs": {
+    "beekeeper": {
+      "love": [
+        "productivebees:honey_treat",
+        "productivebees:sturdy_bee_cage"
+      ],
+      "like": [
+        "productivebees:bee_cage",
+        "productivebees:sugarbag_honeycomb",
+        "productivebees:petrified_honey"
+      ]
+    }
+  },
+  "characters": {
+    "worrier": {
+      "hate": [
+        "productivebees:bee_bomb_angry"
+      ]
+    }
+  },
+  "oddLoves": [
+    "productivebees:petrified_honey"
+  ]
+}

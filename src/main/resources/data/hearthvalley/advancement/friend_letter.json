@@ -1,0 +1,20 @@
+{
+  "parent": "hearthvalley:first_friend",
+  "display": {
+    "icon": {
+      "id": "minecraft:paper"
+    },
+    "title": {
+      "translate": "advancements.hearthvalley.friend_letter.title"
+    },
+    "description": {
+      "translate": "advancements.hearthvalley.friend_letter.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

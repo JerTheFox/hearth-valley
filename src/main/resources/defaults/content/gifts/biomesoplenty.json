@@ -1,0 +1,45 @@
+{
+  "_comment": "What colonists think of Biomes O' Plenty's items: added after the lists of gifts.json, read only where the mod is installed.",
+  "mod": "biomesoplenty",
+  "everyone": {
+    "like": [
+      "biomesoplenty:rose",
+      "biomesoplenty:lavender",
+      "biomesoplenty:wildflower"
+    ],
+    "dislike": [
+      "biomesoplenty:bramble"
+    ],
+    "hate": [
+      "biomesoplenty:flesh"
+    ]
+  },
+  "jobs": {
+    "florist": {
+      "love": [
+        "biomesoplenty:blue_hydrangea"
+      ],
+      "like": [
+        "biomesoplenty:violet",
+        "biomesoplenty:goldenrod"
+      ]
+    },
+    "farmer": {
+      "like": [
+        "biomesoplenty:barley"
+      ]
+    }
+  },
+  "characters": {
+    "curious": {
+      "like": [
+        "biomesoplenty:rose_quartz_chunk"
+      ]
+    },
+    "superstitious": {
+      "dislike": [
+        "biomesoplenty:eyebulb"
+      ]
+    }
+  }
+}

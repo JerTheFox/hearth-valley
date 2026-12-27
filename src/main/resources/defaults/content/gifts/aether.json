@@ -1,0 +1,33 @@
+{
+  "_comment": "What colonists think of The Aether's items: added after the lists of gifts.json, read only where the mod is installed.",
+  "mod": "aether",
+  "everyone": {
+    "like": [
+      "aether:candy_cane",
+      "aether:blue_berry"
+    ],
+    "neutral": [
+      "aether:holystone",
+      "aether:skyroot_stick"
+    ],
+    "dislike": [
+      "aether:swet_ball"
+    ]
+  },
+  "characters": {
+    "dreamer": {
+      "like": [
+        "aether:golden_feather",
+        "aether:aechor_petal"
+      ]
+    },
+    "proud": {
+      "like": [
+        "aether:zanite_gemstone"
+      ]
+    }
+  },
+  "oddLoves": [
+    "aether:music_disc_aether_tune"
+  ]
+}

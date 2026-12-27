@@ -1,0 +1,27 @@
+{
+  "_comment": "What colonists think of Tide's items: added after the lists of gifts.json, read only where the mod is installed.",
+  "mod": "tide",
+  "oddLoves": [
+    "tide:pocket_watch",
+    "tide:lunar_calendar"
+  ],
+  "jobs": {
+    "fisherman": {
+      "love": [
+        "tide:iron_fishing_rod",
+        "tide:fishing_journal"
+      ],
+      "like": [
+        "tide:lucky_bait",
+        "tide:bait",
+        "tide:rainbow_trout"
+      ],
+      "neutral": [
+        "tide:carp"
+      ],
+      "dislike": [
+        "tide:fish_bone"
+      ]
+    }
+  }
+}

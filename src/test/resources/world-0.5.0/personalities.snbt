@@ -1,0 +1,10 @@
+{
+    archetypes: {
+        "1@minecraft/overworld:1": "optimist",
+        "1@minecraft/overworld:2": "optimist",
+        "1@minecraft/overworld:3": "optimist",
+        "2@minecraft/the_nether:1": "optimist",
+        "2@minecraft/the_nether:2": "optimist"
+    },
+    formatVersion: 2
+}
