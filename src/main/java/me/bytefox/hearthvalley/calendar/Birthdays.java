@@ -21,9 +21,9 @@ import me.bytefox.hearthvalley.events.ModEvents;
 import me.bytefox.hearthvalley.feed.Feed;
 
 /**
- * Each colonist's birthday on the colony calendar: a free day of the year picked when the calendar first meets them, a
- * child met after its first day the day it does (they were born in the colony). On the day the village hears of it. A player learns a birthday
- * from the colonist or a neighbour and may wish them a happy birthday once a year. Server thread only.
+ * Each colonist's birthday on the colony calendar: a free day of the year, but not today, picked when the calendar first
+ * meets them, a child met after its first day the day it does (they were born in the colony). On the day the village
+ * hears of it. A player learns a birthday from the colonist or a neighbour and may wish them a happy birthday once a year. Server thread only.
  */
 public final class Birthdays {
     private final ColonyCalendar calendar;
@@ -72,7 +72,7 @@ public final class Birthdays {
         if (day == null) {
             // A child met after the calendar's first day was born in the colony that day; those living there before get any day.
             boolean born = citizen.isChild() && now.day() > 0;
-            day = born ? now.dayOfYear() : free(calendar.data().births(ColonyKey.of(citizen.getColony())), now.seasonDays() * 4);
+            day = born ? now.dayOfYear() : free(calendar.data().births(ColonyKey.of(citizen.getColony())), now);
             calendar.data().birth(key, day);
             // Met after the first day: born here, or come to live here this year.
             if (now.day() > 0) {
@@ -89,16 +89,20 @@ public final class Birthdays {
         return day % (now.seasonDays() * 4);
     }
 
-    /** A day nobody in the colony has yet, if there is one; any day once the year is full. */
-    private static int free(Set<Integer> births, int yearDays) {
+    /**
+     * A day nobody in the colony has yet, if there is one; any day once the year is full. Never today: the village has
+     * heard whose day it is, and this one would pass in silence.
+     */
+    private static int free(Set<Integer> births, CalendarDate now) {
+        int yearDays = now.seasonDays() * 4;
         Set<Integer> taken = births.stream().map(day -> day % yearDays).collect(Collectors.toSet());
         List<Integer> days = new ArrayList<>();
         for (int day = 0; day < yearDays; day++) {
-            if (!taken.contains(day)) {
+            if (!taken.contains(day) && day != now.dayOfYear()) {
                 days.add(day);
             }
         }
-        return days.isEmpty() ? Dice.random().nextInt(yearDays) : days.get(Dice.random().nextInt(days.size()));
+        return days.isEmpty() ? (now.dayOfYear() + 1 + Dice.random().nextInt(yearDays - 1)) % yearDays : days.get(Dice.random().nextInt(days.size()));
     }
 
     /** The colonist's birthday as a date of the current year, for words: season and day. */

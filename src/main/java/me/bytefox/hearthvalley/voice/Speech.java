@@ -178,11 +178,11 @@ public final class Speech {
         return unread ? UNREAD_LENGTH : text.length();
     }
 
-    /** A colonist and players by id, to find again a few ticks later. */
-    private record Who(MinecraftServer server, ColonyKey colony, int citizenId, List<UUID> players) {
+    /** A colonist and players by id, to find again a few ticks later; the name too, as a dead colonist's number goes to a newcomer. */
+    private record Who(MinecraftServer server, ColonyKey colony, int citizenId, String name, List<UUID> players) {
         static Who of(ICitizenData citizen, List<ServerPlayer> players) {
             var level = citizen.getColony().getWorld();
-            return new Who(level == null ? null : level.getServer(), ColonyKey.of(citizen.getColony()), citizen.getId(),
+            return new Who(level == null ? null : level.getServer(), ColonyKey.of(citizen.getColony()), citizen.getId(), citizen.getName(),
                     players.stream().map(ServerPlayer::getUUID).toList());
         }
 
@@ -194,7 +194,7 @@ public final class Speech {
                 return Optional.empty();
             }
             ICitizenData citizen = Optional.ofNullable(Citizens.colony(colony))
-                    .map(home -> home.getCitizenManager().getCivilian(citizenId)).orElse(null);
+                    .map(home -> home.getCitizenManager().getCivilian(citizenId)).filter(found -> name.equals(found.getName())).orElse(null);
             List<ServerPlayer> online = players.stream().map(id -> server.getPlayerList().getPlayer(id))
                     .filter(java.util.Objects::nonNull).toList();
             return citizen == null || online.isEmpty() ? Optional.empty() : Optional.of(new Found(citizen, online));

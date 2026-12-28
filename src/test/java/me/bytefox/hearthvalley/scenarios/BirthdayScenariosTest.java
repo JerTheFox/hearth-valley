@@ -78,6 +78,24 @@ class BirthdayScenariosTest {
         assertEquals(3, days.size(), "no two on one day while the year has room");
     }
 
+    /** The village hears of birthdays as the day begins: one given out later that day would pass in silence. */
+    @Test
+    void whoComesToLiveHereIsntBornToday() throws Exception {
+        List<Integer> before = stage.citizens.stream().map(citizen -> stage.birthdays.birthday(citizen).orElseThrow()).toList();
+        CalendarDate now = stage.calendar.date(Stage.COLONY).orElseThrow();
+        int year = now.seasonDays() * 4;
+        Set<Integer> days = new HashSet<>(before);
+        for (int id = 10; id < 10 + year - before.size() - 1; id++) {
+            int day = stage.birthdays.birthday(stage.newcomer(id, "Newcomer " + id)).orElseThrow();
+            assertTrue(day != now.dayOfYear(), id + " was born today");
+            assertTrue(days.add(day), id + " shares a birthday while the year has room");
+        }
+        for (int id = 1000; id < 1000 + year; id++) {
+            assertFalse(stage.birthdays.today(stage.newcomer(id, "Latecomer " + id)), "the year is full but for today");
+        }
+        assertEquals(before, stage.citizens.subList(0, 3).stream().map(citizen -> stage.birthdays.birthday(citizen).orElseThrow()).toList());
+    }
+
     @Test
     void aChildIsBornOnTheDayTheCalendarMeetsThem() throws Exception {
         ICitizenData baby = stage.newcomer(9, "Baby Lowe");

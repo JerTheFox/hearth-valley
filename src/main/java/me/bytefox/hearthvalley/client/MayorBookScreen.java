@@ -142,7 +142,7 @@ public final class MayorBookScreen extends Screen {
             }
             BookStyle.mark(graphics, one.icon(), x + 4, y + 3, ICON);
             if (one.fresh()) {
-                BookStyle.star(graphics, font, x + 4 + ICON + 2, y + 2);
+                BookStyle.star(graphics, x + 4 + ICON + 2, y + 2);
             }
             if (canvas.over(x, y, SheetLayout.STRIP, SheetLayout.TAB_HEIGHT)) {
                 canvas.tipAt(sheet.tabTip(i, font.width(one.title())), one.title());

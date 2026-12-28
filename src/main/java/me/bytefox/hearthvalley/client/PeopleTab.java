@@ -83,7 +83,7 @@ final class PeopleTab implements BookTab {
         if (picked == null) {
             wideList.toTop();
         }
-        picked = null;
+        close();
         trail.clear();
         visiting = false;
     }
@@ -91,6 +91,7 @@ final class PeopleTab implements BookTab {
     /** A colonist's page opened from another tab, by {@code colony:citizen}. */
     void visit(String key) {
         search.clear();
+        close();
         visiting = true;
         trail.clear();
         find(key).ifPresent(person -> pick(person, true));
@@ -110,10 +111,16 @@ final class PeopleTab implements BookTab {
 
     private void pick(PeopleList.Person person, boolean scrollTo) {
         picked = person;
+        state.open(person);
         reveal = scrollTo;
         page.toTop();
         focus.accept(null);
         MayorBookScreen.turnPage();
+    }
+
+    private void close() {
+        picked = null;
+        state.leavePage();
     }
 
     private void back() {
@@ -121,7 +128,7 @@ final class PeopleTab implements BookTab {
             pick(trail.pop(), true);
             return;
         }
-        picked = null;
+        close();
         if (visiting) {
             visiting = false;
             leave.run();
@@ -172,6 +179,7 @@ final class PeopleTab implements BookTab {
         // Beside the list there is nothing to go back to, unless a name led here.
         Runnable back = sheet.split() && !visiting && trail.isEmpty() ? null : this::back;
         canvas.scrolled(page, pageX, y, pageWidth, height, top -> person.draw(top, back));
+        person.star(y, height);
     }
 
     private void list(BookCanvas canvas, Scroll scroll, int x, int y, int width, int height) {
@@ -270,9 +278,6 @@ final class PeopleTab implements BookTab {
         var friend = person.friend();
         boolean open = person == picked;
         canvas.ground(x - 3, y - 3, width + 6, SheetLayout.CARD + 5, open);
-        if (canvas.over(x - 3, y - 3, width + 6, SheetLayout.CARD + 5) && state.freshInList(person)) {
-            state.glance(person);
-        }
         canvas.onClick(x - 3, y - 3, width + 6, SheetLayout.CARD + 5, () -> {
             visiting = false;
             trail.clear();
@@ -298,8 +303,8 @@ final class PeopleTab implements BookTab {
         // The last letter's own gap may stick out: the longest name with a cake is that much wider.
         Component name = BookStyle.fit(canvas.font, Component.literal(friend.name()), x + width + 1 - nameX);
         canvas.text(name, nameX, y, open ? BookStyle.TITLE : BookStyle.INK);
-        if (state.freshInList(person)) {
-            BookStyle.star(graphics, canvas.font, SheetLayout.starRight(nameX, canvas.font.width(name), canvas.font.width("*"), x + width), y - 1);
+        if (state.fresh(person)) {
+            BookStyle.star(graphics, SheetLayout.starRight(nameX, canvas.font.width(name), BookStyle.STAR, x + width), y - 1);
         }
         int heartsX = x + width - BookStyle.heartsWidth();
         int jobX = x;

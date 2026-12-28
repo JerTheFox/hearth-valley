@@ -23,6 +23,8 @@ import org.junit.jupiter.api.Test;
 
 /** A colonist walks up to a player new to the colony and hands them the mayor's book, once. */
 class HandoverScenariosTest {
+    /** What the book is, and how to talk to people. */
+    private static final List<String> TOLD = List.of("hearthvalley.book.given", "hearthvalley.book.talk");
     private Stage stage;
     private ICitizenData darcy;
     private AbstractEntityCitizen body;
@@ -71,10 +73,11 @@ class HandoverScenariosTest {
         distance = 2;
         wait(20);
         assertTrue(stage.chat.isEmpty(), "before the colonist has spoken: " + stage.chat);
-        assertTrue(stage.runUntil(() -> stage.chat.size() >= 2, java.time.Duration.ofSeconds(5)), stage.chat.toString());
-        assertEquals(2, stage.chat.size());
+        assertTrue(stage.runUntil(() -> stage.chat.size() >= 3, java.time.Duration.ofSeconds(5)), stage.chat.toString());
+        assertEquals(3, stage.chat.size());
         assertTrue(stage.chat.get(0).startsWith("<Darcy Abbott> hearthvalley.line.book.give."), stage.chat.toString());
         assertTrue(stage.chat.get(1).contains("Darcy Abbott") || stage.chat.get(1).equals("hearthvalley.book.given"), stage.chat.toString());
+        assertEquals("hearthvalley.book.talk", stage.chat.get(2));
     }
 
     @Test
@@ -84,7 +87,20 @@ class HandoverScenariosTest {
         assertEquals(List.of("Alex"), given);
         when(stage.colony.getCitizenManager().getCivilian(darcy.getId())).thenReturn(null);
         assertTrue(stage.runUntil(() -> !stage.chat.isEmpty(), java.time.Duration.ofSeconds(5)));
-        assertEquals(1, stage.chat.size(), stage.chat.toString());
+        assertEquals(TOLD, stage.chat);
+    }
+
+    /** A dead colonist's number goes to the next newcomer, who knows nothing of the book. */
+    @Test
+    void aNewcomerWithTheirNumberDoesntSpeakForThem() throws Exception {
+        distance = 2;
+        handover.tick(stage.server());
+        assertEquals(List.of("Alex"), given);
+        stage.citizens.remove(darcy);
+        stage.newcomer(darcy.getId(), "Kim Lee");
+        stage.runTicks(300);
+        assertEquals(List.of(), stage.chat.stream().filter(line -> line.startsWith("<")).toList());
+        assertEquals(TOLD, stage.chat, "what the book is they are told all the same");
     }
 
     private static HandoverData restarted(HandoverData data) {
@@ -104,10 +120,10 @@ class HandoverScenariosTest {
         assertEquals(List.of(), stage.chat);
         when(players.getPlayer(id)).thenReturn(stage.player);
         handover.welcome(stage.player);
-        assertEquals(1, stage.chat.size(), stage.chat.toString());
+        assertEquals(TOLD, stage.chat);
         handover.welcome(stage.player);
         wait(300);
-        assertEquals(1, stage.chat.size(), stage.chat.toString());
+        assertEquals(TOLD, stage.chat);
         assertEquals(List.of("Alex"), given);
     }
 
@@ -117,7 +133,7 @@ class HandoverScenariosTest {
         handover.tick(stage.server());
         handover.welcome(stage.player);
         stage.runTicks(300);
-        assertEquals(1, stage.chat.stream().filter(line -> !line.startsWith("<")).count(), stage.chat.toString());
+        assertEquals(TOLD, stage.chat.stream().filter(line -> !line.startsWith("<")).toList());
     }
 
     @Test
@@ -131,10 +147,10 @@ class HandoverScenariosTest {
         HandoverData read = restarted(data);
         handover.attach(read);
         handover.welcome(stage.player);
-        assertEquals(1, stage.chat.size(), stage.chat.toString());
+        assertEquals(TOLD, stage.chat);
         handover.attach(restarted(read));
         handover.welcome(stage.player);
-        assertEquals(1, stage.chat.size(), "told once: " + stage.chat);
+        assertEquals(TOLD, stage.chat, "told once");
         handover.tick(stage.server());
         assertEquals(List.of("Alex"), given);
     }

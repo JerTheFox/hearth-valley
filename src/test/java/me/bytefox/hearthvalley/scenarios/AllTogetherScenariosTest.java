@@ -57,7 +57,7 @@ class AllTogetherScenariosTest {
         }
         when(stage.citizens.get(0).getHomeBuilding()).thenReturn(house);
         when(stage.citizens.get(1).getHomeBuilding()).thenReturn(house);
-        when(stage.colony.getRaiderManager().isRaided()).thenReturn(false);
+        stage.raid(false);
         when(stage.colony.getOverallHappiness()).thenReturn(7.0);
         when(stage.colony.getEventDescriptionManager().getEventDescriptions()).thenAnswer(invocation -> List.copyOf(log));
         watch = new ColonyWatch(stage.moods, stage::now, stage.grief::mourners, stage.feed);
@@ -102,10 +102,10 @@ class AllTogetherScenariosTest {
 
         // The mood: mourning after the death, a raid breaks into it at once and its end brings relief.
         assertEquals(Mood.GRIEF, stage.moods.leading(stage.colony).mood());
-        when(stage.colony.getRaiderManager().isRaided()).thenReturn(true);
+        stage.raid(true);
         watch.check(stage.colony);
         assertEquals(Mood.PANIC, stage.moods.leading(stage.colony).mood());
-        when(stage.colony.getRaiderManager().isRaided()).thenReturn(false);
+        stage.raid(false);
         watch.check(stage.colony);
         assertTrue(List.of(Mood.RELIEF, Mood.GRIEF).contains(stage.moods.leading(stage.colony).mood()));
 

@@ -12,6 +12,7 @@ import com.minecolonies.api.colony.permissions.Action;
 import com.minecolonies.core.client.gui.WindowInteraction;
 import com.minecolonies.core.network.messages.server.colony.TownHallRenameMessage;
 import me.bytefox.hearthvalley.book.MayorBookItem;
+import me.bytefox.hearthvalley.bubbles.SpeechBubbles;
 import me.bytefox.hearthvalley.client.ClientSettings;
 import me.bytefox.hearthvalley.client.MayorBookScreen;
 import me.bytefox.hearthvalley.client.TalkMenuScreen;
@@ -505,9 +506,34 @@ final class RequestCheck {
         mark("hungry");
         clearChat();
         steps.shot("1-hungry");
+        ask("status rain");
+        mark("bad_weather");
+        steps.shot("2-rain");
+        ask("status rest");
+        mark("house_big");
+        steps.shot("3-rest");
+        // A line over the head goes above both.
+        steps.add(() -> {
+            SpeechBubbles.say(view().getEntityId(), Component.literal("A quiet day. I could do with a hand, though."));
+            return true;
+        });
+        steps.shot("4-rest-bubble");
+        look();
         click(false);
         opened(2);
         close();
+        ask("status none");
+        mark("queststart");
+        steps.add(() -> {
+            SpeechBubbles.clear();
+            return true;
+        });
+        steps.shot("5-once");
+        steps.add(() -> {
+            SpeechBubbles.say(view().getEntityId(), Component.literal("A quiet day. I could do with a hand, though."));
+            return true;
+        });
+        steps.shot("6-once-bubble");
     }
 
     private void talk() {

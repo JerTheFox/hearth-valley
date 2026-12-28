@@ -213,7 +213,12 @@ final class RequestSetup {
             case "bond" -> command(player, "hvdebug bond " + colonist.getId() + " " + others.getFirst().getId());
             case "list" -> command(player, "hvdebug request");
             case "tomorrow" -> command(player, "time add 24000");
-            case "status" -> status = parts[1].equals("eat") ? VisibleCitizenStatus.EAT : null;
+            case "status" -> status = switch (parts[1]) {
+                case "eat" -> VisibleCitizenStatus.EAT;
+                case "rest" -> VisibleCitizenStatus.HOUSE;
+                case "rain" -> VisibleCitizenStatus.BAD_WEATHER;
+                default -> null;
+            };
             case "theirs" -> {
                 theirs = parts[1].equals("on");
                 if (theirs) {

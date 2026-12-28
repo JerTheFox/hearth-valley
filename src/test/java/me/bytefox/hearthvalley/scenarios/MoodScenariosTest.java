@@ -35,7 +35,7 @@ class MoodScenariosTest {
         MoodTable table = MoodTable.parse(ContentLibrary.bundled(MoodTable.FILE));
         moods = new ColonyMoods(() -> table, () -> now, stage.events);
         watch = new ColonyWatch(moods, () -> now, stage.grief::mourners, stage.feed);
-        when(stage.colony.getRaiderManager().isRaided()).thenReturn(false);
+        stage.raid(false);
         when(stage.colony.getOverallHappiness()).thenReturn(7.0);
         when(stage.colony.getEventDescriptionManager().getEventDescriptions()).thenAnswer(invocation -> List.copyOf(log));
         watch.check(stage.colony);
@@ -55,10 +55,10 @@ class MoodScenariosTest {
 
     @Test
     void aRaidBringsPanicForAsLongAsItLastsThenRelief() {
-        when(stage.colony.getRaiderManager().isRaided()).thenReturn(true);
+        stage.raid(true);
         watchFor(DAY / 8);
         assertEquals(Mood.PANIC, moods.leading(stage.colony).mood());
-        when(stage.colony.getRaiderManager().isRaided()).thenReturn(false);
+        stage.raid(false);
         watchFor(200);
         assertEquals(Mood.RELIEF, moods.leading(stage.colony).mood(), "the panic is over with the raid");
     }

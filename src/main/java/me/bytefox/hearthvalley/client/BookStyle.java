@@ -22,11 +22,9 @@ final class BookStyle {
     static final int TITLE = 0x8A2F22;
     /** What is second: a job, a count, a hint. */
     static final int FADED = 0x8A7556;
-    /** The star of something new the player hasn't looked at yet: the gold of the book's bookmark, and its shade. */
+    /** Something new the player hasn't looked at yet: the gold of the book's bookmark, and its shade. */
     static final int NEW = 0xCE9729;
     static final int NEW_SHADE = 0x8A6420;
-    /** The star's glint at the top of its hop. */
-    static final int NEW_GLINT = 0xF0D070;
     /** A button that can't be pressed now. */
     static final int INACTIVE = 0x7A6A55;
     /** A paper sheet's frame and the paper itself. */
@@ -141,17 +139,22 @@ final class BookStyle {
         graphics.fill(x, y + 3, x + 5, y + 6, color);
     }
 
-    /** The star of something new, in a slot's or a tab's top right corner. */
-    static void star(GuiGraphics graphics, Font font, int right, int top) {
+    private static final ResourceLocation NEW_STAR = ResourceLocation.fromNamespaceAndPath(HearthValley.MODID, "textures/gui/new_star.png");
+    private static final ResourceLocation NEW_STAR_GLINT = ResourceLocation.fromNamespaceAndPath(HearthValley.MODID, "textures/gui/new_star_glint.png");
+    /** The star's width and height with its outline: a spark of four rays. */
+    static final int STAR = 9;
+    /** How high it hops. */
+    static final int HOP = 3;
+
+    /** The star of something new, a spark of four rays, in a slot's or a tab's top right corner. */
+    static void star(GuiGraphics graphics, int right, int top) {
         graphics.pose().pushPose();
         graphics.pose().translate(0, 0, 300);
         // Once a second it hops: up three pixels, down, a little rebound, and rests; it glints at the top of the hop.
         long t = net.minecraft.Util.getMillis() % 1000;
-        double lift = t < 200 ? Math.sin(Math.PI * t / 200) * 3 : t < 320 ? Math.sin(Math.PI * (t - 200) / 120) : 0;
+        double lift = t < 200 ? Math.sin(Math.PI * t / 200) * HOP : t < 320 ? Math.sin(Math.PI * (t - 200) / 120) : 0;
         int hop = (int) Math.round(lift);
-        int y = top + 1 - hop;
-        graphics.drawString(font, "*", right - font.width("*") + 1, y + 1, NEW_SHADE, false);
-        graphics.drawString(font, "*", right - font.width("*"), y, hop >= 3 ? NEW_GLINT : NEW, false);
+        mark(graphics, hop >= HOP ? NEW_STAR_GLINT : NEW_STAR, right - STAR, top - hop, STAR);
         graphics.pose().popPose();
     }
 

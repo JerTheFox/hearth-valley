@@ -8,7 +8,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 
 /**
- * Client → server: the player looked at something new in their book about a colonist (the mouse over it): a taste's
+ * Client → server: the player opened the page of a colonist in their book, where something is new: a taste's
  * item id, or {@code #level} for a friendship grown a level.
  */
 public record BookSeen(int colonyId, int citizenId, String what) implements CustomPacketPayload {

@@ -11,7 +11,6 @@ import me.bytefox.hearthvalley.book.BookNews;
 import me.bytefox.hearthvalley.book.MayorBook;
 import me.bytefox.hearthvalley.calendar.ExchangeWords;
 import me.bytefox.hearthvalley.colony.Citizens;
-import me.bytefox.hearthvalley.network.BookSeen;
 import me.bytefox.hearthvalley.network.LetterAction;
 import me.bytefox.hearthvalley.network.NeedsAside;
 import me.bytefox.hearthvalley.network.NeedsBack;
@@ -21,12 +20,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
 /** An open mayor's book: what the server sent, and what the player has looked at, read and taken since. */
 final class BookState {
     final MayorBook.Contents contents;
-    /** What the player looked at, by {@code colony:citizen}: item ids and {@link BookNews#LEVEL}. */
-    private final Map<String, Set<String>> looked = new HashMap<>();
-    /** Names the mouse passed over in the list: their star is gone there, though what is new waits on their page. */
-    private final Set<String> glanced = new HashSet<>();
-    /** Names the mouse passed over on their page. */
-    private final Set<String> met = new HashSet<>();
+    /** What is new about the colonists. */
+    private final BookStars stars = new BookStars(PacketDistributor::sendToServer);
     private final Set<Integer> opened = new HashSet<>();
     private final Set<Integer> emptied = new HashSet<>();
     private final Set<Integer> cleared = new HashSet<>();
@@ -131,64 +126,24 @@ final class BookState {
         }
     }
 
-    private boolean looked(PeopleList.Person person, String what) {
-        return looked.getOrDefault(person.key(), Set.of()).contains(what);
-    }
-
-    /** The player looked at something new about a colonist; the server remembers. */
-    private void look(PeopleList.Person person, String what) {
-        if (looked.computeIfAbsent(person.key(), key -> new HashSet<>()).add(what)) {
-            PacketDistributor.sendToServer(new BookSeen(person.friend().colonyId(), person.friend().citizenId(), what));
-        }
-    }
-
-    private boolean grown(PeopleList.Person person) {
-        return person.friend().newLevel() && !looked(person, BookNews.LEVEL);
-    }
-
-    boolean newTaste(PeopleList.Person person, String item) {
-        return person.known().newTastes().contains(item) && !looked(person, item);
-    }
-
-    /** The mouse passed over a gift on their page. */
-    void lookAtTaste(PeopleList.Person person, String item) {
-        if (newTaste(person, item)) {
-            look(person, item);
-        }
-    }
-
-    private boolean newTastes(PeopleList.Person person) {
-        return person.known().newTastes().stream().anyMatch(item -> !looked(person, item));
-    }
-
-    /** A star on the tab: a friendship grew or a taste was learned. */
+    /** A star by the name in the list, and with any of them on the tab: a friendship grew or a taste was learned, and their page wasn't opened since. */
     boolean fresh(PeopleList.Person person) {
-        return grown(person) || newTastes(person);
+        return stars.fresh(BookStars.News.of(person));
     }
 
-    /** A star by the name in the list. */
-    boolean freshInList(PeopleList.Person person) {
-        return grown(person) || newTastes(person) && !glanced.contains(person.key());
+    /** The player opened their page: all that is new there is seen. */
+    void open(PeopleList.Person person) {
+        stars.open(BookStars.News.of(person));
     }
 
-    /** The mouse passed over a name in the list: the hearts beside it show the friendship that grew. */
-    void glance(PeopleList.Person person) {
-        glanced.add(person.key());
-        if (grown(person)) {
-            look(person, BookNews.LEVEL);
-        }
+    /** The player left the page for the list or another tab. */
+    void leavePage() {
+        stars.leave();
     }
 
-    /** A star by the name on their page: the friendship grew, until the mouse passes over it there. */
-    boolean freshOnPage(PeopleList.Person person) {
-        return person.friend().newLevel() && !met.contains(person.key());
-    }
-
-    void meet(PeopleList.Person person) {
-        met.add(person.key());
-        if (grown(person)) {
-            look(person, BookNews.LEVEL);
-        }
+    /** A star on their page, until the player leaves it: an item id, or {@link BookNews#LEVEL} by the name. */
+    boolean marked(PeopleList.Person person, String what) {
+        return stars.marked(BookStars.News.of(person), what);
     }
 
     /** The letters not thrown away, newest first as the server sends them. */

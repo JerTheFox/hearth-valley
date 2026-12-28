@@ -37,6 +37,8 @@ public final class Handover {
     private final Speech speech;
     private final java.util.function.BiConsumer<ServerPlayer, IColony> give;
     private final ModEvents events;
+    /** The line on how to talk to people. */
+    public static final String TALK = "hearthvalley.book.talk";
     private final Map<UUID, Walk> walking = new HashMap<>();
     private HandoverData data = new HandoverData();
 
@@ -69,10 +71,17 @@ public final class Handover {
         data.untold(player.getUUID()).forEach(colony -> tell(player, colony));
     }
 
-    /** What the thing in the player's hands is, once. */
+    /** What the thing in the player's hands is, and how to talk to people, once. */
     private void tell(ServerPlayer player, ColonyKey colony) {
-        data.told(player.getUUID(), colony).ifPresent(giver ->
-                player.sendSystemMessage(Component.translatable("hearthvalley.book.given", giver)));
+        data.told(player.getUUID(), colony).ifPresent(giver -> {
+            player.sendSystemMessage(Component.translatable("hearthvalley.book.given", giver));
+            player.sendSystemMessage(talk());
+        });
+    }
+
+    /** How to talk to people, with the usual click: the player's game puts in the one from their settings. */
+    public static Component talk() {
+        return Component.translatable(TALK, Component.translatable("hearthvalley.help.click.shift"));
     }
 
     /** Every server tick. */

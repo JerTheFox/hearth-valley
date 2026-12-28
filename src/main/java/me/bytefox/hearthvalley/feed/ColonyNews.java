@@ -9,7 +9,7 @@ import me.bytefox.hearthvalley.colony.ColonyKey;
 
 /**
  * What MineColonies tells of a colony, as its feed keeps it: every death on its own; children born, newcomers and
- * buildings of one day in one entry with how many; a raid's beginning and end once a day. A building goes by its
+ * buildings of one day in one entry with how many; the raids of a day in one entry too, and the end of the last one. A building goes by its
  * translation key, for each player to read in their own language. Server thread only.
  */
 public final class ColonyNews {
@@ -31,8 +31,10 @@ public final class ColonyNews {
     }
 
     public void born(IColony colony, String name) {
-        List<ICitizenData> child = colony.getCitizenManager().getCitizens().stream().filter(citizen -> citizen.getName().equals(name)).limit(1).toList();
-        feed.count(ColonyKey.of(colony), "birth", child, name);
+        // The log has only the name: a grown-up may have it too, and of two children nobody knows which one it was.
+        List<ICitizenData> children = colony.getCitizenManager().getCitizens().stream()
+                .filter(citizen -> citizen.isChild() && citizen.getName().equals(name)).toList();
+        feed.count(ColonyKey.of(colony), "birth", children.size() == 1 ? children : List.of(), name);
     }
 
     public void arrived(ICitizenData citizen) {
@@ -46,6 +48,13 @@ public final class ColonyNews {
 
     /** @param kind {@code raid} or {@code raid_over} */
     public void raid(IColony colony, String kind) {
-        feed.renew(ColonyKey.of(colony), kind);
+        if (kind.equals("raid")) {
+            // After a restart a raid may seem to begin once more: its raiders are loaded later than the colony.
+            if (!feed.goesOn(ColonyKey.of(colony), kind, "raid_over")) {
+                feed.again(ColonyKey.of(colony), kind);
+            }
+        } else {
+            feed.renew(ColonyKey.of(colony), kind);
+        }
     }
 }

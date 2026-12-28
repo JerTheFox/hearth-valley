@@ -55,7 +55,7 @@ class OccasionScenariosTest {
         darcy = stage.citizens.get(0);
         hunter = stage.citizens.get(1);
         alex = stage.player.getUUID();
-        when(stage.colony.getRaiderManager().isRaided()).thenReturn(false);
+        stage.raid(false);
         when(stage.colony.getOverallHappiness()).thenReturn(7.0);
         when(stage.colony.getEventDescriptionManager().getEventDescriptions()).thenAnswer(invocation -> List.copyOf(log));
         watch = watch();
@@ -232,10 +232,10 @@ class OccasionScenariosTest {
     void aRaidLivedThroughIsAReasonForEveryGrownUp() {
         ICitizenData kid = stage.newcomer(9, "Kid Abbott");
         when(kid.isChild()).thenReturn(true);
-        when(stage.colony.getRaiderManager().isRaided()).thenReturn(true);
+        stage.raid(true);
         watch.check(stage.colony);
         assertEquals("praise.none", button());
-        when(stage.colony.getRaiderManager().isRaided()).thenReturn(false);
+        stage.raid(false);
         watch.check(stage.colony);
         assertEquals("praise:raid", button());
         assertEquals("praise:raid", button(hunter, alex));

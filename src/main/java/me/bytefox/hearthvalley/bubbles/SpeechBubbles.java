@@ -95,6 +95,8 @@ public final class SpeechBubbles {
     private static final float MAX_SCREEN_SCALE = 1.5f;
     /** How tall an entity is drawn next to its own height, for mods that scale the model alone. */
     private static ToDoubleFunction<Entity> drawnScale = entity -> 1;
+    /** How far up the screen a bubble moves for something else over the head, in blocks. */
+    private static ToDoubleFunction<Entity> room = entity -> 0;
     private static boolean irisLooked;
     private static Object iris;
     private static java.lang.reflect.Method irisShaders;
@@ -125,6 +127,11 @@ public final class SpeechBubbles {
     /** Tells how tall entities are drawn: 1 is the entity's own height. */
     public static void drawnScale(ToDoubleFunction<Entity> scale) {
         drawnScale = scale;
+    }
+
+    /** Tells how much room, in blocks, a bubble leaves for what else is drawn over the entity's head. */
+    public static void room(ToDoubleFunction<Entity> blocks) {
+        room = blocks;
     }
 
     /** How high over the feet a bubble hangs; the name tag is scaled with the body, so the bubble follows it. */
@@ -201,7 +208,7 @@ public final class SpeechBubbles {
             }
             // Above the name tag, which MineColonies draws over every colonist.
             Vec3 anchor = new Vec3(at.x - eye.x, at.y + hang - eye.y, at.z - eye.z);
-            place(bubble, anchor, toClip, event.getProjectionMatrix().m11(), guiWidth, guiHeight, entity.isDiscrete());
+            place(bubble, anchor, toClip, event.getProjectionMatrix().m11(), guiWidth, guiHeight, (float) room.applyAsDouble(entity), entity.isDiscrete());
         }
         // Farther bubbles first, so nearer ones cover them.
         PLACED.sort(Comparator.comparingDouble(Placed::scale));
@@ -209,7 +216,7 @@ public final class SpeechBubbles {
 
     /** Where the bubble's anchor lands on the screen, if it does, for {@link #renderOnScreen}. */
     private static void place(Bubble bubble, Vec3 anchor, Matrix4f toClip, float yScale, float guiWidth, float guiHeight,
-                              boolean sneaking) {
+                              float room, boolean sneaking) {
         Vector4f clip = toClip.transform(new Vector4f((float) anchor.x, (float) anchor.y, (float) anchor.z, 1));
         if (clip.w < 0.1f) {
             return;
@@ -220,8 +227,9 @@ public final class SpeechBubbles {
             return;
         }
         // One font pixel of the world bubble, in GUI pixels at this distance.
-        float scale = Math.min(MAX_SCREEN_SCALE, SCALE * yScale / clip.w * guiHeight / 2);
-        PLACED.add(new Placed(bubble, (x + 1) / 2 * guiWidth, (1 - y) / 2 * guiHeight, scale, sneaking));
+        float inWorld = SCALE * yScale / clip.w * guiHeight / 2;
+        float scale = Math.min(MAX_SCREEN_SCALE, inWorld);
+        PLACED.add(new Placed(bubble, (x + 1) / 2 * guiWidth, (1 - y) / 2 * guiHeight - room / SCALE * inWorld, scale, sneaking));
     }
 
     /**

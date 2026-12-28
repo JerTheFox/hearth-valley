@@ -12,8 +12,12 @@ import com.minecolonies.api.colony.ICitizenData;
 import me.bytefox.hearthvalley.afterlife.Graves;
 import me.bytefox.hearthvalley.book.BookNews;
 import me.bytefox.hearthvalley.book.BookNewsData;
+import me.bytefox.hearthvalley.colony.Citizens;
 import me.bytefox.hearthvalley.gifts.Taste;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.TagParser;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import org.junit.jupiter.api.AfterEach;
@@ -21,8 +25,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /**
- * What is new in the mayor's book since they last looked: a taste just learned (a star on the item until the mouse
- * passes over it) and a friendship grown a level (the name stands out until looked at). Each player their own.
+ * What is new in the mayor's book since they last looked: a taste just learned and a friendship grown a level, until the
+ * player looks or three days they play go by. Each player their own.
  */
 class BookNewsScenariosTest {
     private Stage stage;
@@ -35,7 +39,7 @@ class BookNewsScenariosTest {
         stage = new Stage("Darcy Abbott", "Hunter Casey");
         darcy = stage.citizens.get(0);
         alex = stage.player.getUUID();
-        news = new BookNews(stage.events, stage.afterlife);
+        news = stage.news;
         news.attach(new BookNewsData());
     }
 
@@ -71,6 +75,67 @@ class BookNewsScenariosTest {
         assertTrue(news.newLevel(darcy, alex));
         news.seen(darcy, alex, BookNews.LEVEL);
         assertFalse(news.newLevel(darcy, alex));
+    }
+
+    @Test
+    void whatIsNewGrowsOldInThreeDaysThePlayerPlayed() {
+        stage.friendship.change(darcy, alex, 25);
+        String id = loved();
+        stage.nextDay();
+        stage.gifts.gave(darcy, alex, Map.of(new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(id))), 1));
+        stage.nextDay();
+        assertTrue(news.newLevel(darcy, alex), "two days");
+        stage.offline = true;
+        stage.presence.newDay(stage.day());
+        for (int day = 0; day < 5; day++) {
+            stage.nextDay();
+        }
+        assertTrue(news.newLevel(darcy, alex), "days without the player don't count");
+        stage.offline = false;
+        stage.nextDay();
+        assertFalse(news.newLevel(darcy, alex), "the third day");
+        assertEquals(Set.of(id), news.newTastes(darcy, alex), "a day younger");
+        stage.nextDay();
+        assertTrue(news.newTastes(darcy, alex).isEmpty());
+    }
+
+    @Test
+    void theAgeIsSavedAndNewsOfAnOldFileBeginsItsThreeDays() throws Exception {
+        CompoundTag old = TagParser.parseTag("{formatVersion: 2, unseen: {\"" + Citizens.key(darcy, alex) + "\": [\"#level\", \"minecraft:cake\"]}}");
+        BookNewsData data = load(old);
+        news.attach(data);
+        assertTrue(news.newLevel(darcy, alex));
+        assertEquals(Set.of("minecraft:cake"), news.newTastes(darcy, alex));
+        stage.nextDay();
+        stage.nextDay();
+        news.attach(load(data.save(new CompoundTag(), RegistryAccess.EMPTY)));
+        assertTrue(news.newLevel(darcy, alex));
+        stage.nextDay();
+        assertFalse(news.newLevel(darcy, alex), "a restart doesn't begin the count again");
+        assertTrue(news.newTastes(darcy, alex).isEmpty());
+    }
+
+    /** Grown once more on a page not opened since: the three days begin again, and the world is saved with it. */
+    @Test
+    void anotherLevelBeginsTheDaysAgainAndIsSaved() {
+        BookNewsData data = new BookNewsData();
+        news.attach(data);
+        stage.friendship.change(darcy, alex, 25);
+        stage.nextDay();
+        stage.nextDay();
+        data.setDirty(false);
+        stage.friendship.change(darcy, alex, 25);
+        assertTrue(data.isDirty());
+        news.attach(load(data.save(new CompoundTag(), RegistryAccess.EMPTY)));
+        stage.nextDay();
+        stage.nextDay();
+        assertTrue(news.newLevel(darcy, alex));
+        stage.nextDay();
+        assertFalse(news.newLevel(darcy, alex));
+    }
+
+    private static BookNewsData load(CompoundTag tag) {
+        return BookNewsData.factory().deserializer().apply(tag, RegistryAccess.EMPTY);
     }
 
     @Test

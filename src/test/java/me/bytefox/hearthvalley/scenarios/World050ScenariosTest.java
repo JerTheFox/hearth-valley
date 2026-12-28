@@ -100,11 +100,26 @@ class World050ScenariosTest {
         }
     }
 
+    /** The file as today's mod saves it: the same but for the book's news, where each now has its age, 0 for what 0.5.0 left. */
+    private static CompoundTag today(String name) throws Exception {
+        CompoundTag tag = saved(name);
+        if (name.endsWith("book_news")) {
+            CompoundTag unseen = tag.getCompound("unseen");
+            for (String key : List.copyOf(unseen.getAllKeys())) {
+                CompoundTag ages = new CompoundTag();
+                unseen.getList(key, Tag.TAG_STRING).forEach(what -> ages.putInt(what.getAsString(), 0));
+                unseen.put(key, ages);
+            }
+            tag.putInt("formatVersion", 3);
+        }
+        return tag;
+    }
+
     private static Map<String, SavedData> open() throws Exception {
         Map<String, SavedData> open = new LinkedHashMap<>();
         for (var file : FILES.entrySet()) {
             SavedData data = file.getValue().deserializer().apply(saved(file.getKey()), RegistryAccess.EMPTY);
-            assertFalse(data.isDirty(), file.getKey() + " is of today's format");
+            assertEquals(file.getKey().equals("book_news"), data.isDirty(), file.getKey() + ": only the book's news has a newer format");
             open.put(file.getKey(), data);
         }
         return open;
@@ -185,7 +200,7 @@ class World050ScenariosTest {
     @Test
     void everyFileIsReadAndSavedAsItWas() throws Exception {
         for (var file : open().entrySet()) {
-            assertEquals(text(saved(file.getKey())), save(file.getValue()), file.getKey());
+            assertEquals(text(today(file.getKey())), save(file.getValue()), file.getKey());
         }
     }
 
@@ -214,7 +229,7 @@ class World050ScenariosTest {
         stage.requests.requests.close(request, Ending.NEEDED_GONE);
         assertEquals(before, stage.friendship.rapport(tom, alex));
         for (var file : world.entrySet()) {
-            assertEquals(text(saved(file.getKey())), save(file.getValue()), file.getKey());
+            assertEquals(text(today(file.getKey())), save(file.getValue()), file.getKey());
         }
     }
 
@@ -225,7 +240,7 @@ class World050ScenariosTest {
         aWeekOfDeaths();
         for (var file : world.entrySet()) {
             String text = save(file.getValue());
-            assertEquals(anyId(text(saved("after/" + file.getKey()))), anyId(text), file.getKey());
+            assertEquals(anyId(text(today("after/" + file.getKey()))), anyId(text), file.getKey());
             assertFalse(text.contains("2@minecraft/the_nether:"), file.getKey() + " keeps nobody of a deleted colony");
         }
     }

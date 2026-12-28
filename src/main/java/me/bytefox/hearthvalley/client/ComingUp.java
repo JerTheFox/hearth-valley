@@ -3,8 +3,6 @@ package me.bytefox.hearthvalley.client;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import java.util.function.IntUnaryOperator;
-import java.util.stream.Stream;
 
 import me.bytefox.hearthvalley.book.MayorBook;
 import me.bytefox.hearthvalley.calendar.CalendarDate;
@@ -17,14 +15,13 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * What is coming, on the village page when nobody or few need the mayor: the next birthday with the gifts known to be
- * liked, the next holiday with its story, and a few more; as much of it as there is room for.
+ * What is coming, on the village page when nobody or few need the mayor: all of {@link Coming#near}. Today's birthdays are
+ * told of with the gifts known to be liked, and with room for it so are the next one and the next holiday with its story.
  */
 record ComingUp(ColonyPeople people, MayorBook.Calendar calendar) {
     private static final int LINE = BookCanvas.LINE;
     private static final int TEXT = 23;
     private static final int SLOT = 18;
-    private static final int MOST = 4;
 
     /**
      * From {@code y} down in {@code room} pixels if it can be; where it ends.
@@ -32,28 +29,24 @@ record ComingUp(ColonyPeople people, MayorBook.Calendar calendar) {
      * @param quiet nobody needs the mayor: the next two are told of in full even if that takes scrolling
      */
     int draw(int x, int y, int width, int room, boolean quiet) {
-        List<Coming> ahead = Coming.after(calendar).stream().filter(one -> one.feast() || people.state().person(people.colony(), one.citizen()) != null).toList();
+        List<Coming> ahead = Coming.near(calendar, citizen -> people.state().person(people.colony(), citizen) != null);
         if (ahead.isEmpty()) {
             return y;
         }
         BookCanvas canvas = people.canvas();
         canvas.text(Component.translatable("hearthvalley.book.village.coming").withStyle(ChatFormatting.BOLD), x, y, BookStyle.INK);
         int top = y + 14;
-        Coming birthday = ahead.stream().filter(one -> !one.feast()).findFirst().orElse(null);
-        Coming holiday = ahead.stream().filter(Coming::feast).findFirst().orElse(null);
-        List<Coming> two = ahead.stream().filter(one -> one == birthday || one == holiday).toList();
-        List<Coming> more = Stream.concat(two.stream(), ahead.stream().filter(one -> !two.contains(one))).limit(MOST)
-                .sorted(java.util.Comparator.comparingInt(Coming::in)).toList();
-        List<IntUnaryOperator> ways = List.of(at -> rows(more, two, true, x, at, width), at -> rows(two, two, true, x, at, width));
-        for (IntUnaryOperator way : ways) {
-            if (canvas.measure(way) <= room - 14) {
-                return way.applyAsInt(top);
-            }
+        if (ahead.getFirst().in() > Coming.window(calendar)) {
+            return line(ahead.getFirst(), x, top, width);
         }
-        return rows(two, two, quiet, x, top, width);
+        Coming birthday = ahead.stream().filter(one -> !one.feast() && one.in() > 0).findFirst().orElse(null);
+        Coming holiday = ahead.stream().filter(Coming::feast).findFirst().orElse(null);
+        List<Coming> told = ahead.stream().filter(one -> one.in() == 0 || one == birthday || one == holiday).toList();
+        boolean full = quiet || canvas.measure(at -> rows(ahead, told, true, x, at, width)) <= room - 14;
+        return rows(ahead, told, full, x, top, width);
     }
 
-    /** @param told those told of in full, or all in short */
+    /** @param told those told of in full, or in short but for today's; the rest have a line each */
     private int rows(List<Coming> all, List<Coming> told, boolean full, int x, int y, int width) {
         for (int i = 0; i < all.size(); i++) {
             Coming one = all.get(i);
@@ -61,7 +54,7 @@ record ComingUp(ColonyPeople people, MayorBook.Calendar calendar) {
                 BookStyle.rule(people.canvas().graphics, x, y, width);
                 y += 7;
             }
-            y = told.contains(one) ? framed(one, full, x, y, width) : line(one, x, y, width);
+            y = told.contains(one) ? framed(one, full || one.in() == 0, x, y, width) : line(one, x, y, width);
         }
         return y;
     }

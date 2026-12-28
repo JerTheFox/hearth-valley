@@ -5,6 +5,7 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.function.Consumer;
 
+import me.bytefox.hearthvalley.book.BookNews;
 import me.bytefox.hearthvalley.book.MayorBook;
 import me.bytefox.hearthvalley.calendar.CalendarDate;
 import me.bytefox.hearthvalley.colony.Citizens;
@@ -19,7 +20,7 @@ import net.minecraft.world.item.ItemStack;
 /**
  * A colonist's page: name, job and hearts; in a frame how they are now, where, and what the player can do for them;
  * when the player last talked to them, their birthday and how well the player knows them, with their character; their gifts, a row for each
- * taste, "?" where the player doesn't know yet and a star on what is new until the mouse passes over it; and whom they
+ * taste, "?" where the player doesn't know yet and a star on what is new until the player leaves the page; and whom they
  * are friends with or at odds with, each a link. Wide enough, the gifts and the people stand side by side.
  */
 final class PersonPage {
@@ -42,6 +43,9 @@ final class PersonPage {
     private final int x;
     private final int width;
     private final Consumer<String> open;
+    /** Where the star by the name ends and its top; no star, no top. */
+    private int starRight;
+    private Integer starTop;
 
     /** @param open opens another colonist's page, by {@code colony:citizen} */
     PersonPage(BookCanvas canvas, BookState state, PeopleList.Person person, int x, int width, Consumer<String> open) {
@@ -72,18 +76,34 @@ final class PersonPage {
         return company(x, y + 6, width);
     }
 
+    /**
+     * The star by the name, over the page already drawn: at the top of its hop it is above where the page scrolls.
+     *
+     * @param top where the page begins on the sheet, {@code height} tall
+     */
+    void star(int top, int height) {
+        if (starTop != null) {
+            canvas.graphics.enableScissor(x, top - 1 - BookStyle.HOP, x + width + 3, top + height);
+            BookStyle.star(canvas.graphics, starRight, starTop);
+            canvas.graphics.disableScissor();
+        }
+    }
+
+    /** How long a line of the name may be: with a star, short enough for the star to stand after it. */
+    static int nameRoom(int width, boolean star) {
+        return star ? width + 2 - BookStyle.STAR : width - 3;
+    }
+
     /** The name, over two lines if it must; the job, and the hearts beside it or under a long one. */
     private int header(int y) {
-        // A little narrower than the page: the star has room after the longest line.
-        int nameRoom = width - 3;
+        boolean star = state.marked(person, BookNews.LEVEL);
+        int nameRoom = nameRoom(width, star);
         Component title = BookStyle.heading(canvas.font, Component.literal(friend.name()), nameRoom);
         List<FormattedCharSequence> name = canvas.font.split(title, nameRoom);
         int nameWidth = canvas.font.width(name.get(0));
-        if (canvas.over(x, y - 1, width, name.size() * BookCanvas.LINE) && state.freshOnPage(person)) {
-            state.meet(person);
-        }
-        if (state.freshOnPage(person)) {
-            BookStyle.star(canvas.graphics, canvas.font, SheetLayout.starRight(x, nameWidth, canvas.font.width("*"), x + width), y - 1);
+        if (star) {
+            starRight = SheetLayout.starRight(x, nameWidth, BookStyle.STAR, x + width);
+            starTop = y - 1;
         }
         y = canvas.wrapped(title, x, y, nameRoom, BookStyle.INK) + 1;
         Component job = Component.literal(person.job());
@@ -285,10 +305,10 @@ final class PersonPage {
         }
         canvas.graphics.renderItem(stack, x, y);
         if (over) {
-            state.lookAtTaste(person, id);
             canvas.tip(stack.getHoverName().copy().append(Component.literal(" — ").append(word).withColor(BookStyle.FADED)));
-        } else if (state.newTaste(person, id)) {
-            BookStyle.star(canvas.graphics, canvas.font, x + SLOT - 1, y);
+        }
+        if (state.marked(person, id)) {
+            BookStyle.star(canvas.graphics, x + SLOT - 1, y);
         }
     }
 }

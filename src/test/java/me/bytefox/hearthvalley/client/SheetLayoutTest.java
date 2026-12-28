@@ -87,7 +87,7 @@ class SheetLayoutTest {
 
     @Test
     void theStarNeverCoversTheName() {
-        int star = 5;
+        int star = BookStyle.STAR;
         for (int indent : new int[] {0, 8, 12}) {
             for (int name = 10; name <= LONGEST_NAME; name++) {
                 int right = SheetLayout.starRight(indent, name, star, 200);
@@ -96,6 +96,16 @@ class SheetLayoutTest {
                 assertTrue(after || onTheMark, indent + " + " + name + ": " + right);
                 assertTrue(right <= 203, indent + " + " + name + ": " + right);
             }
+        }
+    }
+
+    @Test
+    void onThePageTheStarStandsAfterTheLongestLineOfTheName() {
+        for (int width = 150; width <= 400; width++) {
+            int line = PersonPage.nameRoom(width, true);
+            int right = SheetLayout.starRight(0, line, BookStyle.STAR, width);
+            assertTrue(right - BookStyle.STAR > line, width + ": " + right);
+            assertTrue(PersonPage.nameRoom(width, false) >= line, "" + width);
         }
     }
 

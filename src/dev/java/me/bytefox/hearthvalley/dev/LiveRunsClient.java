@@ -57,6 +57,7 @@ public final class LiveRunsClient {
     private static BookCheck book;
     private static CalendarCheck calendar;
     private static MoodCheck moods;
+    private static StarsCheck stars;
     private static NewsCheck news;
     private static BookHelpCheck bookHelp;
     private static RequestPageCheck requestPage;
@@ -246,6 +247,10 @@ public final class LiveRunsClient {
             case "news", "news-again" -> {
                 news = news == null ? new NewsCheck(colonyId, LiveRuns.run().endsWith("-again")) : news;
                 done = news.tick();
+            }
+            case "stars" -> {
+                stars = stars == null ? new StarsCheck() : stars;
+                done = stars.tick();
             }
             case "moods" -> {
                 moods = moods == null ? new MoodCheck() : moods;

@@ -145,9 +145,9 @@ final class BookDriver {
         tab(minecraft, PEOPLE);
         for (Object person : (java.util.List<?>) of(minecraft, "people")) {
             if (((String) read(person, "key")).endsWith(":" + citizen)) {
-                set(tab(minecraft), "picked", person);
-                set(tab(minecraft), "reveal", true);
-                scroll(minecraft, "page");
+                var pick = tab(minecraft).getClass().getDeclaredMethod("pick", person.getClass(), boolean.class);
+                pick.setAccessible(true);
+                pick.invoke(tab(minecraft), person, true);
             }
         }
     }

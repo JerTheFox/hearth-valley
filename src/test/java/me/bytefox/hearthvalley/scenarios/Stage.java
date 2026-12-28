@@ -815,6 +815,14 @@ final class Stage implements AutoCloseable {
                 net.minecraft.resources.ResourceLocation.parse(item))));
     }
 
+    /** Raiders come for the colony, or the last of them is gone. */
+    void raid(boolean on) {
+        com.minecolonies.api.colony.colonyEvents.IColonyRaidEvent raid = mock(com.minecolonies.api.colony.colonyEvents.IColonyRaidEvent.class);
+        when(raid.isRaidActive()).thenReturn(on);
+        when(colony.getEventManager().getEvents()).thenReturn(java.util.Map.of(1, raid));
+        when(colony.getRaiderManager().isRaided()).thenReturn(on);
+    }
+
     /** A colonist who just came to live in the colony, with the id given (a dead colonist's id goes to the next one). */
     ICitizenData newcomer(int id, String name) {
         ICitizenData citizen = citizen(id, name);

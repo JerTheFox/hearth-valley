@@ -1,5 +1,6 @@
 package me.bytefox.hearthvalley.mood;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -13,6 +14,7 @@ import java.util.function.LongSupplier;
 
 import com.minecolonies.api.colony.ICitizenData;
 import com.minecolonies.api.colony.IColony;
+import com.minecolonies.api.colony.colonyEvents.IColonyRaidEvent;
 import com.minecolonies.api.colony.colonyEvents.descriptions.IBuildingEventDescription;
 import com.minecolonies.api.colony.colonyEvents.descriptions.ICitizenEventDescription;
 import com.minecolonies.api.colony.colonyEvents.descriptions.IColonyEventDescription;
@@ -27,6 +29,8 @@ import me.bytefox.hearthvalley.events.Guarded;
 import me.bytefox.hearthvalley.feed.ColonyNews;
 import me.bytefox.hearthvalley.feed.Feed;
 import me.bytefox.hearthvalley.friendship.Occasions;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
 
 /**
  * What happens in a colony, as its mood takes it and its news tell it: a raid starting and ending, the new entries of
@@ -44,6 +48,8 @@ public final class ColonyWatch {
     static final double UNHAPPY = 5;
     /** How long a colony must stay unhappy to be glum: half a game day, so a bad hour is just that. */
     static final long UNHAPPY_FOR = MoodTable.DAY / 2;
+    /** How many entries MineColonies' log holds: from there on it drops the oldest for each new one. */
+    private static final int LOG = 100;
 
     private final ColonyMoods moods;
     private final LongSupplier now;
@@ -65,8 +71,9 @@ public final class ColonyWatch {
     private final Map<String, Learned> learned = new HashMap<>();
     /** Who was ill at the last look, by {@code colony:citizen:name}. */
     private final Set<String> ill = new HashSet<>();
-    private final Map<ColonyKey, Boolean> raided = new HashMap<>();
-    private final Map<ColonyKey, Set<IColonyEventDescription>> seen = new HashMap<>();
+    /** The raids that went on in each colony at the last look, by MineColonies' number of the event. */
+    private final Map<ColonyKey, Set<Integer>> raided = new HashMap<>();
+    private final Map<ColonyKey, List<IColonyEventDescription>> seen = new HashMap<>();
 
     /** @param mourners who in the colony grieves for a dead colonist of this name, by citizen id */
     public ColonyWatch(ColonyMoods moods, LongSupplier now, BiFunction<IColony, String, Set<Integer>> mourners, Feed feed) {
@@ -104,13 +111,25 @@ public final class ColonyWatch {
     /** What the colony has now isn't news, whatever comes after is: at the server's start, and as a colony is founded. */
     public void remember(IColony colony) {
         seen.put(ColonyKey.of(colony), entries(colony));
-        raided.put(ColonyKey.of(colony), colony.getRaiderManager().isRaided());
+        raided.put(ColonyKey.of(colony), raids(colony));
     }
 
-    private static Set<IColonyEventDescription> entries(IColony colony) {
-        Set<IColonyEventDescription> entries = Collections.newSetFromMap(new IdentityHashMap<>());
-        entries.addAll(colony.getEventDescriptionManager().getEventDescriptions());
-        return entries;
+    private static List<IColonyEventDescription> entries(IColony colony) {
+        return new ArrayList<>(colony.getEventDescriptionManager().getEventDescriptions());
+    }
+
+    /**
+     * The raids on this very colony, by number. MineColonies calls it raided too for the seconds in which those on their
+     * way to a neighbor cross it.
+     */
+    private static Set<Integer> raids(IColony colony) {
+        Set<Integer> raids = new HashSet<>();
+        colony.getEventManager().getEvents().forEach((id, event) -> {
+            if (event instanceof IColonyRaidEvent raid && raid.isRaidActive()) {
+                raids.add(id);
+            }
+        });
+        return raids;
     }
 
     /** One look at the colony. */
@@ -144,35 +163,101 @@ public final class ColonyWatch {
     }
 
     private void raid(IColony colony) {
-        boolean raid = colony.getRaiderManager().isRaided();
-        Boolean before = raided.put(ColonyKey.of(colony), raid);
-        if (before == null || before == raid && !raid) {
+        Set<Integer> raids = raids(colony);
+        Set<Integer> before = raided.put(ColonyKey.of(colony), raids);
+        if (before == null) {
             return;
         }
-        if (raid != before) {
-            news.raid(colony, raid ? "raid" : "raid_over");
-        }
-        if (raid) {
-            moods.hold(colony, "raid", List.of());
-        } else {
+        // Another may begin as soon as the last one is over, with no peace between the looks.
+        boolean others = Collections.disjoint(before, raids);
+        if (others && !before.isEmpty()) {
+            news.raid(colony, "raid_over");
             moods.end(colony, Mood.PANIC);
             moods.raise(colony, "raid_over", List.of(), Set.of());
             colony.getCitizenManager().getCitizens().stream().filter(citizen -> !citizen.isChild())
                     .forEach(citizen -> occasions.accept(citizen, Occasions.RAID));
         }
+        if (others && !raids.isEmpty()) {
+            news.raid(colony, "raid");
+        }
+        if (!raids.isEmpty()) {
+            moods.hold(colony, "raid", List.of());
+        }
     }
 
     private void log(IColony colony) {
-        List<IColonyEventDescription> log = colony.getEventDescriptionManager().getEventDescriptions();
-        Set<IColonyEventDescription> before = seen.put(ColonyKey.of(colony), entries(colony));
-        // MineColonies drops the oldest entries one by one: none left of those before is a colony read from a backup.
-        if (before == null || !before.isEmpty() && log.stream().noneMatch(before::contains)) {
-            return;
+        List<IColonyEventDescription> log = entries(colony);
+        List<IColonyEventDescription> before = seen.put(ColonyKey.of(colony), log);
+        if (before != null) {
+            unseen(before, log).forEach(entry -> guarded.run(() -> happened(colony, entry)));
         }
-        for (IColonyEventDescription entry : log) {
-            if (!before.contains(entry)) {
-                guarded.run(() -> happened(colony, entry));
+    }
+
+    /**
+     * What came into the log since the last look. A colony read from a backup while the server runs gets its saved log
+     * once more, as other objects after those it has. In a full log each entry that is really new has pushed out an old
+     * one, and nothing else makes it longer: so many of the last are new. One not yet full has all it ever had, so a
+     * backup of it repeats it from the first entry on.
+     */
+    private static List<IColonyEventDescription> unseen(List<IColonyEventDescription> before, List<IColonyEventDescription> log) {
+        Set<IColonyEventDescription> old = Collections.newSetFromMap(new IdentityHashMap<>());
+        old.addAll(before);
+        List<IColonyEventDescription> fresh = log.stream().filter(entry -> !old.contains(entry)).toList();
+        if (before.size() >= LOG) {
+            int pushedOut = before.size() - (log.size() - fresh.size());
+            return fresh.subList(Math.max(0, fresh.size() - pushedOut), fresh.size());
+        }
+        List<IColonyEventDescription> unseen = new ArrayList<>();
+        boolean backup = true;
+        for (int i = 0; i < fresh.size(); ) {
+            int again = repeated(before, fresh.subList(i, fresh.size()));
+            // A single one like the first may be a second event of the kind, unless a backup is where it would be.
+            backup = again > 1 || backup && again == 1;
+            if (!backup) {
+                unseen.add(fresh.get(i));
             }
+            i += backup ? again : 1;
+        }
+        return unseen;
+    }
+
+    /**
+     * How many entries say the same as the log from its first on, in the same order. The log may have more between them,
+     * left by a backup read before.
+     */
+    private static int repeated(List<IColonyEventDescription> log, List<IColonyEventDescription> entries) {
+        int same = 0;
+        for (int i = 0; i < log.size() && same < entries.size(); i++) {
+            if (Told.same(log.get(i), entries.get(same))) {
+                same++;
+            } else if (i == 0) {
+                return 0;
+            }
+        }
+        return same;
+    }
+
+    /** What an entry of the log says, to know it again when it is another object. */
+    private record Told(ResourceLocation type, BlockPos at, String name, int level) {
+        /** One that can't be read is like no other. */
+        static boolean same(IColonyEventDescription one, IColonyEventDescription other) {
+            try {
+                return of(one).equals(of(other));
+            } catch (RuntimeException e) {
+                return false;
+            }
+        }
+
+        static Told of(IColonyEventDescription entry) {
+            String name = "";
+            int level = 0;
+            if (entry instanceof ICitizenEventDescription citizen) {
+                name = citizen.getCitizenName();
+            } else if (entry instanceof IBuildingEventDescription building) {
+                name = building.getBuildingName();
+                level = building.getLevel();
+            }
+            return new Told(entry.getEventTypeId(), entry.getEventPos(), name, level);
         }
     }
 

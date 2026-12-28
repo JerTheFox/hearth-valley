@@ -33,8 +33,8 @@ import net.neoforged.neoforge.network.handling.IPayloadHandler;
 
 /** The mod's packets, and who answers them. */
 public final class Packets {
-    /** Raise it on any change to a packet: a client of another version can't join. */
-    private static final String VERSION = "14";
+    /** Raise it on any change to a packet, or to what a client must know to show it: one of another version can't join. */
+    private static final String VERSION = "15";
 
     private final Parts parts;
     private final TalkMenuHooks menu;

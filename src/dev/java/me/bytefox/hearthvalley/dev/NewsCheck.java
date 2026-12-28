@@ -9,6 +9,7 @@ import com.minecolonies.api.colony.IColonyManager;
 import com.minecolonies.api.colony.buildings.views.IBuildingView;
 import me.bytefox.hearthvalley.book.MayorBook;
 import me.bytefox.hearthvalley.book.MayorBookItem;
+import me.bytefox.hearthvalley.client.ClientSettings;
 import me.bytefox.hearthvalley.client.MayorBookScreen;
 import me.bytefox.hearthvalley.feed.ColonyNews;
 import net.minecraft.client.Minecraft;
@@ -28,7 +29,7 @@ final class NewsCheck {
     private static final Map<String, int[]> SCREENS = new TreeMap<>(Map.of("wide", new int[] {1280, 800, 1}, "usual", new int[] {960, 540, 2},
             "small", new int[] {640, 480, 2}));
     private static final Map<String, Long> EXPECTED = new TreeMap<>(Map.of("death", 2L, "birth", 1L, "newcomer.many", 1L, "building_built.many", 1L,
-            "building_upgraded", 1L, "raid", 1L, "raid_over", 1L));
+            "building_upgraded", 1L, "raid.many", 1L, "raid_over", 1L));
 
     private final Minecraft minecraft = Minecraft.getInstance();
     private final Scenes steps = new Scenes(STEP, PATIENCE, () -> { });
@@ -36,6 +37,8 @@ final class NewsCheck {
     private final boolean again;
     /** Lines about the book in the chat before the first scene. */
     private int hints = -1;
+    /** And on how to talk to people. */
+    private int talks;
 
     NewsCheck(int colony, boolean again) {
         this.colony = colony;
@@ -44,8 +47,8 @@ final class NewsCheck {
             // The scenes clear the chat, so the line of the login is looked for from the start.
             steps.scene("still-told", () -> {
                 steps.add(() -> {
-                    if (hints != 1) {
-                        steps.fail("the line about the book came " + hints + " times");
+                    if (hints != 1 || talks != 1) {
+                        steps.fail("the line about the book came " + hints + " times, the one about talking " + talks);
                     }
                     return true;
                 });
@@ -112,9 +115,18 @@ final class NewsCheck {
                 return true;
             });
             steps.add(() -> steps.chat().stream().anyMatch(line -> line.contains("Mayor's Book") && !line.startsWith("<")));
+            steps.add(() -> steps.chat().stream().anyMatch(line -> line.startsWith("To talk to a citizen: Shift + right-click")));
             steps.shot("chat");
             steps.add(() -> {
                 LiveRunsClient.report("the chat, the last first: {}", steps.chat());
+                ClientSettings.SWAP_TALK_CLICK.set(true);
+                minecraft.player.connection.sendCommand("hvdebug book handover");
+                return true;
+            });
+            steps.add(() -> steps.chat().stream().anyMatch(line -> line.startsWith("To talk to a citizen: right-click")));
+            steps.shot("chat-plain");
+            steps.add(() -> {
+                ClientSettings.SWAP_TALK_CLICK.set(false);
                 return true;
             });
         });
@@ -165,8 +177,6 @@ final class NewsCheck {
             if (again) {
                 kinds.merge("death", (long) village.yesterdayMore() + village.todayMore(), Long::sum);
                 expected.merge("death", (long) NewsSetup.LOST, Long::sum);
-                // Midnight between the runs leaves a raid on each day.
-                List.of("raid", "raid_over").forEach(kind -> kinds.computeIfPresent(kind, (key, count) -> Math.min(count, 1)));
                 LiveRunsClient.report("left out: yesterday {}, today {}", village.yesterdayMore(), village.todayMore());
             }
             if (!kinds.equals(expected)) {
@@ -193,6 +203,7 @@ final class NewsCheck {
     boolean tick() {
         if (hints < 0) {
             hints = (int) steps.chat().stream().filter(line -> (line.contains("Mayor's Book") || line.contains("Книгу старосты")) && !line.startsWith("<")).count();
+            talks = (int) steps.chat().stream().filter(line -> line.startsWith("To talk to a citizen") || line.startsWith("Чтобы поговорить с жителем")).count();
         }
         return steps.tick();
     }

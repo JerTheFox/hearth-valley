@@ -146,7 +146,7 @@ public final class LiveRuns {
                 colony.getCitizenManager().getCitizens().size());
         switch (run()) {
             case "gift" -> GiftCheck.run(player, colony);
-            case "book", "book-help", "book-help-again", "calendar", "moods" -> {
+            case "book", "book-help", "book-help-again", "calendar", "moods", "stars" -> {
                 // The book in hand, a friend and a taste learned, so both tabs have something to show.
                 player.getInventory().setItem(player.getInventory().selected,
                         new net.minecraft.world.item.ItemStack(me.bytefox.hearthvalley.book.MayorBookItem.BOOK.get()));

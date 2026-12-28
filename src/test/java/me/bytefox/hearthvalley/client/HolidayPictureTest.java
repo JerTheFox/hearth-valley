@@ -41,7 +41,7 @@ class HolidayPictureTest {
 
     @ParameterizedTest
     @CsvSource({"death, grief", "birth, birth", "birth.many, birth", "newcomer, newcomer", "newcomer.many, newcomer", "building_built, built",
-            "building_built.many, built", "building_upgraded, built", "building_upgraded.many, built", "raid, raid", "raid_over, raid"})
+            "building_built.many, built", "building_upgraded, built", "building_upgraded.many, built", "raid, raid", "raid.many, raid", "raid_over, raid"})
     void newsOfTheColonyHaveTheirPictures(String kind, String picture) {
         assertEquals(BookStyle.picture("village_" + picture), drawn(VillageTab.newsPicture(kind)));
     }

@@ -142,7 +142,8 @@ public final class RequestInteraction extends ServerCitizenInteraction {
         return onServer() || marked() || !alone() ? ChatPriority.PENDING : ChatPriority.HIDDEN;
     }
 
-    private boolean marked() {
+    /** Whether whoever looks is to see a mark over the head. */
+    boolean marked() {
         WindowEntry entry = entry();
         return entry != null && entry.mark() != WindowEntry.Mark.NONE;
     }

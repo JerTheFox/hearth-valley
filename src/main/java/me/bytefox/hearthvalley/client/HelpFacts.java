@@ -13,6 +13,10 @@ import net.minecraft.network.chat.Component;
 record HelpFacts(MayorBook.Contents contents, boolean plainClick) {
     /** What opens the talk menu. */
     Component click() {
+        return click(plainClick);
+    }
+
+    static Component click(boolean plainClick) {
         return Component.translatable("hearthvalley.help.click." + (plainClick ? "plain" : "shift"));
     }
 

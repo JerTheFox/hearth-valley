@@ -5,6 +5,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 import java.util.function.LongSupplier;
+import java.util.function.Predicate;
 
 import com.minecolonies.api.colony.ICitizenData;
 import me.bytefox.hearthvalley.api.FeedEntry;
@@ -87,6 +88,25 @@ public final class Feed {
         List<Integer> citizens = new ArrayList<>(same.citizens());
         who.forEach(citizen -> citizens.add(citizen.getId()));
         data.replace(colony, same, new FeedEntry(kind + MANY, day, colony, citizens, List.of(String.valueOf(before + 1))));
+    }
+
+    /**
+     * What has no names and may happen again the same day: the last time takes the place of those before, and from the
+     * second on the entry is {@code <kind>.many}, its only name how many there were.
+     */
+    void again(ColonyKey colony, String kind) {
+        long day = today.getAsLong();
+        Predicate<FeedEntry> same = entry -> entry.day() == day && one(entry.kind()).equals(kind);
+        int before = data.entries(colony).stream().filter(same).mapToInt(Feed::number).sum();
+        data.removeIf(entry -> entry.colony().equals(colony) && same.test(entry));
+        add(colony, before == 0 ? kind : kind + MANY, List.of(), before == 0 ? List.of() : List.of(String.valueOf(before + 1)));
+    }
+
+    /** Whether today's news has the beginning of something and not yet its end. */
+    boolean goesOn(ColonyKey colony, String kind, String end) {
+        long day = today.getAsLong();
+        return data.entries(colony).stream().filter(entry -> entry.day() == day).map(entry -> one(entry.kind()))
+                .filter(one -> one.equals(kind) || one.equals(end)).reduce((before, last) -> last).filter(kind::equals).isPresent();
     }
 
     /** What has no names and is told once a day: the last time it happened takes the place of those before. */

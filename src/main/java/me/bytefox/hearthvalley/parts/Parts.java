@@ -158,6 +158,7 @@ public final class Parts {
         parts.put("Who needs the mayor", care.needs::newDay);
         parts.put("Requests", requests.days::newDay);
         parts.put("What help is remembered", requests.memory::newDay);
+        parts.put("What is new in the books", () -> books.news.newDay(people.presence::present));
         return parts;
     }
 

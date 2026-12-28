@@ -212,7 +212,7 @@ class ApiEventsScenariosTest {
     // The mood
 
     private ColonyWatch watch() {
-        when(stage.colony.getRaiderManager().isRaided()).thenReturn(false);
+        stage.raid(false);
         when(stage.colony.getOverallHappiness()).thenReturn(7.0);
         when(stage.colony.getEventDescriptionManager().getEventDescriptions()).thenReturn(List.of());
         ColonyWatch watch = new ColonyWatch(stage.moods, stage::now, stage.grief::mourners, stage.feed);
@@ -226,13 +226,13 @@ class ApiEventsScenariosTest {
         listen(ColonyMoodChanged.class);
         ColonyWatch watch = watch();
         assertEquals(List.of(), heard, "a calm colony is no news");
-        when(stage.colony.getRaiderManager().isRaided()).thenReturn(true);
+        stage.raid(true);
         for (int look = 0; look < 5; look++) {
             watch.check(stage.colony);
             stage.skipTime(ColonyWatch.CHECK_TICKS);
         }
         assertEquals(List.of(new ColonyMoodChanged(stage.colony, Mood.CALM, Mood.PANIC, "raid")), heard, "once, however long the raid");
-        when(stage.colony.getRaiderManager().isRaided()).thenReturn(false);
+        stage.raid(false);
         watch.check(stage.colony);
         assertEquals(new ColonyMoodChanged(stage.colony, Mood.PANIC, Mood.RELIEF, "raid_over"), heard.getLast());
         stage.skipTime(24000 * 20);

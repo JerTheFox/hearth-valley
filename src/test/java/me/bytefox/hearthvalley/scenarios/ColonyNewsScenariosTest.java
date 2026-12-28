@@ -12,6 +12,7 @@ import java.util.List;
 import com.minecolonies.api.colony.ICitizenData;
 import com.minecolonies.api.colony.IColony;
 import com.minecolonies.api.colony.colonyEvents.descriptions.IBuildingEventDescription;
+import com.minecolonies.api.colony.colonyEvents.IColonyRaidEvent;
 import com.minecolonies.api.colony.colonyEvents.descriptions.ICitizenEventDescription;
 import com.minecolonies.api.colony.colonyEvents.descriptions.IColonyEventDescription;
 import com.minecolonies.api.eventbus.events.colony.citizens.CitizenAddedModEvent.CitizenAddedSource;
@@ -50,7 +51,7 @@ class ColonyNewsScenariosTest {
     void setUp() throws Exception {
         stage = new Stage("Darcy Abbott", "Hunter Casey", "Rylee Gray");
         watch = watch();
-        when(stage.colony.getRaiderManager().isRaided()).thenReturn(false);
+        stage.raid(false);
         when(stage.colony.getOverallHappiness()).thenReturn(7.0);
         when(stage.colony.getEventDescriptionManager().getEventDescriptions()).thenAnswer(invocation -> List.copyOf(log));
         when(stage.colony.getServerBuildingManager().getBuilding(any())).thenAnswer(invocation -> HUT.equals(invocation.getArgument(0))
@@ -75,12 +76,23 @@ class ColonyNewsScenariosTest {
         return entry;
     }
 
-    private static IColonyEventDescription building(String type, BlockPos at) {
+    /** No two entries about buildings are the same: MineColonies builds a level once. */
+    private int levels;
+
+    private IColonyEventDescription building(String type, BlockPos at) {
         IBuildingEventDescription entry = mock(IBuildingEventDescription.class);
         when(entry.getEventTypeId()).thenReturn(ResourceLocation.fromNamespaceAndPath("minecolonies", type));
         when(entry.getBuildingName()).thenReturn(BAKERY);
         when(entry.getEventPos()).thenReturn(at);
+        int level = ++levels;
+        when(entry.getLevel()).thenReturn(level);
         return entry;
+    }
+
+    private ICitizenData child(int id, String name) throws Exception {
+        ICitizenData child = stage.newcomer(id, name);
+        when(child.isChild()).thenReturn(true);
+        return child;
     }
 
     private void happens(IColonyEventDescription entry) {
@@ -90,7 +102,7 @@ class ColonyNewsScenariosTest {
     }
 
     private void raid(boolean on) {
-        when(stage.colony.getRaiderManager().isRaided()).thenReturn(on);
+        stage.raid(on);
         watch.check(stage.colony);
         watch.check(stage.colony);
     }
@@ -110,8 +122,8 @@ class ColonyNewsScenariosTest {
     }
 
     @Test
-    void aBirthNamesTheChildAndSeveralAreCounted() {
-        ICitizenData child = stage.newcomer(7, "Little Kim");
+    void aBirthNamesTheChildAndSeveralAreCounted() throws Exception {
+        ICitizenData child = child(7, "Little Kim");
         happens(citizen("citizen_born", "Little Kim"));
         assertEquals(List.of("birth Little Kim"), news());
         assertEquals(List.of(child.getId()), stage.feed.recent(Stage.COLONY, 1).getFirst().citizens(), "the name leads to their page");
@@ -197,14 +209,52 @@ class ColonyNewsScenariosTest {
         assertEquals(List.of("raid ", "raid_over "), news());
     }
 
+    /** The number says how many there were, the order whether the last one goes on. */
     @Test
-    void aSecondRaidOfADayTakesTheFirstOnesPlace() {
+    void theRaidsOfADayAreCounted() {
         raid(true);
         raid(false);
         raid(true);
-        assertEquals(List.of("raid_over ", "raid "), news(), "it is on again");
+        assertEquals(List.of("raid_over ", "raid.many 2"), news(), "it is on again");
         raid(false);
-        assertEquals(List.of("raid ", "raid_over "), news());
+        assertEquals(List.of("raid.many 2", "raid_over "), news());
+        raid(true);
+        assertEquals(List.of("raid_over ", "raid.many 3"), news());
+        assertEquals(List.of("raid", "raid_over", "raid.many", "raid_over", "raid.many"), added.stream().map(one -> one.entry().kind()).toList());
+        assertTrue(me.bytefox.hearthvalley.feed.FeedKinds.tellable(stage.feed.recent(Stage.COLONY, 1).getLast()), "the mod has words for it");
+        stage.nextDay();
+        raid(false);
+        raid(true);
+        assertEquals(List.of("raid_over ", "raid "), news(), "a new day counts anew");
+    }
+
+    /** MineColonies calls a colony raided while raiders on their way to a neighbor cross it. */
+    @Test
+    void aRaidOnItsWayToANeighborIsNotOurs() {
+        when(stage.colony.getRaiderManager().isRaided()).thenReturn(true);
+        watch.check(stage.colony);
+        assertEquals(List.of(), news());
+        assertEquals(Mood.CALM, stage.moods.leading(stage.colony).mood());
+        when(stage.colony.getRaiderManager().isRaided()).thenReturn(false);
+        watch.check(stage.colony);
+        assertEquals(List.of(), news());
+        assertEquals(Mood.CALM, stage.moods.leading(stage.colony).mood(), "nothing to be relieved of");
+    }
+
+    @Test
+    void aBirthDoesntLeadToAGrownUpOfTheSameName() throws Exception {
+        ICitizenData child = child(7, "Darcy Abbott");
+        happens(citizen("citizen_born", "Darcy Abbott"));
+        assertEquals(List.of(child.getId()), stage.feed.recent(Stage.COLONY, 1).getFirst().citizens());
+    }
+
+    @Test
+    void aBirthLeadsNowhereWhenTwoChildrenHaveTheName() throws Exception {
+        child(7, "Little Kim");
+        child(8, "Little Kim");
+        happens(citizen("citizen_born", "Little Kim"));
+        assertEquals(List.of("birth Little Kim"), news());
+        assertEquals(List.of(), stage.feed.recent(Stage.COLONY, 1).getFirst().citizens());
     }
 
     @Test
@@ -224,7 +274,7 @@ class ColonyNewsScenariosTest {
         restarted.check(stage.colony);
         restarted.check(stage.colony);
         assertEquals(List.of("death Old Tom", "raid "), news());
-        when(stage.colony.getRaiderManager().isRaided()).thenReturn(false);
+        stage.raid(false);
         restarted.check(stage.colony);
         assertEquals(List.of("death Old Tom", "raid ", "raid_over "), news(), "the raid it began in");
     }
@@ -236,7 +286,7 @@ class ColonyNewsScenariosTest {
         ColonyWatch started = watch();
         started.begin();
         log.add(citizen("citizen_died", "Old Ann"));
-        when(stage.colony.getRaiderManager().isRaided()).thenReturn(true);
+        stage.raid(true);
         started.look();
         started.look();
         assertEquals(List.of("raid ", "death Old Ann"), news());
@@ -244,14 +294,33 @@ class ColonyNewsScenariosTest {
 
     @Test
     void aRaidThatWentOnAtTheStartIsNotToldAgainButItsEndIs() {
-        when(stage.colony.getRaiderManager().isRaided()).thenReturn(true);
+        stage.raid(true);
         ColonyWatch started = watch();
         started.begin();
         started.look();
         assertEquals(List.of(), news());
-        when(stage.colony.getRaiderManager().isRaided()).thenReturn(false);
+        stage.raid(false);
         started.look();
         assertEquals(List.of("raid_over "), news());
+    }
+
+    /** After a restart a ship's raid counts as none until its raiders are loaded: they come seconds later. */
+    @Test
+    void aRaidWhoseRaidersLoadAfterTheStartIsStillTheSameOne() {
+        raid(true);
+        stage.raid(false);
+        ColonyWatch started = watch();
+        started.begin();
+        started.look();
+        stage.raid(true);
+        started.look();
+        assertEquals(List.of("raid "), news());
+        stage.raid(false);
+        started.look();
+        assertEquals(List.of("raid ", "raid_over "), news());
+        stage.raid(true);
+        started.look();
+        assertEquals(List.of("raid_over ", "raid.many 2"), news(), "the next one is another");
     }
 
     @Test
@@ -275,7 +344,7 @@ class ColonyNewsScenariosTest {
         when(broken.getEventTypeId()).thenThrow(new IllegalStateException("broken"));
         log.add(broken);
         log.add(citizen("citizen_died", "Old Ann"));
-        when(stage.colony.getRaiderManager().isRaided()).thenThrow(new IllegalStateException("no raids"));
+        when(stage.colony.getEventManager().getEvents()).thenThrow(new IllegalStateException("no raids"));
         watch.look();
         watch.look();
         assertEquals(List.of("death Old Tom", "death Old Ann"), news());
@@ -291,6 +360,119 @@ class ColonyNewsScenariosTest {
         assertEquals(List.of("death Old Tom"), news());
         happens(citizen("citizen_died", "Old Ann"));
         assertEquals(List.of("death Old Tom", "death Old Ann"), news());
+    }
+
+    /** Reading a backup into a colony that is there adds the saved log to the one it has. */
+    @Test
+    void aBackupReadIntoALivingColonyTellsNothingAgain() {
+        happens(citizen("citizen_died", "Old Tom"));
+        happens(citizen("citizen_died", "Old Ann"));
+        log.add(citizen("citizen_died", "Old Tom"));
+        log.add(citizen("citizen_died", "Old Ann"));
+        log.add(citizen("citizen_died", "Old Joe"));
+        watch.check(stage.colony);
+        assertEquals(List.of("death Old Tom", "death Old Ann", "death Old Joe"), news(), "Joe died after it was read");
+        for (String name : List.of("Old Tom", "Old Ann", "Old Joe")) {
+            log.add(citizen("citizen_died", name));
+        }
+        watch.check(stage.colony);
+        assertEquals(3, news().size(), "and the next backup: " + news());
+    }
+
+    /** The saved log may begin with what the colony's own has dropped since. */
+    @Test
+    void aBackupOlderThanTheLogTellsNothingAgain() {
+        for (int i = 0; i < 100; i++) {
+            log.add(citizen("citizen_grown_up", "Child " + i));
+        }
+        watch.check(stage.colony);
+        log.add(citizen("citizen_died", "Long Gone"));
+        for (int i = 0; i < 99; i++) {
+            log.add(citizen("citizen_grown_up", "Child " + i));
+        }
+        log.add(citizen("citizen_died", "Old Tom"));
+        log.removeFirst();
+        watch.check(stage.colony);
+        assertEquals(List.of("death Old Tom"), news(), "Tom died after it was read");
+        for (int i = 0; i < 20; i++) {
+            log.add(citizen("citizen_died", "Longer Gone " + i));
+        }
+        watch.check(stage.colony);
+        assertEquals(List.of("death Old Tom"), news(), "nothing in this one is known, but a log never grows past its limit by itself");
+        log.removeFirst();
+        happens(citizen("citizen_died", "Old Ann"));
+        assertEquals(List.of("death Old Tom", "death Old Ann"), news());
+    }
+
+    /** As many at once as the log holds: all it had before is gone from it, and yet no backup was read. */
+    @ParameterizedTest
+    @ValueSource(ints = {99, 100, 130})
+    void aLogFilledAnewIsToldWhole(int died) {
+        log.add(citizen("citizen_grown_up", "Darcy Abbott"));
+        watch.check(stage.colony);
+        for (int i = 0; i < died; i++) {
+            if (log.size() >= 100) {
+                log.removeFirst();
+            }
+            log.add(citizen("citizen_died", "Lost " + i));
+        }
+        watch.check(stage.colony);
+        watch.check(stage.colony);
+        assertEquals(Math.min(died, 100), told(stage.feed.recent(Stage.COLONY, 1), "death"));
+    }
+
+    /** The same thing may happen twice, a hut repaired again: that is no backup. */
+    @Test
+    void whatRepeatsTheFirstEntryHidesNothingElse() {
+        log.add(citizen("citizen_died", "Old Tom"));
+        watch.remember(stage.colony);
+        for (int i = 0; i < 99; i++) {
+            log.add(citizen("citizen_died", "Lost " + i));
+        }
+        log.removeFirst();
+        log.add(citizen("citizen_died", "Old Tom"));
+        watch.check(stage.colony);
+        assertEquals(100, told(stage.feed.recent(Stage.COLONY, 1), "death"));
+    }
+
+    @Test
+    void whatHappensAfterABackupWithNothingKnownInItIsTold() {
+        for (int i = 0; i < 100; i++) {
+            log.add(citizen("citizen_grown_up", "Child " + i));
+        }
+        watch.remember(stage.colony);
+        log.add(citizen("citizen_died", "Long Gone"));
+        log.removeFirst();
+        log.add(citizen("citizen_died", "Old Tom"));
+        watch.check(stage.colony);
+        assertEquals(List.of("death Old Tom"), news());
+    }
+
+    @Test
+    void anEntryThatCantBeReadHidesNothingAfterTheFirstLookEither() {
+        log.add(citizen("citizen_died", "Old Tom"));
+        watch.remember(stage.colony);
+        ICitizenEventDescription broken = mock(ICitizenEventDescription.class);
+        when(broken.getEventTypeId()).thenThrow(new IllegalStateException("broken"));
+        log.add(broken);
+        log.add(citizen("citizen_died", "Old Ann"));
+        watch.look();
+        watch.look();
+        assertEquals(List.of("death Old Ann"), news());
+    }
+
+    /** One raid ends and the next begins between two looks. */
+    @Test
+    void aRaidRightAfterAnotherIsTheNextOne() {
+        raid(true);
+        IColonyRaidEvent next = mock(IColonyRaidEvent.class);
+        when(next.isRaidActive()).thenReturn(true);
+        when(stage.colony.getEventManager().getEvents()).thenReturn(java.util.Map.of(2, next));
+        watch.check(stage.colony);
+        assertEquals(List.of("raid_over ", "raid.many 2"), news());
+        assertEquals(Mood.PANIC, stage.moods.leading(stage.colony).mood());
+        raid(false);
+        assertEquals(List.of("raid.many 2", "raid_over "), news());
     }
 
     @Test

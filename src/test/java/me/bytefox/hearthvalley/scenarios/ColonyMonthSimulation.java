@@ -101,7 +101,7 @@ class ColonyMonthSimulation {
             when(stage.citizens.get(i).getWorkBuilding()).thenReturn(hut);
             when(stage.citizens.get(i).getHomeBuilding()).thenReturn(houses.get(i / 3));
         }
-        when(stage.colony.getRaiderManager().isRaided()).thenReturn(false);
+        stage.raid(false);
         when(stage.colony.getOverallHappiness()).thenReturn(7.0);
         when(stage.colony.getEventDescriptionManager().getEventDescriptions()).thenAnswer(invocation -> List.copyOf(log));
         watch = new ColonyWatch(stage.moods, stage::now, stage.grief::mourners, stage.feed);
@@ -292,7 +292,7 @@ class ColonyMonthSimulation {
             when(stage.colony.getOverallHappiness()).thenReturn(day >= 25 && day < 28 ? 4.0 : 7.0);
             for (int look = 0; look < LOOKS; look++) {
                 boolean raid = day % 4 == 3 && look >= 14 && look < 17;
-                when(stage.colony.getRaiderManager().isRaided()).thenReturn(raid);
+                stage.raid(raid);
                 watch.check(stage.colony);
                 care.check(stage.player);
                 if (look % 5 == 0) {
