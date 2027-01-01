@@ -20,6 +20,11 @@ public record CalendarDate(int day, int seasonDays) {
         return dayOfYear() / seasonDays;
     }
 
+    /** The season, counted from the first spring. */
+    public int seasons() {
+        return day / seasonDays;
+    }
+
     /** From 1. */
     public int dayOfSeason() {
         return dayOfYear() % seasonDays + 1;

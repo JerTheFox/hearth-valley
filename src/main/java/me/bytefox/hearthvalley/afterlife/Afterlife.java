@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
@@ -12,6 +13,7 @@ import java.util.stream.Collectors;
 
 import com.minecolonies.api.colony.ICitizenData;
 import com.minecolonies.api.colony.IColony;
+import com.minecolonies.api.eventbus.events.colony.citizens.CitizenAddedModEvent.CitizenAddedSource;
 import me.bytefox.hearthvalley.HearthValley;
 import me.bytefox.hearthvalley.api.event.CitizenCameBack;
 import me.bytefox.hearthvalley.api.event.ColonistDied;
@@ -60,9 +62,9 @@ public final class Afterlife {
 
     /** A colonist died: their data waits for them. */
     public void died(ICitizenData citizen, long now) {
-        data.graves().died(Citizens.key(citizen), citizen.getName(), now, citizen.getColony().getCitizenManager().getCitizens().stream()
-                .filter(other -> other.getId() != citizen.getId() && other.getName().equals(citizen.getName()))
-                .map(ICitizenData::getId).collect(Collectors.toSet()));
+        Set<Integer> namesakes = named(citizen.getColony(), citizen.getName());
+        namesakes.remove(citizen.getId());
+        data.graves().died(Citizens.key(citizen), citizen.getName(), now, namesakes);
         data.setDirty();
         ColonistDied died = new ColonistDied(citizen);
         boolean justLost = lost != null && died.job().isEmpty() && lost.now() == now && lost.citizen().equals(Citizens.key(citizen));
@@ -115,6 +117,51 @@ public final class Afterlife {
         }
     }
 
+    /** MineColonies says that somebody is there from now on, and how they came: only the undertaker brings anybody back. */
+    public void arrived(ICitizenData citizen, CitizenAddedSource source) {
+        if (source == CitizenAddedSource.RESURRECTED) {
+            resurrected(citizen);
+        } else {
+            stranger(citizen);
+        }
+    }
+
+    /** A child of this name was born: MineColonies' log has no more than that, and whoever was brought back is in no grave by now. */
+    public void born(IColony colony, String name) {
+        colony.getCitizenManager().getCitizens().stream().filter(citizen -> citizen.isChild() && citizen.getName().equals(name)).forEach(this::stranger);
+    }
+
+    /** Whoever this is, they are none of the dead, though they may have the name and the number of one. */
+    private void stranger(ICitizenData citizen) {
+        String key = Citizens.key(citizen);
+        if (!data.graves().name(key).isEmpty()) {
+            park(key);
+        }
+        if (data.graves().stranger(ColonyKey.of(citizen.getColony()), citizen.getId(), citizen.getName())) {
+            data.setDirty();
+        }
+    }
+
+    /**
+     * The colonist has the number of one of this name who is gone, and nobody told of a death: what every service keeps under
+     * it isn't theirs. It waits as it does for the dead, since that is most likely what the one before is.
+     */
+    public void replaced(String name, ICitizenData by) {
+        String key = Citizens.key(by);
+        if (!data.graves().name(key).isEmpty()) {
+            park(key);
+        }
+        IColony colony = by.getColony();
+        data.graves().died(key, name, colony.getWorld() == null ? 0 : colony.getWorld().getGameTime(), named(colony, name));
+        park(key);
+    }
+
+    /** The ids of those of the name who live in the colony. */
+    private static Set<Integer> named(IColony colony, String name) {
+        return colony.getCitizenManager().getCitizens().stream().filter(citizen -> citizen.getName().equals(name))
+                .map(ICitizenData::getId).collect(Collectors.toSet());
+    }
+
     /** MineColonies says the undertaker has brought this colonist back. */
     public void resurrected(ICitizenData citizen) {
         // Their place first, if someone's data still waits there.
@@ -128,11 +175,15 @@ public final class Afterlife {
         for (String key : data.graves().in(ColonyKey.of(colony))) {
             ICitizenData living = colony.getCitizenManager().getCivilian(Citizens.numberOf(key));
             if (living != null && !living.getName().equals(data.graves().name(key))) {
-                String parked = data.graves().park(key);
-                data.setDirty();
-                parkers.forEach(park -> park.accept(key, parked));
+                park(key);
             }
         }
+    }
+
+    private void park(String key) {
+        String parked = data.graves().park(key);
+        data.setDirty();
+        parkers.forEach(park -> park.accept(key, parked));
     }
 
     private void cameBack(String old, ICitizenData citizen) {

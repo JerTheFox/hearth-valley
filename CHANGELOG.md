@@ -3,6 +3,45 @@
 All notable changes to Hearth Valley are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.7.0] - 2027-01-01
+
+### Added
+
+- Each village now has a chronicle: who arrived, was born, grew up, died or came back, who made peace, who won a title. It
+  begins with this version and is saved with the world.
+- If your village is older than this version, its chronicle also gets what the mod already knew: the days citizens arrived or
+  grew up, those who died, and who was remembered for past holidays. Dates the mod could only guess are left out.
+- The chronicle has its own tab in the Mayor's Book. One of your citizens writes it, season by season, with a summary at the
+  end of each. Click a name to see that citizen's past, including those who have died.
+- You choose who writes the chronicle. Click the chronicler's name to see every adult, earliest arrivals first, and read how
+  each of them writes. The colony's owner and officers can hand the chronicle over; entries already written stay as they are.
+- A citizen's page in the Mayor's Book switches between Now and Past. Past lists what has happened to them in the village,
+  with the chronicler's words where there are some. What is between you and them, only you can see.
+- Citizens talk about their past: a year after something happened to them, or when the same thing has just happened to a
+  neighbor. At a holiday they may bring up last year's. What was between you and them, they say only to you. A village has
+  one such memory a day at most, and none during a raid or while the citizen is in mourning.
+- Operators can read the chronicle and choose who writes it with `/hearthvalley chronicle` and `/hearthvalley chronicler`.
+  What is written can't be changed or deleted, and what is between a citizen and a player isn't shown.
+- **For other mods:** the event `ChroniclerChanged` says who writes a colony's chronicle from now on: the first chronicler,
+  one it was handed to, or the next one after a chronicler dies.
+
+### Changed
+
+- Update the server and the clients together: this version and 0.6.1 don't connect to each other.
+- When a village's cohesion falls below 40, its citizens walk and learn a little slower until it is back at 40. Guards keep
+  their health. It only gets that low when citizens are upset with a mayor or requests fail; staying away doesn't do it.
+  Turning off "Cohesion and friendship bonuses" in the server settings turns this off too.
+- The cohesion bar on the Village page has a new look. It has a mark at 40 and turns red below it.
+- "Passing remarks", "Pay for requests" and "Speech in chat" in the settings have their choices in plain words and in your
+  language, instead of NORMAL or AUTO. The config files keep the old words.
+- About 230 English lines that sounded stilted have been rewritten. Superstitious citizens no longer knock on oak all day.
+- About 200 Russian lines that sounded like word-for-word translations are written anew.
+
+### Fixed
+
+- A newcomer with the same name as a citizen who died in the last five days is no longer taken for them. They used to get
+  the dead citizen's friendships, tastes and birthday.
+
 ## [0.6.1] - 2026-12-29
 
 ### Changed

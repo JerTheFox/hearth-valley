@@ -245,10 +245,7 @@ final class BookCheck {
     }
 
     private String person() throws ReflectiveOperationException {
-        Object picked = BookDriver.of(minecraft, "picked");
-        var key = picked.getClass().getDeclaredMethod("key");
-        key.setAccessible(true);
-        return (String) key.invoke(picked);
+        return BookDriver.shown(minecraft);
     }
 
     private void behaviour() {
@@ -269,10 +266,10 @@ final class BookCheck {
         });
         steps.add(() -> BookDriver.body(minecraft, 20, 60));
         steps.add(() -> {
-            check(BookDriver.of(minecraft, "picked") != null, "a click opens a colonist's page");
+            check(BookDriver.shown(minecraft) != null, "a click opens a colonist's page");
             // On this sheet the page is beside the list: the tab brings back the whole list.
             BookDriver.tab(minecraft, BookDriver.PEOPLE);
-            check(BookDriver.of(minecraft, "picked") == null, "the tab closes it");
+            check(BookDriver.shown(minecraft) == null, "the tab closes it");
             check(BookDriver.scrolled(minecraft, "wideList") > 0, "the list stays where it was scrolled");
             BookDriver.person(minecraft, 0);
         });

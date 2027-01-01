@@ -211,7 +211,8 @@ final class VillageTab implements BookTab {
         int barWidth = beside ? Math.min(LONG_BAR, free) : x + width - barX;
         bar(canvas, village.cohesion(), barX, y, barWidth, gives);
         if (gives && canvas.over(x, y - 3, width, 22)) {
-            List<Component> steps = steps(village);
+            boolean mark = canvas.over(barX + CohesionBar.step(barWidth, ColonyEffects.LOW) - 8, y - 3, 17, 22);
+            List<Component> steps = mark && village.cohesion() >= ColonyEffects.LOW ? low(village) : steps(village);
             if (!steps.isEmpty()) {
                 canvas.tipBelow(y + 19, steps.toArray(Component[]::new));
             }
@@ -220,7 +221,7 @@ final class VillageTab implements BookTab {
             bonuses(canvas, village, now, from, barX + barWidth + 13, y);
             return y + (gives ? 20 : 14);
         }
-        if (bonusWidth <= barX + step(barWidth, ColonyEffects.GOOD) - 14 - x) {
+        if (bonusWidth <= barX + CohesionBar.step(barWidth, ColonyEffects.LOW) - 14 - x) {
             bonuses(canvas, village, now, from, x, y + 10);
             return y + 21;
         }
@@ -237,27 +238,32 @@ final class VillageTab implements BookTab {
         }
     }
 
-    /** How far along the bar a step is. */
-    private static int step(int width, int at) {
-        return 1 + Math.round((width - 2) * at / 100f);
-    }
-
     private static void bar(BookCanvas canvas, int cohesion, int x, int y, int width, boolean steps) {
         var graphics = canvas.graphics;
-        graphics.fill(x, y, x + width, y + 7, BookStyle.FRAME);
-        graphics.fill(x + 1, y + 1, x + width - 1, y + 6, BookStyle.SLOT_INSIDE);
-        int filled = x + 1 + Math.round((width - 2) * Math.clamp(cohesion, 0, 100) / 100f);
-        graphics.fill(x + 1, y + 1, filled, y + 6, 0xFF6E9A46);
-        graphics.fill(x + 1, y + 5, filled, y + 6, 0xFF000000 | BookStyle.BONUS);
-        for (int at : steps ? new int[] {ColonyEffects.GOOD, ColonyEffects.TOP} : new int[0]) {
-            int markX = x + step(width, at);
+        boolean slow = steps && cohesion < ColonyEffects.LOW;
+        CohesionBar.draw(graphics, cohesion, slow, x, y, width);
+        for (int at : steps ? new int[] {ColonyEffects.LOW, ColonyEffects.GOOD, ColonyEffects.TOP} : new int[0]) {
+            int markX = x + CohesionBar.step(width, at);
             graphics.fill(markX, y - 2, markX + 1, y + 8, BookStyle.FRAME);
-            canvas.text(Component.literal(Integer.toString(at)), markX - 5, y + 10, BookStyle.FADED);
+            canvas.text(Component.literal(Integer.toString(at)), markX - 5, y + 10, slow && at == ColonyEffects.LOW ? BookStyle.URGENT : BookStyle.FADED);
         }
     }
 
-    /** What the pictures in the row are, and what the top step gives if it is still ahead, with the research it waits for. */
+    /** What the mark of the slowdown means, and what brings a village there. */
+    static List<Component> low(MayorBook.Village village) {
+        return List.of(Component.translatable("hearthvalley.book.village.step.low", ColonyEffects.LOW, BonusRow.words(ColonyEffects.low(village.steps().good()))),
+                Component.translatable("hearthvalley.book.village.step.low.why").withStyle(ChatFormatting.GRAY));
+    }
+
+    /**
+     * What the pictures in the row are, and what the top step gives if it is still ahead, with the research it waits for; in
+     * a village that works slower, why it does and what helps.
+     */
     static List<Component> steps(MayorBook.Village village) {
+        if (village.cohesion() < ColonyEffects.LOW) {
+            return List.of(Component.translatable("hearthvalley.book.village.step.slow", BonusRow.words(ColonyEffects.low(village.steps().good()))),
+                    Component.translatable("hearthvalley.book.village.step.slow.help").withStyle(ChatFormatting.GRAY));
+        }
         List<Component> lines = new ArrayList<>();
         var steps = village.steps();
         if (!village.effect().none()) {

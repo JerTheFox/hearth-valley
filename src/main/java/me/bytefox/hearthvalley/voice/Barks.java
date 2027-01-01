@@ -11,6 +11,7 @@ import java.util.function.Supplier;
 import com.minecolonies.api.colony.ICitizenData;
 import com.minecolonies.api.colony.IColony;
 import me.bytefox.hearthvalley.Dice;
+import me.bytefox.hearthvalley.SettingNames;
 import me.bytefox.hearthvalley.colony.Citizens;
 import me.bytefox.hearthvalley.colony.Colonies;
 import me.bytefox.hearthvalley.colony.ColonyKey;
@@ -18,6 +19,7 @@ import me.bytefox.hearthvalley.friendship.FriendshipService;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.common.TranslatableEnum;
 
 /**
  * A word in passing, as villagers in Stardew Valley say: walking past a colonist, now and then they say something to
@@ -42,7 +44,7 @@ public final class Barks {
     private static final long REPLY_PAUSE = 30;
 
     /** How often colonists speak in passing, set by the server. */
-    public enum Frequency {
+    public enum Frequency implements TranslatableEnum {
         OFF(0),
         RARE(2),
         NORMAL(1),
@@ -52,6 +54,11 @@ public final class Barks {
 
         Frequency(double gaps) {
             this.gaps = gaps;
+        }
+
+        @Override
+        public Component getTranslatedName() {
+            return SettingNames.of("barks", this);
         }
 
         /** The chance of a remark at each look: about one a minute on average as usual, in bursts and lulls. */
@@ -70,6 +77,16 @@ public final class Barks {
         }
     }
 
+    /** Something of the past to say instead: the occasion of its line, what goes into it, and who keeps count of it. */
+    public record Past(String occasion, Object[] args, Telling telling) {
+    }
+
+    /** What of the past comes to a colonist's mind instead of the word in passing they had for the player, if anything. */
+    @FunctionalInterface
+    public interface Pasts {
+        Optional<Past> of(ICitizenData citizen, UUID player, String occasion);
+    }
+
     private final Speech speech;
     private final FriendshipService friendship;
     private final Supplier<Frequency> frequency;
@@ -77,6 +94,7 @@ public final class Barks {
     private final Supplier<Catchphrases> catchphrases;
     /** Whether the colonist keeps their voice down where they are. */
     private java.util.function.Predicate<ICitizenData> hush = citizen -> false;
+    private Pasts past = (citizen, player, occasion) -> Optional.empty();
     /** When each catchphrase was last said in a colony, in game time, by colony id and phrase. */
     private final Map<String, Long> phraseSaid = new HashMap<>();
     /** When each colonist may speak in passing again, by {@link Citizens#key}. */
@@ -100,6 +118,11 @@ public final class Barks {
     /** Where a colonist keeps their voice down: they speak less often, and in nothing but earnest. */
     public void hush(java.util.function.Predicate<ICitizenData> hush) {
         this.hush = hush;
+    }
+
+    /** What of the past they may speak of instead; not where they keep their voice down. */
+    public void past(Pasts past) {
+        this.past = past;
     }
 
     /** Whether they hold back this time; the sick and the hungry speak of it as ever. */
@@ -128,7 +151,8 @@ public final class Barks {
                 if (quiet && Dice.random().nextDouble() >= HUSHED) {
                     return;
                 }
-                if (quiet || !catchphrase(colony, citizen, player, occasion, now, often, false)) {
+                if (quiet || !past.of(citizen, player.getUUID(), occasion).map(one -> say(citizen, player, one)).orElse(false)
+                        && !catchphrase(colony, citizen, player, occasion, now, often, false)) {
                     speech.remark(citizen, List.of(player), occasion);
                 }
                 colonistQuietUntil.put(Citizens.key(citizen), now + often.colonistGap(Dice.random()));
@@ -140,6 +164,15 @@ public final class Barks {
     /** A word in passing from the colonist to the player now, past the dice and the gaps (a debug command). */
     public void remarkNow(ICitizenData citizen, ServerPlayer player) {
         speech.remark(citizen, List.of(player), occasion(citizen.getColony(), citizen, player));
+    }
+
+    /** The colonist begins to say this of the past to the player; false if they are busy or the player has heard enough. */
+    public boolean say(ICitizenData citizen, ServerPlayer player, Past one) {
+        boolean begun = speech.remarkThen(citizen, List.of(player), one.telling()::ended, one.occasion(), one.args()) >= 0;
+        if (begun) {
+            one.telling().begins();
+        }
+        return begun;
     }
 
     /** A catchphrase from the colonist now, past the dice; false if none fits or all wait their week (a debug command). */

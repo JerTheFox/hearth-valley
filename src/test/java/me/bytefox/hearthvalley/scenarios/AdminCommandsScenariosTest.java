@@ -18,13 +18,17 @@ import static org.mockito.Mockito.when;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.Collectors;
 
 import com.minecolonies.api.colony.ICitizenData;
+import com.minecolonies.api.colony.permissions.IPermissions;
 import com.mojang.authlib.GameProfile;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -35,6 +39,8 @@ import me.bytefox.hearthvalley.admin.Help;
 import me.bytefox.hearthvalley.admin.Systems;
 import me.bytefox.hearthvalley.api.event.ColonistDied;
 import me.bytefox.hearthvalley.api.event.RequestClosed;
+import me.bytefox.hearthvalley.chronicle.ChronicleData;
+import me.bytefox.hearthvalley.chronicle.Kind;
 import me.bytefox.hearthvalley.colony.ColonyKey;
 import me.bytefox.hearthvalley.debug.DebugCommands;
 import me.bytefox.hearthvalley.requests.Answer;
@@ -44,8 +50,11 @@ import me.bytefox.hearthvalley.requests.RequestState;
 import me.bytefox.hearthvalley.talk.TalkMenuHooks;
 import net.minecraft.commands.CommandSource;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.FormattedText;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec2;
@@ -63,6 +72,7 @@ class AdminCommandsScenariosTest {
     private final CommandDispatcher<CommandSourceStack> dispatcher = new CommandDispatcher<>();
     private final AtomicInteger reloads = new AtomicInteger();
     private final List<String> replies = new ArrayList<>();
+    private final Language language = Language.getInstance();
     private Stage stage;
     private ICitizenData darcy;
     private ICitizenData hunter;
@@ -84,8 +94,46 @@ class AdminCommandsScenariosTest {
         DebugCommands.register(dispatcher, systems, mock(TalkMenuHooks.class));
     }
 
+    /** As a server does, whose game has the mod's English lines. */
+    private static void speakEnglish() {
+        Map<String, String> texts = new HashMap<>();
+        Language.loadFromJson(AdminCommandsScenariosTest.class.getResourceAsStream("/assets/hearthvalley/lang/en_us.json"), texts::put);
+        Language.inject(new Language() {
+            @Override
+            public String getOrDefault(String key, String otherwise) {
+                return texts.getOrDefault(key, otherwise);
+            }
+
+            @Override
+            public boolean has(String key) {
+                return texts.containsKey(key);
+            }
+
+            @Override
+            public Map<String, String> getLanguageData() {
+                return texts;
+            }
+
+            @Override
+            public Component getComponent(String key) {
+                return null;
+            }
+
+            @Override
+            public boolean isDefaultRightToLeft() {
+                return false;
+            }
+
+            @Override
+            public FormattedCharSequence getVisualOrder(FormattedText text) {
+                return FormattedCharSequence.EMPTY;
+            }
+        });
+    }
+
     @AfterEach
     void close() {
+        Language.inject(language);
         stage.close();
     }
 
@@ -245,6 +293,179 @@ class AdminCommandsScenariosTest {
         assertEquals("Darcy Abbott remembers no help of yours", typed("memory darcy"));
     }
 
+    private String debug(String command) throws CommandSyntaxException {
+        replies.clear();
+        dispatcher.execute("hvdebug " + command, source(2));
+        return String.join("\n", replies);
+    }
+
+    @Test
+    void theChronicleIsShownAndWrittenInByHand() throws CommandSyntaxException {
+        stage.calendar.next(stage.colony);
+        assertTrue(debug("chronicle").startsWith("Blackwood, year 1, season 1: arrived 0, born 0, grown up 0, died 0, returned 0. Not over yet"), replies.toString());
+        assertEquals("Written down: reconciled", debug("chronicle add reconciled darcy hunter"));
+        assertEquals("The chronicle has it already: reconciled", debug("chronicle add reconciled darcy hunter"));
+        assertEquals("Written down: defended", debug("chronicle add defended darcy"));
+        stage.personalities.setArchetype(darcy, "grumbler");
+        assertTrue(debug("chronicle 1 1").contains(": reconciled Darcy Abbott, Hunter Casey (Darcy Abbott, reconciled.self."), replies.toString());
+        assertTrue(debug("chronicle chronicler").startsWith("The chronicler: Darcy Abbott, number "), replies.toString());
+        assertEquals("Darcy Abbott writes it already", debug("chronicle chronicler darcy"));
+        assertEquals("Hunter Casey writes the chronicle now", debug("chronicle chronicler hunter"));
+        assertTrue(debug("chronicle").contains(": handed Darcy Abbott, Hunter Casey (Hunter Casey, handed."), replies.toString());
+        assertEquals("Darcy Abbott writes the chronicle now", debug("chronicle chronicler darcy"));
+        String past = debug("chronicle past darcy");
+        assertTrue(past.contains("reconciled Darcy Abbott, Hunter Casey (") && past.contains("[the village's too]") && past.contains(": defended Darcy Abbott"), past);
+        assertEquals("Former colonists: none", debug("chronicle former"));
+        assertEquals("The chronicle knows nobody of this number", debug("chronicle former 99"));
+        stage.afterlife.died(darcy, stage.now());
+        stage.citizens.remove(darcy);
+        int number = stage.chronicle.dead(Stage.COLONY).getFirst().number();
+        assertTrue(debug("chronicle former").contains("\n " + number + " Darcy Abbott, died "), replies.toString());
+        assertTrue(debug("chronicle former " + number).contains(": died Darcy Abbott (Hunter Casey, died."), replies.toString());
+        assertTrue(debug("chronicle chronicler").startsWith("The chronicler: Hunter Casey"), replies.toString());
+    }
+
+    @Test
+    void theChronicleOfAYearIsShown() throws CommandSyntaxException {
+        speakEnglish();
+        assertEquals("Blackwood: no chronicle yet, the colony's calendar hasn't begun", typed("chronicle"));
+        stage.chronicle.founded(stage.colony);
+        stage.chronicle.look();
+        stage.calendar.next(stage.colony);
+        assertEquals("""
+                Blackwood, the chronicle of year 1:
+                 spring, not over yet: arrived 0, born 0, grown up 0, died 0, returned 0
+                  spring 1: The village was founded""", typed("chronicle").lines().map(line -> line.replaceAll("founded\\. .*", "founded"))
+                .collect(Collectors.joining("\n")));
+        stage.chronicle.write(stage.colony, Kind.RECONCILED, List.of(stage.chronicle.person(darcy).number(), stage.chronicle.person(hunter).number()), null, 0);
+        stage.chronicle.write(stage.colony, Kind.DEFENDED, List.of(stage.chronicle.person(darcy).number()), stage.player.getUUID(), 0);
+        String spring = typed("chronicle 1");
+        assertEquals(spring, typed("chronicle"), "the year it is");
+        assertTrue(spring.contains(": With the mayor's help, Darcy Abbott and Hunter Casey made up after a bitter quarrel. "), spring);
+        assertFalse(spring.contains("battle") || spring.contains("summer"), spring);
+        stage.calendar.set(stage.colony, 1, 1);
+        String summer = typed("chronicle");
+        assertTrue(summer.contains("\n spring: arrived ") && summer.contains("\n  at its end: ") && summer.contains("\n summer, not over yet: "), summer);
+        assertFalse(summer.contains("hearthvalley."), summer);
+        stage.calendar.set(stage.colony, 3, 1000);
+        stage.calendar.next(stage.colony);
+        assertFalse(typed("chronicle").contains("made up"), "another year");
+        assertEquals(summer.lines().toList().subList(1, 5), typed("chronicle 1").lines().toList().subList(1, 5));
+        assertEquals("Blackwood: nothing of year 3, the chronicle has years 1 to 2", typed("chronicle 3"));
+        assertThrows(CommandSyntaxException.class, () -> typed("chronicle 0"));
+    }
+
+    @Test
+    void whatIsFromBeforeTheChronicleIsToldApart() throws CommandSyntaxException {
+        stage.calendar.set(stage.colony, 2, 5);
+        stage.chronicle.attach(new ChronicleData());
+        stage.chronicle.look();
+        String year = typed("chronicle");
+        assertTrue(year.startsWith("Blackwood, the chronicle of year 1, begun on autumn 5, year 1:\n spring: before the chronicle\n summer: before the chronicle\n"
+                + " autumn, not over yet: arrived "), year);
+        assertFalse(year.contains("winter"), year);
+    }
+
+    /** The seasons get shorter on autumn 5: what was written keeps its dates in either command, as in the book. */
+    @Test
+    void anotherSeasonLengthLeavesTheDatesAlone() throws CommandSyntaxException {
+        speakEnglish();
+        stage.calendar.next(stage.colony);
+        stage.calendar.set(stage.colony, 2, 5);
+        int one = stage.chronicle.person(darcy).number();
+        stage.chronicle.write(stage.colony, Kind.FAIR, List.of(one), null, 0);
+        stage.calendarTable = me.bytefox.hearthvalley.calendar.CalendarTable.parse("{\"seasonDays\": 12, \"nearMinutes\": 1}");
+        stage.calendar.next(stage.colony);
+        assertTrue(typed("chronicle 1").contains("\n  autumn 5: Darcy Abbott"), replies.toString());
+        assertTrue(typed("chronicle past darcy").contains("\n autumn 5, year 1: "), replies.toString());
+        assertTrue(debug("chronicle past darcy").contains("\n autumn 5, year 1: fair"), replies.toString());
+        assertTrue(typed("chronicle").startsWith("Blackwood, the chronicle of year 2"), replies.toString());
+    }
+
+    /** What is between a colonist and one mayor is for nobody else, not even for that mayor here: others read over their shoulder. */
+    @Test
+    void aColonistsPastIsShownWithoutWhatIsBetweenThemAndAMayor() throws CommandSyntaxException {
+        speakEnglish();
+        stage.calendar.next(stage.colony);
+        assertEquals("Darcy Abbott's past: nothing yet", typed("chronicle past darcy"));
+        int one = stage.chronicle.person(darcy).number();
+        for (Kind kind : List.of(Kind.BEST_FRIEND, Kind.DEFENDED, Kind.HARD_REQUEST)) {
+            for (UUID mayor : List.of(stage.player.getUUID(), sam.getUUID())) {
+                stage.chronicle.write(stage.colony, kind, List.of(one), mayor, 0);
+            }
+        }
+        assertEquals("Darcy Abbott's past: nothing yet", typed("chronicle past darcy"));
+        stage.chronicle.write(stage.colony, Kind.QUARREL, List.of(one, stage.chronicle.person(hunter).number()), null, 0);
+        stage.chronicle.write(stage.colony, Kind.FAIR, List.of(stage.chronicle.person(hunter).number()), null, 0);
+        assertEquals("Darcy Abbott's past:\n spring 1, year 1: Had a bitter quarrel with Hunter Casey", typed("chronicle past darcy"));
+        String past = typed("chronicle past \"Hunter Casey\"");
+        assertTrue(past.contains("quarrel with Darcy Abbott\n") && past.contains("Named Worker of the Year. "), past);
+        assertTrue(refused("chronicle past nobody").contains("No colonist \"nobody\""));
+    }
+
+    @Test
+    void theChroniclerIsShownAndAnotherOneNamed() throws CommandSyntaxException {
+        speakEnglish();
+        stage.calendar.next(stage.colony);
+        assertEquals("Blackwood: Darcy Abbott writes the chronicle", typed("chronicler"));
+        assertEquals("Darcy Abbott writes the chronicle already", typed("chronicler darcy"));
+        // An operator needs no rank in the colony.
+        stage.rank(IPermissions.HOSTILE_RANK_ID);
+        assertEquals("Hunter Casey writes the chronicle now", typed("chronicler hunter"));
+        assertEquals("Blackwood: Hunter Casey writes the chronicle", typed("chronicler"));
+        assertTrue(typed("chronicle").contains(": Hunter Casey took over from Darcy Abbott as chronicler. "), replies.toString());
+        when(darcy.isChild()).thenReturn(true);
+        assertEquals("Darcy Abbott is a child, and only a grown-up can write the chronicle", typed("chronicler darcy"));
+        assertEquals("Blackwood: Hunter Casey writes the chronicle", typed("chronicler"));
+        stage.afterlife.died(hunter, stage.now());
+        stage.citizens.remove(hunter);
+        assertEquals("Blackwood: Cora writes the chronicle", typed("chronicler"));
+        stage.afterlife.died(stage.citizens.getLast(), stage.now());
+        stage.citizens.removeLast();
+        assertEquals("Blackwood: nobody writes the chronicle until there is a grown-up", typed("chronicler"));
+    }
+
+    @Test
+    void aColonistRemembersWhenAsked() throws CommandSyntaxException {
+        stage.calendar.next(stage.colony);
+        assertEquals("Darcy Abbott could remember: nothing", debug("recollect darcy"));
+        assertEquals("Darcy Abbott has nothing to remember", debug("recollect darcy say"));
+        assertEquals("Darcy Abbott has nothing to remember", debug("recollect darcy talk"));
+        debug("chronicle add helped darcy hunter");
+        for (int day = 0; day < 96; day++) {
+            stage.calendar.next(stage.colony);
+        }
+        stage.parts.past.recollections.lines(occasion -> true);
+        assertEquals("Darcy Abbott could remember:\n past.year.helped Hunter Casey", debug("recollect darcy"));
+        stage.dice(0.99);
+        assertEquals("greet", stage.talk.open(stage.player, darcy).occasion());
+        assertEquals("Darcy Abbott will open the next talk with the past", debug("recollect darcy talk"));
+        var answer = stage.talk.open(stage.player, darcy);
+        assertEquals("past.year.helped", answer.occasion());
+        answer.telling().begins();
+        answer.telling().ended(true);
+        assertEquals("greet", stage.talk.open(stage.player, darcy).occasion());
+        assertEquals("Darcy Abbott could remember: nothing", debug("recollect darcy"));
+    }
+
+    @Test
+    void whatWasRestoredIntoTheChronicleIsShown() throws CommandSyntaxException {
+        stage.calendar.next(stage.colony);
+        stage.calendar.set(stage.colony, 2, 1);
+        // The calendar has a death, and only then the chronicle begins.
+        stage.afterlife.died(darcy, stage.now());
+        stage.citizens.remove(darcy);
+        stage.chronicle.attach(new ChronicleData());
+        stage.chronicle.look();
+        String restored = debug("chronicle restored");
+        assertTrue(restored.contains(": 1. The calendar has 0 guessed days and 0 dead without a day") && restored.contains(": died Darcy Abbott\n")
+                && restored.contains(": old_village (Hunter Casey, old_village."), restored);
+        assertThrows(CommandSyntaxException.class, () -> debug("chronicle add old_village hunter"));
+        stage.chronicle.attach(new ChronicleData());
+        stage.chronicle.founded(stage.colony);
+        assertEquals("Nothing to restore: the village isn't older than its chronicle", debug("chronicle restored"));
+    }
+
     @Test
     void whoTheyAreAndHowTheyGetAlong() throws CommandSyntaxException {
         assertEquals("Darcy Abbott is now grumbler", typed("character darcy grumbler"));
@@ -316,7 +537,7 @@ class AdminCommandsScenariosTest {
     void withoutAColonyItSaysSoAndTheHelpStillShows() throws CommandSyntaxException {
         stage.colonies.clear();
         stage.playerAway(true);
-        for (String command : List.of("colonists", "village", "mood", "calendar", "request", "festival", "title", "book")) {
+        for (String command : List.of("colonists", "village", "mood", "calendar", "request", "festival", "title", "book", "chronicle", "chronicler")) {
             assertTrue(refused(command).contains("You belong to no colony"), command);
         }
         assertEquals(typed(""), typed("help"));
@@ -334,7 +555,7 @@ class AdminCommandsScenariosTest {
         List<ICitizenData> others = nether("Fern Hale", "Ivy Marsh", "Rain Dell", "Zoe Quinn");
         assertTrue(refused("friendship 4 78").contains("No colonist \"4\" in Blackwood"));
         for (String command : List.of("friendship zoe 78", "friendship \"Zoe Quinn\"", "character zoe grumbler", "birthday zoe today", "title give zoe fair",
-                "request close zoe", "request give 4 hunt", "bonds zoe", "tastes zoe", "gifts reset zoe", "memory zoe", "grief zoe")) {
+                "request close zoe", "request give 4 hunt", "bonds zoe", "tastes zoe", "gifts reset zoe", "memory zoe", "grief zoe", "chronicle past zoe", "chronicler zoe")) {
             assertTrue(refused(command).contains("in Blackwood"), command);
         }
         assertEquals(0, stage.friendship.rapport(others.get(3), stage.player.getUUID()));
@@ -550,14 +771,15 @@ class AdminCommandsScenariosTest {
         for (String command : List.of("character darcy grumbler", "friendship darcy 45", "friendship darcy 45 Sam", "bond darcy hunter 45", "tastes darcy learn",
                 "gifts reset darcy", "calendar set summer 4", "holiday fair", "birthday darcy today", "title give darcy fair", "title take darcy fair",
                 "festival reset", "holiday gift_exchange", "festival box", "request give darcy hunt medium", "request close darcy", "book",
-                "advancements give birthday", "reload")) {
+                "advancements give birthday", "chronicler hunter", "reload")) {
             assertEquals(1, logged(command).size(), command);
         }
         // The holidays above moved the date.
         typed("birthday darcy today");
         for (String command : List.of("", "help", "colonists", "character darcy", "friendship darcy", "friendship darcy Sam", "bond darcy hunter", "bonds darcy",
                 "tastes darcy", "title", "memory darcy", "grief darcy", "village", "cohesion", "mood", "lonely", "needs", "feed", "calendar", "birthday darcy",
-                "festival", "request", "advancements", "title take darcy fair", "birthday darcy today", "request close darcy", "festival candle")) {
+                "festival", "request", "advancements", "title take darcy fair", "birthday darcy today", "request close darcy", "festival candle",
+                "chronicle", "chronicle 1", "chronicle past darcy", "chronicler", "chronicler hunter")) {
             assertEquals(List.of(), logged(command), command);
         }
     }

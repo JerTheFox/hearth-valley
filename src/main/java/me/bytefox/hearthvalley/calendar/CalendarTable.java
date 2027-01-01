@@ -22,15 +22,16 @@ import me.bytefox.hearthvalley.HearthValley;
  * @param presents       which presents group a writer of each job (MineColonies' job id) sends from
  * @param goodChance     the chance a present is a good one, from a writer in a building of {@code goodFromLevel} or higher
  * @param specialEvery   calendar days between two special presents to a player, at least
+ * @param known          whether this is the server's own file; if it couldn't be read, even the length of a season is a guess
  */
 public record CalendarTable(int seasonDays, double nearMinutes, int birthdayGift, List<Holiday> holidays, double letterChance,
                             double rareLetter, int lettersAWeek, int keptLetters, java.util.Map<String, String> presents, double goodChance,
-                            int goodFromLevel, int specialEvery) {
+                            int goodFromLevel, int specialEvery, boolean known) {
     public static final String FILE = "calendar.json";
     /** A holiday the mod no longer has: a server's own calendar.json and news of old worlds may still name it. */
     public static final String YEAR_END = "year_end";
     /** Before the file is read, and when it can't be: no holidays, no letters. */
-    public static final CalendarTable DEFAULT = new CalendarTable(24, 1, 2, List.of(), 0, 0, 0, 10, java.util.Map.of(), 0, 3, 14);
+    public static final CalendarTable DEFAULT = new CalendarTable(24, 1, 2, List.of(), 0, 0, 0, 10, java.util.Map.of(), 0, 3, 14, false);
 
     public static CalendarTable parse(String json) {
         try {
@@ -56,7 +57,7 @@ public record CalendarTable(int seasonDays, double nearMinutes, int birthdayGift
                     letters.has("kept") ? letters.get("kept").getAsInt() : 10, presents(letters),
                     letters.has("goodChance") ? letters.get("goodChance").getAsDouble() : 0.25,
                     letters.has("goodFromLevel") ? letters.get("goodFromLevel").getAsInt() : 3,
-                    letters.has("specialEvery") ? letters.get("specialEvery").getAsInt() : 14);
+                    letters.has("specialEvery") ? letters.get("specialEvery").getAsInt() : 14, true);
         } catch (RuntimeException e) {
             HearthValley.LOGGER.warn("{} can't be read, the calendar keeps four seasons of 24 days and no holidays: {}", FILE, e.toString());
             return DEFAULT;
@@ -74,6 +75,12 @@ public record CalendarTable(int seasonDays, double nearMinutes, int birthdayGift
     /** The presents group a writer of this job sends from; "" for a job not listed. */
     public String presentsOf(String job) {
         return presents.getOrDefault(job, "");
+    }
+
+    /** The same for when it isn't from the server's file, as that one couldn't be read. */
+    public CalendarTable guessed() {
+        return new CalendarTable(seasonDays, nearMinutes, birthdayGift, holidays, letterChance, rareLetter, lettersAWeek, keptLetters, presents, goodChance,
+                goodFromLevel, specialEvery, false);
     }
 
     public int yearDays() {

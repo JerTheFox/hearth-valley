@@ -34,10 +34,10 @@ public final class ServerSettings {
                 .translation("hearthvalley.configuration.barks")
                 .defineEnum("barks", Barks.Frequency.NORMAL);
         BONUSES = builder.comment("Whether colony life shows in the work: a close-knit colony's colonists walk faster, learn their "
-                        + "main skill faster and its guards are tougher. Friendship with the mayors adds to it for each colonist.")
+                        + "main skill faster and its guards are tougher; below 40 cohesion they walk and learn slower. Friendship with the mayors adds to it for each colonist.")
                 .translation("hearthvalley.configuration.bonuses")
                 .define("bonuses", true);
-        BONUS_STRENGTH = builder.comment("How strong those effects are: 1 as is, 0.5 half, 2 twice.")
+        BONUS_STRENGTH = builder.comment("How strong those effects are: 1 as is, 0.5 half, 2 twice, 0 none, the slowdown at low cohesion included.")
                 .translation("hearthvalley.configuration.bonusStrength")
                 .defineInRange("bonusStrength", 1.0, 0.0, 2.0);
         CARE = builder.comment("Whether colonists look after a friend: back in the colony hurt or poisoned and the fight over, the player is "

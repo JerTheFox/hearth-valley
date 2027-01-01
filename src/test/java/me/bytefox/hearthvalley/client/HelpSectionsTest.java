@@ -42,7 +42,7 @@ class HelpSectionsTest {
         return new HelpFacts(new MayorBook.Contents(List.of(), List.of(), 0, List.of(new MayorBook.Village("Bytefox", 1, 50, "", 0, 5, "calm", "", 1, 0, 0, 0,
                 List.of(), List.of(), 0, List.of(), 0, List.of(), List.of(), List.of(), effect, new ColonyLife.Steps(effect, effect, true), null)),
                 List.of(new MayorBook.Calendar("Bytefox", 1, null, false, "", 20, List.of(holidays), List.of(), none, none, List.of(), null, List.of(), List.of())),
-                List.of(), MayorBook.Board.NONE), plainClick);
+                List.of(), MayorBook.Board.NONE, MayorBook.Chronicle.NONE), plainClick);
     }
 
     /** All that a section says, with what is put into its words. */
@@ -78,7 +78,7 @@ class HelpSectionsTest {
 
     @Test
     void theSectionsAreTheStartAndTheTabs() {
-        assertEquals(List.of("start", "village", "people", "calendar", "letters", "requests"), HelpSections.ALL.stream().map(HelpSections.Section::id).toList());
+        assertEquals(List.of("start", "village", "people", "calendar", "letters", "requests", "chronicle"), HelpSections.ALL.stream().map(HelpSections.Section::id).toList());
     }
 
     @Test

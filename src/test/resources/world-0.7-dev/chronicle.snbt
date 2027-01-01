@@ -1,0 +1,95 @@
+{
+    colonies: {
+        "1@minecraft/overworld": {
+            chronicler: 1,
+            day: 54,
+            entries: [
+                {
+                    day: 0,
+                    kind: "old_village",
+                    people: [I;],
+                    words: {
+                        author: 1,
+                        occasion: "old_village",
+                        variant: 1,
+                        voice: "optimist"
+                    }
+                },
+                {
+                    day: 10,
+                    kind: "arrived",
+                    people: [I; 4]
+                },
+                {
+                    day: 23,
+                    kind: "season",
+                    people: [I;],
+                    words: {
+                        author: 1,
+                        occasion: "season.quiet",
+                        variant: 1,
+                        voice: "optimist"
+                    }
+                },
+                {
+                    day: 30,
+                    kind: "died",
+                    people: [I; 3],
+                    words: {
+                        author: 1,
+                        occasion: "died",
+                        variant: 1,
+                        voice: "optimist"
+                    }
+                },
+                {
+                    day: 47,
+                    kind: "season",
+                    people: [I;],
+                    words: {
+                        author: 1,
+                        occasion: "season.hard",
+                        variant: 1,
+                        voice: "optimist"
+                    }
+                }
+            ],
+            most: 0,
+            next: 5,
+            old: 1b,
+            people: [
+                {
+                    citizen: "1@minecraft/overworld:1",
+                    female: 1b,
+                    name: "Tom Abbott",
+                    number: 1
+                },
+                {
+                    citizen: "1@minecraft/overworld:2",
+                    female: 0b,
+                    name: "Ann Abbott",
+                    number: 2
+                },
+                {
+                    birthday: 3,
+                    citizen: "1@minecraft/overworld:3",
+                    departed: [I; 833656881, -1830599391, -1844987083, 71791589],
+                    died: 30,
+                    female: 1b,
+                    job: "",
+                    name: "Kim Lee",
+                    number: 3
+                },
+                {
+                    citizen: "1@minecraft/overworld:7",
+                    female: 1b,
+                    name: "Rowan Hale",
+                    number: 4
+                }
+            ],
+            restored: 1b,
+            since: 0
+        }
+    },
+    formatVersion: 1
+}

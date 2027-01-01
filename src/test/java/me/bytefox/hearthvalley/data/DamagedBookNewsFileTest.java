@@ -108,6 +108,21 @@ class DamagedBookNewsFileTest {
         assertArrayEquals(before, Files.readAllBytes(kept()));
     }
 
+    /** How far the chronicle was read, by seasons as a 0.7 build had it: that of one player can't be made out. */
+    @Test
+    void whatCantBeReadOfTheChronicleIsLeftOut() throws Exception {
+        CompoundTag file = file(4, all -> { });
+        CompoundTag read = new CompoundTag();
+        read.putInt("1@minecraft/overworld:" + PLAYER, 3);
+        read.putString("2@minecraft/overworld:" + PLAYER, "broken");
+        file.put("read", read);
+        written(file);
+        CompoundTag saved = open();
+        assertEquals("{}", saved.getCompound("read").toString());
+        assertEquals(List.of("1@minecraft/overworld:" + PLAYER), List.copyOf(saved.getCompound("readSeasons").getAllKeys()));
+        assertEquals(true, Files.exists(kept()));
+    }
+
     @Test
     void aWholeFileOfEitherVersionIsReadWhole() throws Exception {
         written(file(3, all -> { }));

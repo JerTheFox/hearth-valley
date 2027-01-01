@@ -58,6 +58,7 @@ public record MayorBookContents(MayorBook.Contents contents) implements CustomPa
                     writeNames(out, known.newTastes());
                     writeDate(out, known.birthday());
                     out.writeUtf(known.character());
+                    out.writeVarInt(known.past());
                 });
                 buf.writeVarInt(contents.albumPercent());
                 buf.writeCollection(contents.villages(), MayorBookContents::writeVillage);
@@ -101,6 +102,9 @@ public record MayorBookContents(MayorBook.Contents contents) implements CustomPa
                     out.writeVarInt(letter.colony());
                 });
                 writeBoard(buf, contents.requests());
+                buf.writeVarInt(contents.chronicle().colonyId());
+                // Nothing unread: -1 goes as 0.
+                buf.writeVarInt(contents.chronicle().unread() + 1);
             },
             buf -> new MayorBookContents(new MayorBook.Contents(
                     buf.readList(in -> new MayorBook.Friend(in.readUtf(), in.readVarInt(), in.readVarInt(), in.readUtf(), in.readUtf(),
@@ -108,7 +112,7 @@ public record MayorBookContents(MayorBook.Contents contents) implements CustomPa
                     buf.readList(in -> new MayorBook.Known(in.readVarInt(), in.readVarInt(), in.readUtf(),
                             in.readList(o -> o.readList(i -> i.readUtf())), in.readVarInt(), in.readVarInt(), in.readUtf(), in.readVarInt(),
                             readIds(in), readIds(in), readNames(in),
-                            readDate(in), in.readUtf())),
+                            readDate(in), in.readUtf(), in.readVarInt())),
                     buf.readVarInt(),
                     buf.readList(MayorBookContents::readVillage),
                     buf.readList(in -> new MayorBook.Calendar(in.readUtf(), in.readVarInt(), readDate(in), in.readBoolean(), in.readUtf(), in.readVarInt(),
@@ -119,7 +123,8 @@ public record MayorBookContents(MayorBook.Contents contents) implements CustomPa
                             in.readList(i -> new MayorBook.Title(i.readVarInt(), i.readUtf(), i.readVarInt())))),
                     buf.readList(in -> new MayorBook.Letter(in.readVarInt(), in.readUtf(), in.readUtf(), in.readUtf(), in.readUtf(32767),
                             in.readBoolean(), in.readBoolean(), readDate(in), in.readVarInt())),
-                    readBoard(buf))));
+                    readBoard(buf),
+                    new MayorBook.Chronicle(buf.readVarInt(), buf.readVarInt() - 1))));
 
     private static void writeBoard(RegistryFriendlyByteBuf buf, MayorBook.Board board) {
         buf.writeVarInt(board.most());
@@ -179,7 +184,7 @@ public record MayorBookContents(MayorBook.Contents contents) implements CustomPa
         return in.readBoolean() ? new MayorBook.Place(in.readUtf(), in.readVarInt() - 1, in.readByte()) : null;
     }
 
-    private static void writeDate(FriendlyByteBuf out, MayorBook.Date date) {
+    static void writeDate(FriendlyByteBuf out, MayorBook.Date date) {
         out.writeBoolean(date != null);
         if (date != null) {
             out.writeVarInt(date.season());
@@ -188,7 +193,7 @@ public record MayorBookContents(MayorBook.Contents contents) implements CustomPa
         }
     }
 
-    private static MayorBook.Date readDate(FriendlyByteBuf in) {
+    static MayorBook.Date readDate(FriendlyByteBuf in) {
         return in.readBoolean() ? new MayorBook.Date(in.readVarInt(), in.readVarInt(), in.readVarInt()) : null;
     }
 

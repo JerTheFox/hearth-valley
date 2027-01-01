@@ -10,6 +10,7 @@ final class BookDriver {
     static final int CALENDAR = 2;
     static final int LETTERS = 3;
     static final int REQUESTS = 4;
+    static final int CHRONICLE = 5;
 
     private BookDriver() {
     }
@@ -152,6 +153,25 @@ final class BookDriver {
         }
     }
 
+    /** The colonist whose page is open on the colonists' tab, by {@code colony:citizen}; "" for one who died, null for no page. */
+    static String shown(Minecraft minecraft) throws ReflectiveOperationException {
+        Object page = page(minecraft);
+        Object person = page == null ? null : read(page, "person");
+        return page == null ? null : person == null ? "" : (String) read(person, "key");
+    }
+
+    /** Whether it shows the past. */
+    static boolean past(Minecraft minecraft) throws ReflectiveOperationException {
+        return (boolean) read(page(minecraft), "past");
+    }
+
+    private static Object page(Minecraft minecraft) throws ReflectiveOperationException {
+        Object trail = of(minecraft, "trail");
+        var page = trail.getClass().getDeclaredMethod("page");
+        page.setAccessible(true);
+        return page.invoke(trail);
+    }
+
     /** A holiday's page on the calendar. */
     static void holiday(Minecraft minecraft, String id) throws ReflectiveOperationException {
         call(minecraft, "openHoliday", String.class, id);
@@ -167,7 +187,8 @@ final class BookDriver {
         call(minecraft, "toggle", me.bytefox.hearthvalley.book.MayorBook.Letter.class, letter);
     }
 
-    private static void call(Minecraft minecraft, String method, Class<?> type, Object argument) throws ReflectiveOperationException {
+    /** Calls what a click in the open tab calls. */
+    static void call(Minecraft minecraft, String method, Class<?> type, Object argument) throws ReflectiveOperationException {
         var found = tab(minecraft).getClass().getDeclaredMethod(method, type);
         found.setAccessible(true);
         found.invoke(tab(minecraft), argument);

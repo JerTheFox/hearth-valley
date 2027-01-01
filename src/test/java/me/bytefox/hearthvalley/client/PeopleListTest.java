@@ -19,7 +19,7 @@ class PeopleListTest {
             tastes.add(i < known ? "minecraft:bread" : "");
         }
         return new PeopleList.Person(new MayorBook.Friend(colony, 1, id, name, job, halfHearts, days, "", false, false, false, false, null),
-                new MayorBook.Known(1, id, name, List.of(tastes), 0, 0, "", 0, List.of(), List.of(), List.of(), null, ""), job);
+                new MayorBook.Known(1, id, name, List.of(tastes), 0, 0, "", 0, List.of(), List.of(), List.of(), null, "", 0), job);
     }
 
     private static PeopleList.Person person(String name, String job, int halfHearts, int days, int known) {

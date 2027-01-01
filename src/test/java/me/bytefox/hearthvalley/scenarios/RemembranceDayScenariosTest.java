@@ -267,6 +267,8 @@ class RemembranceDayScenariosTest {
         assertEquals(List.of("hearthvalley.feed.holiday.remembrance.lit"), stage.chat);
         assertEquals(List.of("candle 10, 0, 0"), stage.sights, "no salute, no bell");
         assertEquals(List.of("1 remembrance.lit [Colonist 1, Alex]"), past());
+        assertEquals(List.of("candle Colonist 1"), Chronicles.village(stage));
+        assertEquals(1, stage.chronicle.dead(Stage.COLONY).size(), "the same one");
         assertEquals(List.of(new RemembranceWords.Standing("Colonist 1", "Alex", 10, 0, 0, "minecraft:overworld")), standing());
         assertEquals(rapport, stage.friendship.rapport(who(2), alex), "nothing is won");
         // A friend of the colony sees where it stands and takes none.
@@ -569,6 +571,8 @@ class RemembranceDayScenariosTest {
         run(3 * VISIT);
         assertEquals(0, stage.candles.walked.size(), "nobody comes");
         assertEquals(List.of("1 remembrance.lit [Old Tom, Alex]"), past());
+        assertEquals(List.of("candle Old Tom"), Chronicles.village(stage), "though they died before there was a chronicle");
+        assertFalse(stage.chronicle.dead(Stage.COLONY).getFirst().dayKnown(), "nobody knows the day");
         stage.events.post(new CitizenCameBack("1@minecraft:overworld:40", "1@minecraft:overworld:41", stage.newcomer(41, "Old Tom")));
         assertEquals(List.of(), stage.calendar.departed(Stage.COLONY));
         assertEquals("done", state());

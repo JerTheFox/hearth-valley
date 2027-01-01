@@ -9,6 +9,8 @@ import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Function;
 
@@ -25,6 +27,8 @@ public final class ContentLibrary {
     private final Function<String, String> bundled;
     private final List<Runnable> reloaded = new CopyOnWriteArrayList<>();
     private volatile Map<String, String> texts = Map.of();
+    /** The server's own files that couldn't be read. */
+    private final Set<String> unread = ConcurrentHashMap.newKeySet();
 
     public ContentLibrary(Path configDirectory, List<String> names, Function<String, String> bundled) {
         this.directory = configDirectory.resolve(HearthValley.MODID).resolve("content");
@@ -56,10 +60,16 @@ public final class ContentLibrary {
         return text != null ? text : bundled.apply(name);
     }
 
+    /** Whether the server's copy couldn't be read, and {@link #text} is the mod's own. */
+    public boolean unread(String name) {
+        return unread.contains(name);
+    }
+
     private String sync(String name) {
         Path file = directory.resolve(name);
         Path original = directory.resolve(".defaults").resolve(name);
         String mine = bundled.apply(name);
+        unread.remove(name);
         try {
             Files.createDirectories(original.getParent());
             Files.createDirectories(file.getParent());
@@ -82,6 +92,7 @@ public final class ContentLibrary {
             return Files.readString(file, StandardCharsets.UTF_8);
         } catch (IOException e) {
             HearthValley.LOGGER.warn("Could not read {}, using the default: {}", file, e.toString());
+            unread.add(name);
             return mine;
         }
     }

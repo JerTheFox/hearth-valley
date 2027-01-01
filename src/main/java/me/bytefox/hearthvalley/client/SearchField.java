@@ -16,6 +16,7 @@ final class SearchField {
     private static final int TEXT = 14;
     private static final int CROSS = 14;
 
+    private final Component hint;
     private final EditBox box;
     private final Consumer<EditBox> focus;
     private String words = "";
@@ -25,8 +26,14 @@ final class SearchField {
      * @param changed what to do when the words change
      */
     SearchField(Consumer<EditBox> focus, Runnable changed) {
+        this("hearthvalley.book.search", focus, changed);
+    }
+
+    /** @param hint the key of what can be looked for */
+    SearchField(String hint, Consumer<EditBox> focus, Runnable changed) {
+        this.hint = Component.translatable(hint);
         this.focus = focus;
-        box = new EditBox(Minecraft.getInstance().font, 0, 0, MIN_WIDTH, 9, Component.translatable("hearthvalley.book.search"));
+        box = new EditBox(Minecraft.getInstance().font, 0, 0, MIN_WIDTH, 9, this.hint);
         box.setBordered(false);
         box.setTextShadow(false);
         box.setTextColor(BookStyle.INK);
@@ -62,7 +69,7 @@ final class SearchField {
             box.onClick(canvas.mouseX, canvas.mouseY);
         });
         if (!used) {
-            canvas.text(BookStyle.fit(canvas.font, Component.translatable("hearthvalley.book.search"), width - TEXT - 4), x + TEXT, y + 3, BookStyle.FADED);
+            canvas.text(BookStyle.fit(canvas.font, hint, width - TEXT - 4), x + TEXT, y + 3, BookStyle.FADED);
             return;
         }
         box.render(graphics, canvas.mouseX, canvas.mouseY, 0);

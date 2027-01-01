@@ -38,10 +38,10 @@ In `config/hearthvalley-server.toml`.
 | Setting | Default | What it does |
 |---|---|---|
 | `barks` | `NORMAL` | How often citizens talk in passing: `OFF`, `RARE`, `NORMAL`, `OFTEN` |
-| `bonuses` | `true` | Cohesion and friendship make citizens walk and learn faster and give guards more health |
-| `bonusStrength` | `1.0` | How strong those bonuses are, from 0 to 2 |
+| `bonuses` | `true` | Cohesion and friendship make citizens walk and learn faster and give guards more health. Below 40 cohesion citizens walk and learn slower |
+| `bonusStrength` | `1.0` | How strong those bonuses and the slowdown below 40 are, from 0 to 2. At 0 there is neither |
 | `care` | `true` | Friends treat and feed you, give you effects, and guards step in |
-| `calendar` | `true` | The colony calendar. When it's off, the date stands still and there are no birthdays, holidays or letters |
+| `calendar` | `true` | The colony calendar. When it's off, the date stands still and there are no birthdays, holidays or letters. The chronicle stays on that one date too |
 | `letters` | `true` | Letters from close friends |
 | `holidays` | `true` | What holidays do in the game. When it's off, a holiday is only a date, words and the bell |
 | `currency` | `AUTO` | What requests are paid in: `AUTO` (coins if Create: Numismatics is installed, otherwise emeralds), `EMERALD` or `NUMISMATICS` |
@@ -51,7 +51,7 @@ There's no switch for requests yet.
 
 ## Commands
 
-`/hearthvalley` needs permission level 2, so in singleplayer cheats have to be on. The replies are in English only.
+`/hearthvalley` needs permission level 2, so in singleplayer cheats have to be on. The replies are in English only, but in singleplayer what is quoted from the chronicle is in your game's language.
 
 - The colony is the one you stand in, or else your own.
 - `<colonist>` is an id from `/hearthvalley colonists`, a first name, or the full name in quotes. Ids start at 1 in every colony, so a colonist is looked for in that one colony only. If a name fits several people, nothing changes and you get their ids.
@@ -90,6 +90,10 @@ There's no switch for requests yet.
 | `festival reset` | Starts today's holiday over |
 | `festival candle [name]` | A candle for the Night of Remembrance, for the dead colonist of that name |
 | `festival box [name]` | A box for the Gift Exchange, for the colonist of that name |
+| `chronicle [year]` | The village's chronicle of a year, this one unless you say otherwise |
+| `chronicle past <colonist>` | What has happened to them, but for what is between them and a player |
+| `chronicler` | Who writes the chronicle |
+| `chronicler <colonist>` | Hands the chronicle over to them |
 | `request` | The colony's requests: the open ones and the last five that are over |
 | `request give <colonist> <kind> [difficulty]` | They ask for help now, easy unless you say otherwise |
 | `request done <colonist>` | Counts a request somebody took as done, they can come for the reward and keep the things they got for it |
@@ -115,6 +119,8 @@ On first start the mod writes its tables to `config/hearthvalley/content/`:
 | `catchphrases.json` | Short lines and quotes said in passing |
 
 After editing, restart the server or run `/hearthvalley reload`. A file you haven't touched is updated along with the mod. A file you've edited is kept, and the log warns you when there's a newer default. To get the default back, delete the file.
+
+You can change the length of a season in `calendar.json` in the middle of a game. What the chronicle already has stays in the season it was written in.
 
 Request defaults:
 
@@ -150,14 +156,14 @@ HearthValleyApi.events().on(RequestDone.class, event -> {
 });
 ```
 
-The events are records in `me.bytefox.hearthvalley.api.event`. They cover talking, gifts, friendship, letters, the calendar, the colony's mood, citizens growing up or dying, and each step of a request.
+The events are records in `me.bytefox.hearthvalley.api.event`. They cover talking, gifts, friendship, letters, the calendar, the colony's mood, citizens growing up or dying, who writes the chronicle, and each step of a request.
 
 ## Known limits
 
 - Requests are shown in the MineColonies citizen window through one of its internal classes. If a MineColonies update changes that class, new requests stop and the deadlines of accepted ones freeze. The rest of the mod keeps working.
 - With `forceloadcolony` turned off in MineColonies, a large colony may have no new requests in the morning until you walk up to its center.
 - If you run `/time set day` every evening instead of sleeping, the calendar stands still.
-- 0.6 hasn't been run in a large modpack, or in a real colony with more than about ten adults. Colonies of up to 150 were simulated.
+- So far we've run Hearth Valley in only one large modpack, our own, and never in a real colony with more than about ten adults. Colonies of up to 150 were simulated.
 
 ## Building from source
 

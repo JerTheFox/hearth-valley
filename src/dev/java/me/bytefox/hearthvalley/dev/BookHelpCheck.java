@@ -35,7 +35,7 @@ final class BookHelpCheck {
         steps.scene("way", this::way);
         steps.scene("wide", () -> pictures(WIDE, 1));
         steps.scene("usual", () -> pictures(USUAL, 3));
-        steps.scene("narrow", () -> pictures(NARROW, 3));
+        steps.scene("narrow", () -> pictures(NARROW, 4));
     }
 
     /** The first opening, and back to the same place in every way there is. */

@@ -100,7 +100,7 @@ class World050ScenariosTest {
         }
     }
 
-    /** The file as today's mod saves it: the same but for the book's news, where each now has its age, 0 for what 0.5.0 left. */
+    /** The file as today's mod saves it: the same but for the book's news, where each now has its age, 0 for what 0.5.0 left, and nobody has read of the chronicle. */
     private static CompoundTag today(String name) throws Exception {
         CompoundTag tag = saved(name);
         if (name.endsWith("book_news")) {
@@ -110,7 +110,8 @@ class World050ScenariosTest {
                 unseen.getList(key, Tag.TAG_STRING).forEach(what -> ages.putInt(what.getAsString(), 0));
                 unseen.put(key, ages);
             }
-            tag.putInt("formatVersion", 3);
+            tag.put("read", new CompoundTag());
+            tag.putInt("formatVersion", 5);
         }
         return tag;
     }

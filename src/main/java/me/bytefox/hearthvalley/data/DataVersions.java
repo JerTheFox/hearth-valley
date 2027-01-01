@@ -29,6 +29,10 @@ public final class DataVersions {
      * the colonies are. Server thread only.
      */
     private static final Set<String> POSTPONED = new HashSet<>();
+    /** Files opened as they are on disk and not read: what the mod has instead is empty. Server thread only. */
+    private static final Set<String> UNREAD = new HashSet<>();
+    /** Files that were on disk and couldn't be read at all when opened: the game began them anew. Server thread only. */
+    private static final Set<String> LOST = new HashSet<>();
     /** Files read without trouble since they were asked for. Server thread only. */
     private static final Set<String> READ = new HashSet<>();
     /** Of those, the ones with something in them that couldn't be read. Server thread only. */
@@ -140,7 +144,27 @@ public final class DataVersions {
         if (there && (DAMAGED.remove(name) || !read)) {
             keep(file, read);
         }
-        return POSTPONED.remove(name) ? factory.constructor().get() : data;
+        if (there && !read) {
+            LOST.add(name);
+        } else {
+            LOST.remove(name);
+        }
+        if (POSTPONED.remove(name)) {
+            UNREAD.add(name);
+            return factory.constructor().get();
+        }
+        UNREAD.remove(name);
+        return data;
+    }
+
+    /** Whether the file is on disk but wasn't read when last opened: its emptiness in this run says nothing. */
+    public static boolean unread(String name) {
+        return UNREAD.contains(name);
+    }
+
+    /** Whether the file was on disk but couldn't be read at all when last opened, and was begun anew: what was in it may still be put back. */
+    public static boolean lost(String name) {
+        return LOST.contains(name);
     }
 
     private static void keep(Path file, boolean inPart) {

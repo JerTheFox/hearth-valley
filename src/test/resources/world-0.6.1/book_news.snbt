@@ -1,0 +1,8 @@
+{
+    formatVersion: 3,
+    unseen: {
+        "1@minecraft/overworld:1:00000000-0000-0000-0000-000000000001": {
+            "#level": 0
+        }
+    }
+}

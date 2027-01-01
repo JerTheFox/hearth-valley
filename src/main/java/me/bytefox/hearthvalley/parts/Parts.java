@@ -16,6 +16,7 @@ import me.bytefox.hearthvalley.book.MayorBook;
 import me.bytefox.hearthvalley.calendar.CalendarData;
 import me.bytefox.hearthvalley.calendar.CalendarDate;
 import me.bytefox.hearthvalley.care.CareData;
+import me.bytefox.hearthvalley.chronicle.ChronicleData;
 import me.bytefox.hearthvalley.colony.Colonies;
 import me.bytefox.hearthvalley.colony.ColonyKey;
 import me.bytefox.hearthvalley.events.ModEvents;
@@ -28,6 +29,7 @@ import me.bytefox.hearthvalley.letters.LetterData;
 import me.bytefox.hearthvalley.memory.HelpMemoryData;
 import me.bytefox.hearthvalley.needs.NeedsData;
 import me.bytefox.hearthvalley.personality.PersonalityData;
+import me.bytefox.hearthvalley.recollection.RecollectionData;
 import me.bytefox.hearthvalley.requests.RequestData;
 import me.bytefox.hearthvalley.talk.TalkData;
 import me.bytefox.hearthvalley.village.VillageData;
@@ -56,6 +58,8 @@ public final class Parts {
     public final BookPart books;
     public final CarePart care;
     public final RequestPart requests;
+    public final ChroniclePart chronicles;
+    public final RecollectionPart past;
     public final AdvancementPart advancements;
     private final Outside outside;
 
@@ -69,6 +73,8 @@ public final class Parts {
         books = new BookPart(outside, events, people, voices, village, feasts, talks);
         care = new CarePart(outside, events, people, voices, village, feasts);
         requests = new RequestPart(outside, events, people, village);
+        chronicles = new ChroniclePart(events, people, village, talks, feasts, books, requests);
+        past = new RecollectionPart(outside, events, people, village, feasts, requests, chronicles);
         advancements = new AdvancementPart(outside, events, people, village, feasts, books, care);
         join(events);
     }
@@ -90,6 +96,8 @@ public final class Parts {
         talks.talk.occasions(people.occasions);
         talks.talk.remember(events, people.afterlife);
         talks.talk.help(requests.memory::recall);
+        talks.talk.past(past::inTalk);
+        talks.barks.past(past::inPassing);
         talks.watch.occasions(people.occasions::happened);
         books.letters.lately(people.occasions::lately);
         feasts.activities.exchange().post(books.letters::back);
@@ -106,6 +114,7 @@ public final class Parts {
         books.book.praise((citizen, player) -> people.occasions.reason(citizen, player).orElse(""));
         books.book.characters(citizen -> people.personalities.archetype(citizen).id());
         books.book.requests(new BookRequests(requests.requests, requests.rewards, outside.tables()::requests, outside::today)::board);
+        books.book.chronicle(chronicles.pages::unread);
         books.village.needed(care.needs::page);
         care.care.follow(people.afterlife);
         Reactions.register(events, voices.speech);
@@ -141,6 +150,8 @@ public final class Parts {
         care.cheer.attach(cared);
         requests.requests.attach(files.open(RequestData.factory(), RequestData.NAME));
         requests.memory.attach(files.open(HelpMemoryData.factory(), HelpMemoryData.NAME));
+        chronicles.attach(files.open(ChronicleData.factory(), ChronicleData.NAME));
+        past.recollections.attach(files.open(RecollectionData.factory(), RecollectionData.NAME));
         requests.days.begin();
     }
 

@@ -300,6 +300,8 @@ public final class DebugCommands {
                                 })))))
                 .then(RequestSteps.make(parts))
                 .then(MemoryCommands.make(parts.requests.memory))
+                .then(ChronicleCommands.make(parts))
+                .then(RecollectionCommands.make(parts))
                 .then(AdvancementCommands.make(parts.advancements.achievements)));
     }
 

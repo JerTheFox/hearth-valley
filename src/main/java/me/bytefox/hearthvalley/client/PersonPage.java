@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.function.Consumer;
+import java.util.function.IntConsumer;
 
 import me.bytefox.hearthvalley.book.BookNews;
 import me.bytefox.hearthvalley.book.MayorBook;
@@ -18,10 +19,11 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * A colonist's page: name, job and hearts; in a frame how they are now, where, and what the player can do for them;
- * when the player last talked to them, their birthday and how well the player knows them, with their character; their gifts, a row for each
- * taste, "?" where the player doesn't know yet and a star on what is new until the player leaves the page; and whom they
- * are friends with or at odds with, each a link. Wide enough, the gifts and the people stand side by side.
+ * A colonist's page: name, job and hearts, and under them one of two sides. The past is {@link PastPage}'s. Now is, in a
+ * frame, how they are, where, and what the player can do for them; when the player last talked to them, their birthday and
+ * how well the player knows them, with their character; their gifts, a row for each taste, "?" where the player doesn't
+ * know yet and a star on what is new until the player leaves the page; and whom they are friends with or at odds with,
+ * each a link. Wide enough, the gifts and the people stand side by side.
  */
 final class PersonPage {
     private static final int LINE = 11;
@@ -33,6 +35,7 @@ final class PersonPage {
     /** The frame's room around its words, and the words after their picture. */
     private static final int INSET = 6;
     private static final int TEXT = 19;
+    private static final int BETWEEN_SIDES = 10;
     private static final ResourceLocation GIFT = BookStyle.picture("person_gift");
 
     private final BookCanvas canvas;
@@ -59,12 +62,43 @@ final class PersonPage {
         this.open = open;
     }
 
-    /** From {@code y} down; where it ends. {@code back} is null where there is nothing to go back to. */
-    int draw(int y, Runnable back) {
-        if (back != null) {
-            y = canvas.link(Component.translatable("hearthvalley.book.album.back"), x, y, width, BookStyle.FADED, back) + 3;
+    /**
+     * From {@code y} down; where it ends.
+     *
+     * @param back null where there is nothing to go back to
+     * @param past which side is shown
+     * @param turn shows the other: true for the past
+     * @param name a click on somebody's name in the past, by their number in the chronicle
+     */
+    int draw(int y, Runnable back, boolean past, Consumer<Boolean> turn, IntConsumer name) {
+        y = sides(header(back(canvas, x, y, width, back)) + 2, past, turn);
+        return past ? PastPage.life(canvas, state.chronicle, known.past(), x, y, width, name) : present(y);
+    }
+
+    /** The way back over a page, if there is one; where the page begins. */
+    static int back(BookCanvas canvas, int x, int y, int width, Runnable back) {
+        return back == null ? y : canvas.link(Component.translatable("hearthvalley.book.album.back"), x, y, width, BookStyle.FADED, back) + 3;
+    }
+
+    /** Now and the past, the one shown underlined. */
+    private int sides(int y, boolean past, Consumer<Boolean> turn) {
+        int left = x;
+        for (boolean side : new boolean[] {false, true}) {
+            Component name = Component.translatable("hearthvalley.book.page.side." + (side ? "past" : "now"));
+            int room = canvas.font.width(name);
+            if (side == past) {
+                canvas.text(name, left, y, BookStyle.TITLE);
+                canvas.graphics.fill(left, y + 9, left + room - 1, y + 10, 0xFF000000 | BookStyle.TITLE);
+            } else {
+                canvas.link(name, left, y, room, BookStyle.FADED, () -> turn.accept(side));
+            }
+            left += room + BETWEEN_SIDES;
         }
-        y = facts(now(header(y) + 2));
+        return y + LINE + 4;
+    }
+
+    private int present(int y) {
+        y = facts(now(y));
         BookStyle.rule(canvas.graphics, x, y, width);
         y += 6;
         if (width >= WIDE) {

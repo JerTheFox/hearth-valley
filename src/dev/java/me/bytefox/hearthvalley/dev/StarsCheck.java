@@ -182,7 +182,7 @@ final class StarsCheck {
             MayorBook.Calendar one = big.calendars().getFirst();
             show(new MayorBook.Contents(big.friends(), big.album(), big.albumPercent(), big.villages(),
                     List.of(new MayorBook.Calendar(one.colony(), one.colonyId(), one.date(), one.today(), "", 24, holidays, birthdays, one.year(), one.last(),
-                            one.departed(), null, one.past(), one.titles())), big.letters(), big.requests()));
+                            one.departed(), null, one.past(), one.titles())), big.letters(), big.requests(), big.chronicle()));
         });
         steps.shot(name, this::noMouse);
         step(() -> minecraft.screen.mouseScrolled(BookDriver.sheet(minecraft, "bodyX") + 60, minecraft.screen.height / 2.0, 0, -20));

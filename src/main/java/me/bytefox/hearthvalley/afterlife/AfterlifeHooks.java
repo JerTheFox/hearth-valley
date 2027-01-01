@@ -20,7 +20,7 @@ public final class AfterlifeHooks {
     }
 
     /** Someone of the colony; a guest at the tavern has data of the same kind but isn't one of them. */
-    static boolean colonist(ICitizenData data) {
+    public static boolean colonist(ICitizenData data) {
         return data != null && !(data instanceof IVisitorData);
     }
 

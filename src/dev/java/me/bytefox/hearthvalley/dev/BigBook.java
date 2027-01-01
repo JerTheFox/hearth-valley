@@ -82,7 +82,7 @@ final class BigBook {
             album.add(new MayorBook.Known(COLONY, i, names.get(i), tastes, i % 3, i % 3, i % 2 == 0 ? "level" : "", i % 4,
                     i % 4 == 3 ? List.of() : List.of((i + 8) % size, (i + 11) % size, (i + 15) % size), i % 5 == 0 ? List.of((i + 4) % size) : List.of(),
                     i == 2 && known > 0 ? List.of(tastes.get(0).get(0)) : List.of(), i % 2 == 0 ? new MayorBook.Date(2, 17, 0) : null,
-                    stranger ? "" : CHARACTERS[i % CHARACTERS.length]));
+                    stranger ? "" : CHARACTERS[i % CHARACTERS.length], i + 1));
         }
         MayorBook.Date today = new MayorBook.Date(2, 14, 2);
         Effect good = new Effect(0.05, 0.10, 0.05);
@@ -131,7 +131,8 @@ final class BigBook {
                     gift ? "{count:1,id:\"minecraft:" + (i == 8 ? "waxed_weathered_cut_copper_stairs" : "bread") + "\"}" : "", i > 1, !gift, new MayorBook.Date(2, 13 - i, 2), COLONY));
         }
         return new MayorBook.Contents(friends, album, 31, List.of(village),
-                scene == Scene.EDGES ? List.of(calendar, calendar) : List.of(calendar), scene == Scene.EDGES ? List.of() : letters, new MayorBook.Board(2, 2, 14, requests(scene, names)));
+                scene == Scene.EDGES ? List.of(calendar, calendar) : List.of(calendar), scene == Scene.EDGES ? List.of() : letters, new MayorBook.Board(2, 2, 14, requests(scene, names)),
+                new MayorBook.Chronicle(1, -1));
     }
 
     /**

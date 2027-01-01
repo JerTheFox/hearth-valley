@@ -12,12 +12,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.minecolonies.api.colony.ICitizenData;
+import com.minecolonies.api.eventbus.events.colony.citizens.CitizenAddedModEvent.CitizenAddedSource;
+import me.bytefox.hearthvalley.afterlife.AfterlifeData;
 import me.bytefox.hearthvalley.afterlife.Graves;
 import me.bytefox.hearthvalley.api.event.CitizenCameBack;
 import me.bytefox.hearthvalley.calendar.Candles;
+import net.minecraft.core.RegistryAccess;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 /** A colonist who dies and is brought back by the undertaker keeps who they were. */
 class AfterlifeScenariosTest {
@@ -133,6 +138,40 @@ class AfterlifeScenariosTest {
         ICitizenData back = stage.resurrected(1, "Darcy Abbott");
         assertEquals(70, stage.friendship.rapport(back, alex));
         assertEquals(10, stage.friendship.rapport(twin, alex));
+    }
+
+    /** The undertaker may still bring the dead one back, beside the namesake. */
+    @ParameterizedTest
+    @CsvSource({"1, false", "1, true", "12, false", "12, true"})
+    void aHiredNamesakeStartsAfresh(int id, boolean restarted) {
+        var alex = stage.player.getUUID();
+        stage.friendship.change(darcy, alex, 70);
+        dies();
+        ICitizenData hired = stage.arrives(id, "Darcy Abbott", CitizenAddedSource.HIRED);
+        stage.friendship.change(hired, alex, 5);
+        if (restarted) {
+            stage.afterlife.attach(AfterlifeData.factory().deserializer().apply(stage.saved().get(AfterlifeData.NAME), RegistryAccess.EMPTY));
+        }
+        stage.sweep();
+        assertTrue(cameBack.isEmpty(), "taken for the dead one come back");
+        assertEquals(5, stage.friendship.rapport(hired, alex));
+        ICitizenData back = stage.resurrected(3, "Darcy Abbott");
+        assertEquals(1, cameBack.size());
+        assertEquals(70, stage.friendship.rapport(back, alex));
+        assertEquals(5, stage.friendship.rapport(hired, alex));
+    }
+
+    /** At once, and not at the next look round: what comes in between is theirs. */
+    @Test
+    void whoeverIsHiredInADeadOnesPlaceHasNothingOfTheirs() {
+        var alex = stage.player.getUUID();
+        stage.friendship.change(darcy, alex, 70);
+        dies();
+        ICitizenData rowan = stage.arrives(1, "Rowan Hale", CitizenAddedSource.HIRED);
+        assertEquals(0, stage.friendship.rapport(rowan, alex));
+        stage.friendship.change(rowan, alex, 5);
+        stage.sweep();
+        assertEquals(5, stage.friendship.rapport(rowan, alex));
     }
 
     /** MineColonies says so at once: nothing to guess, and no wait for the next look round. */

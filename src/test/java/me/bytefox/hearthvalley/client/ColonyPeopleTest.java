@@ -22,7 +22,7 @@ class ColonyPeopleTest {
     }
 
     private static ColonyPeople people(MayorBook.Place first, MayorBook.Place second) {
-        var contents = new MayorBook.Contents(List.of(friend(1, "Luana", first), friend(2, "Kamilah", second)), List.of(), 0, List.of(), List.of(), List.of(), MayorBook.Board.NONE);
+        var contents = new MayorBook.Contents(List.of(friend(1, "Luana", first), friend(2, "Kamilah", second)), List.of(), 0, List.of(), List.of(), List.of(), MayorBook.Board.NONE, MayorBook.Chronicle.NONE);
         return new ColonyPeople(null, new BookState(contents), 1, key -> { });
     }
 

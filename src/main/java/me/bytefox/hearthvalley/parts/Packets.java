@@ -3,12 +3,18 @@ package me.bytefox.hearthvalley.parts;
 import java.util.function.BiConsumer;
 
 import com.minecolonies.api.colony.IColony;
+import me.bytefox.hearthvalley.book.ChroniclePages;
+import me.bytefox.hearthvalley.chronicle.VillageChronicle.Handed;
 import me.bytefox.hearthvalley.client.ColonistSpeechClient;
 import me.bytefox.hearthvalley.client.MayorBookScreen;
 import me.bytefox.hearthvalley.client.TalkMenuScreen;
 import me.bytefox.hearthvalley.colony.Citizens;
 import me.bytefox.hearthvalley.colony.Colonies;
 import me.bytefox.hearthvalley.network.BookSeen;
+import me.bytefox.hearthvalley.network.ChronicleAnswer;
+import me.bytefox.hearthvalley.network.ChronicleRequest;
+import me.bytefox.hearthvalley.network.ChroniclerAnswer;
+import me.bytefox.hearthvalley.network.ChroniclerRequest;
 import me.bytefox.hearthvalley.network.ColonistSpeech;
 import me.bytefox.hearthvalley.network.HolidayRequest;
 import me.bytefox.hearthvalley.network.LetterAction;
@@ -34,7 +40,7 @@ import net.neoforged.neoforge.network.handling.IPayloadHandler;
 /** The mod's packets, and who answers them. */
 public final class Packets {
     /** Raise it on any change to a packet, or to what a client must know to show it: one of another version can't join. */
-    private static final String VERSION = "15";
+    private static final String VERSION = "18";
 
     private final Parts parts;
     private final TalkMenuHooks menu;
@@ -60,6 +66,10 @@ public final class Packets {
         registrar.playToServer(LetterAction.TYPE, LetterAction.STREAM_CODEC, fromPlayer(this::letter));
         registrar.playToServer(TalkMenuChoice.TYPE, TalkMenuChoice.STREAM_CODEC, menu::choose);
         registrar.playToClient(MayorBookContents.TYPE, MayorBookContents.STREAM_CODEC, (contents, context) -> MayorBookScreen.apply(contents));
+        registrar.playToServer(ChronicleRequest.TYPE, ChronicleRequest.STREAM_CODEC, fromPlayer(this::chronicle));
+        registrar.playToClient(ChronicleAnswer.TYPE, ChronicleAnswer.STREAM_CODEC, (answer, context) -> MayorBookScreen.apply(answer));
+        registrar.playToServer(ChroniclerRequest.TYPE, ChroniclerRequest.STREAM_CODEC, fromPlayer(this::chronicler));
+        registrar.playToClient(ChroniclerAnswer.TYPE, ChroniclerAnswer.STREAM_CODEC, (answer, context) -> MayorBookScreen.apply(answer));
         registrar.playToServer(RequestAnswer.TYPE, RequestAnswer.STREAM_CODEC, fromPlayer(this::answered));
         registrar.playToClient(RequestReply.TYPE, RequestReply.STREAM_CODEC, (reply, context) -> RequestInteraction.apply(reply));
         registrar.playToClient(ColonistSpeech.TYPE, ColonistSpeech.STREAM_CODEC, (speech, context) -> ColonistSpeechClient.apply(speech));
@@ -87,6 +97,21 @@ public final class Packets {
         if (citizen != null) {
             parts.books.news.seen(citizen, player.getUUID(), seen.what());
         }
+    }
+
+    /** Whatever was asked for has an answer, if only that there is no such page: the book waits for one. */
+    private void chronicle(ChronicleRequest asked, ServerPlayer player) {
+        ChroniclePages.Page page = parts.chronicles.pages.page(colony(player, asked.colonyId()), player, asked.what(), asked.number());
+        if (asked.what() != ChroniclePages.Ask.SEEN) {
+            PacketDistributor.sendToPlayer(player, new ChronicleAnswer(asked, page));
+        }
+    }
+
+    /** Who may is for the chronicle to say; the page is as it stands after that. */
+    private void chronicler(ChroniclerRequest asked, ServerPlayer player) {
+        IColony colony = colony(player, asked.colonyId());
+        Handed handed = colony == null || asked.number() == 0 ? null : parts.chronicles.chronicle.hand(player, colony, asked.number());
+        PacketDistributor.sendToPlayer(player, new ChroniclerAnswer(asked.colonyId(), asked.number(), handed, parts.chronicles.chroniclers.page(colony, player)));
     }
 
     /** Who may is for {@link RequestTalk} to say. The window stays as it is when it only told that it is open. */

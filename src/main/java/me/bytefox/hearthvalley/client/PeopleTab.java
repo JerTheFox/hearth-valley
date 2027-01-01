@@ -1,7 +1,5 @@
 package me.bytefox.hearthvalley.client;
 
-import java.util.ArrayDeque;
-import java.util.Deque;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -14,7 +12,8 @@ import net.minecraft.resources.ResourceLocation;
 
 /**
  * The colonists' tab: everyone in columns over the whole sheet; with someone picked, the list on the left and their page
- * on the right, or on a small screen their page alone.
+ * on the right, or on a small screen their page alone. A name in somebody's past opens that one's past, also of the dead,
+ * who aren't in the list.
  */
 final class PeopleTab implements BookTab {
     /** The heading of a colony, when the book has several. */
@@ -31,9 +30,8 @@ final class PeopleTab implements BookTab {
     private final SearchField search;
     /** The colonists the search leaves, in their order; null to work out again. */
     private List<PeopleList.Person> shown;
-    private PeopleList.Person picked;
-    /** Those whose pages led here by a friend's name: "Back" goes to the last. */
-    private final Deque<PeopleList.Person> trail = new ArrayDeque<>();
+    /** The page open, none for the list alone, and those that led to it by a name: "Back" goes to the last. */
+    private final PersonTrail trail;
     /** The page was opened by a link on another tab: "Back" goes there. */
     private boolean visiting;
     /** The one picked is to be scrolled into the narrow list's view. */
@@ -41,7 +39,6 @@ final class PeopleTab implements BookTab {
     private boolean listShown;
     private final Scroll wideList = new Scroll();
     private final Scroll narrowList = new Scroll();
-    private final Scroll page = new Scroll();
 
     /**
      * @param focus gives a field the keyboard, or takes it away with null
@@ -54,6 +51,7 @@ final class PeopleTab implements BookTab {
         this.focus = focus;
         this.leave = leave;
         this.search = new SearchField(focus, this::relist);
+        this.trail = new PersonTrail(people);
     }
 
     @Override
@@ -80,11 +78,10 @@ final class PeopleTab implements BookTab {
     public void open() {
         search.clear();
         // Back from someone's page the list is where it was.
-        if (picked == null) {
+        if (trail.page() == null) {
             wideList.toTop();
         }
         close();
-        trail.clear();
         visiting = false;
     }
 
@@ -93,16 +90,31 @@ final class PeopleTab implements BookTab {
         search.clear();
         close();
         visiting = true;
-        trail.clear();
         find(key).ifPresent(person -> pick(person, true));
     }
 
     /** From one page to another, by the name of a friend. */
     private void follow(String key) {
         find(key).ifPresent(person -> {
-            trail.push(picked);
-            pick(person, true);
+            trail.follow(person);
+            show(true);
         });
+    }
+
+    /** From one past to another, by a name in it. */
+    private void past(int number) {
+        PersonTrail.Page before = trail.page();
+        trail.past(number);
+        if (trail.page() != before) {
+            state.leavePage();
+            show(true);
+        }
+    }
+
+    /** How they are now, or what happened to them. */
+    private void turn(boolean past) {
+        trail.turn(past);
+        show(false);
     }
 
     private Optional<PeopleList.Person> find(String key) {
@@ -110,22 +122,30 @@ final class PeopleTab implements BookTab {
     }
 
     private void pick(PeopleList.Person person, boolean scrollTo) {
-        picked = person;
-        state.open(person);
-        reveal = scrollTo;
-        page.toTop();
+        trail.open(person);
+        show(scrollTo);
+    }
+
+    /** What is new about a colonist stands on the page of how they are now: only there is it seen. */
+    private void show(boolean scrollTo) {
+        PersonTrail.Page page = trail.page();
+        if (!page.past()) {
+            state.open(page.person());
+        }
+        reveal = scrollTo && page.person() != null;
         focus.accept(null);
         MayorBookScreen.turnPage();
     }
 
     private void close() {
-        picked = null;
+        trail.close();
         state.leavePage();
     }
 
     private void back() {
-        if (!trail.isEmpty()) {
-            pick(trail.pop(), true);
+        if (trail.back()) {
+            state.leavePage();
+            show(true);
             return;
         }
         close();
@@ -161,8 +181,9 @@ final class PeopleTab implements BookTab {
             canvas.wrapped(Component.translatable("hearthvalley.book.friends.none").withStyle(ChatFormatting.ITALIC), x, y, sheet.bodyWidth(), BookStyle.FADED);
             return;
         }
-        listShown = picked == null || sheet.split();
-        if (picked == null) {
+        PersonTrail.Page page = trail.page();
+        listShown = page == null || sheet.split();
+        if (page == null) {
             list(canvas, wideList, x, y, sheet.bodyWidth(), height);
             return;
         }
@@ -175,10 +196,17 @@ final class PeopleTab implements BookTab {
             pageX = sheet.detailX();
             pageWidth = sheet.detailWidth();
         }
-        PersonPage person = new PersonPage(canvas, state, picked, pageX, pageWidth, this::follow);
         // Beside the list there is nothing to go back to, unless a name led here.
-        Runnable back = sheet.split() && !visiting && trail.isEmpty() ? null : this::back;
-        canvas.scrolled(page, pageX, y, pageWidth, height, top -> person.draw(top, back));
+        Runnable back = sheet.split() && !visiting && !trail.leads() ? null : this::back;
+        if (page.person() == null) {
+            int left = pageX;
+            int width = pageWidth;
+            canvas.scrolled(page.scroll(), left, y, width, height, top -> PastPage.draw(canvas, state.chronicle, page.number(), left,
+                    PersonPage.back(canvas, left, top, width, back), width, this::past));
+            return;
+        }
+        PersonPage person = new PersonPage(canvas, state, page.person(), pageX, pageWidth, this::follow);
+        canvas.scrolled(page.scroll(), pageX, y, pageWidth, height, top -> person.draw(top, back, page.past(), this::turn, this::past));
         person.star(y, height);
     }
 
@@ -190,7 +218,7 @@ final class PeopleTab implements BookTab {
         int listHeight = y + height - listY;
         if (reveal && scroll == narrowList) {
             reveal = false;
-            narrowList.reveal(shown.indexOf(picked) * SheetLayout.ROW, shown.size() * SheetLayout.ROW, listHeight);
+            narrowList.reveal(shown.indexOf(trail.page().person()) * SheetLayout.ROW, shown.size() * SheetLayout.ROW, listHeight);
         }
         canvas.scrolled(scroll, x, listY, width, listHeight, top -> cards(canvas, x, top + 2, width));
     }
@@ -276,12 +304,11 @@ final class PeopleTab implements BookTab {
     private void card(BookCanvas canvas, PeopleList.Person person, int x, int y, int width) {
         var graphics = canvas.graphics;
         var friend = person.friend();
-        boolean open = person == picked;
+        boolean open = trail.page() != null && person == trail.page().person();
         canvas.ground(x - 3, y - 3, width + 6, SheetLayout.CARD + 5, open);
         canvas.onClick(x - 3, y - 3, width + 6, SheetLayout.CARD + 5, () -> {
             visiting = false;
-            trail.clear();
-            pick(person, picked == null);
+            pick(person, trail.page() == null);
         });
         int nameX = x;
         if (friend.birthday()) {

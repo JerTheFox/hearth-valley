@@ -43,7 +43,7 @@ class MayorBookContentsTest {
             friends.add(new MayorBook.Friend("Bytefox", 1, id, name, "com.minecolonies.job.netherworker", id % 11, id % 60 - 1, "lonely",
                     id % 2 == 0, false, id % 5 == 0, id % 4 == 0, place));
             album.add(new MayorBook.Known(1, id, name, Collections.nCopies(5, Collections.nCopies(5, "minecraft:enchanted_golden_apple")), id % 3, id % 7,
-                    id % 2 == 0 ? "tournament" : "", id % 7, List.of(1, 2, 3, 4), List.of(5, 6), List.of(), new MayorBook.Date(3, 24, 0), "optimist"));
+                    id % 2 == 0 ? "tournament" : "", id % 7, List.of(1, 2, 3, 4), List.of(5, 6), List.of(), new MayorBook.Date(3, 24, 0), "optimist", 1000 + id));
             needed.add(new MayorBook.Needed("homeless", List.of(id), 0, id, "alert.homeless.optimist.3", id % 2 == 0));
             needed.add(new MayorBook.Needed("request_waiting", List.of(id), 9, id, "alert.request_waiting.optimist.3", false));
             needed.add(new MayorBook.Needed("neighbor_lonely", List.of(id), 0, -1, "", false));
@@ -63,7 +63,7 @@ class MayorBookContentsTest {
                 new MayorBook.Festivity("carry", List.of(new MayorBook.Somebody(1, "Darcy Abbott", ""), new MayorBook.Somebody(2, "Hunter Casey", "master"))),
                 List.of(new MayorBook.Past(1, "flowers", "flowers.met", List.of("Darcy Abbott", "Hunter Casey", "Maxim"))),
                 List.of(new MayorBook.Title(2, "fair", 15)));
-        return new MayorBook.Contents(friends, album, 31, List.of(village), List.of(calendar), List.of(), new MayorBook.Board(2, 2, 14, requests()));
+        return new MayorBook.Contents(friends, album, 31, List.of(village), List.of(calendar), List.of(), new MayorBook.Board(2, 2, 14, requests()), new MayorBook.Chronicle(1, 46));
     }
 
     private static List<MayorBook.Asked> requests() {
@@ -85,7 +85,7 @@ class MayorBookContentsTest {
     }
 
     private static MayorBook.Contents without(MayorBook.Contents all) {
-        return new MayorBook.Contents(all.friends(), all.album(), all.albumPercent(), all.villages(), all.calendars(), all.letters(), MayorBook.Board.NONE);
+        return new MayorBook.Contents(all.friends(), all.album(), all.albumPercent(), all.villages(), all.calendars(), all.letters(), MayorBook.Board.NONE, new MayorBook.Chronicle(1, 46));
     }
 
     @Test
@@ -110,12 +110,12 @@ class MayorBookContentsTest {
     void theNewsOfTwoDaysFullOfDeathsAreSmall() {
         var village = book(150).villages().getFirst();
         var with = buffer();
-        MayorBookContents.STREAM_CODEC.encode(with, new MayorBookContents(new MayorBook.Contents(List.of(), List.of(), 0, List.of(village), List.of(), List.of(), MayorBook.Board.NONE)));
+        MayorBookContents.STREAM_CODEC.encode(with, new MayorBookContents(new MayorBook.Contents(List.of(), List.of(), 0, List.of(village), List.of(), List.of(), MayorBook.Board.NONE, new MayorBook.Chronicle(1, 46))));
         var without = buffer();
         MayorBookContents.STREAM_CODEC.encode(without, new MayorBookContents(new MayorBook.Contents(List.of(), List.of(), 0, List.of(new MayorBook.Village(village.colony(),
                 village.colonyId(), village.cohesion(), village.band(), village.trend(), village.happiness(), village.mood(), village.why(), village.grownUps(),
                 village.friendPairs(), village.quarrelCount(), village.lonelyCount(), village.needed(), List.of(), 0, List.of(), 0, village.lonely(), village.quarrels(),
-                village.friends(), village.effect(), village.steps(), village.date())), List.of(), List.of(), MayorBook.Board.NONE)));
+                village.friends(), village.effect(), village.steps(), village.date())), List.of(), List.of(), MayorBook.Board.NONE, new MayorBook.Chronicle(1, 46))));
         int news = with.writerIndex() - without.writerIndex();
         System.out.println("The news of two full days, " + (village.today().size() + village.yesterday().size()) + " lines: " + news + " bytes");
         assertTrue(news < 16 * 1024, news + " bytes");

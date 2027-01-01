@@ -20,7 +20,7 @@ class PersonNowTest {
     }
 
     private static MayorBook.Known known(int gifts, int giftIn, String praise, int praiseIn, List<Integer> odds) {
-        return new MayorBook.Known(1, 7, "Luana", List.of(), gifts, giftIn, praise, praiseIn, List.of(), odds, List.of(), null, "");
+        return new MayorBook.Known(1, 7, "Luana", List.of(), gifts, giftIn, praise, praiseIn, List.of(), odds, List.of(), null, "", 0);
     }
 
     private static MayorBook.Needed need(String kind, Integer... who) {

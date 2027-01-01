@@ -21,12 +21,14 @@ import com.minecolonies.core.colony.buildings.modules.WorkerBuildingModule;
 import com.mojang.authlib.GameProfile;
 import me.bytefox.hearthvalley.api.event.CitizenCameBack;
 import me.bytefox.hearthvalley.api.event.ColonistGrewUp;
+import me.bytefox.hearthvalley.bonus.ColonyLife;
 import me.bytefox.hearthvalley.bonus.Effect;
 import me.bytefox.hearthvalley.book.MayorBook;
 import me.bytefox.hearthvalley.calendar.CalendarData;
 import me.bytefox.hearthvalley.calendar.Evenings;
 import me.bytefox.hearthvalley.calendar.HolidayBase;
 import me.bytefox.hearthvalley.colony.Citizens;
+import me.bytefox.hearthvalley.village.CohesionTable.Outcomes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -354,6 +356,7 @@ class FoundingDayScenariosTest {
         assertEquals(List.of(), options(3));
         assertEquals("", say(3, "founding.agree:Colonist 6"), "once");
         assertEquals(10, stage.bonds.rapport(who(6), who(3)));
+        assertEquals(List.of("helped Colonist 3 Colonist 6"), Chronicles.village(stage), "who helps first, once");
         IntStream.range(0, 23).forEach(day -> stage.calendar.next(stage.colony));
         assertEquals(List.of("founding.pupil"), stage.honors.titles(who(6)), "the 24th day of the year");
         stage.calendar.next(stage.colony);
@@ -373,6 +376,29 @@ class FoundingDayScenariosTest {
         helped(stage.player, 5, 2);
         assertEquals(List.of("fair", "founding.pupil"), stage.honors.titles(who(5)));
         assertEquals(0.15, learning(5), 1e-9);
+    }
+
+    /** Below 40 a pupil learns their share less what the whole colony loses. */
+    @Test
+    void aPupilOfAColonyBelow40LearnsTheirShareLessWhatTheColonyLoses() throws Exception {
+        colony(4);
+        comes(5, 0, 10);
+        works(5, "farmer", 8);
+        works(2, "farmer", 30);
+        founding();
+        helped(stage.player, 5, 2);
+        assertEquals(List.of("founding.pupil"), stage.honors.titles(who(5)));
+        stage.cohesion.requests(colony -> new Outcomes(0, 0, 10, 10));
+        for (int id : List.of(1, 3)) {
+            stage.friendship.change(who(id), stage.player.getUUID(), -30 - liking(stage.player, id));
+        }
+        assertTrue(stage.cohesion.score(stage.colony).value() < 40);
+        Effect low = stage.life.effect(stage.colony);
+        assertEquals(-0.05, low.xp(), 1e-9);
+        assertEquals(0.10, stage.life.colonist(who(5), low).xp(), 1e-9);
+        assertEquals(-0.05, stage.life.colonist(who(2), low).xp(), 1e-9, "their mentor learns as slowly as the rest");
+        stage.bonuses = new ColonyLife.Settings(true, 2);
+        assertEquals(0.20, stage.life.colonist(who(5), stage.life.effect(stage.colony)).xp(), 1e-9);
     }
 
     @Test

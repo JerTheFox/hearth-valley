@@ -144,4 +144,16 @@ public final class Candles implements CandleWorld {
         check.run();
         return readings.get();
     }
+
+    /** A candle is put down for one of the departed, as the chronicle hears of it. */
+    public static void light(RemembranceDay remembrance, com.minecolonies.api.colony.IColony colony, CalendarData data, java.util.UUID departed)
+            throws ReflectiveOperationException {
+        Departed one = data.existing(me.bytefox.hearthvalley.colony.ColonyKey.of(colony)).departed.stream().filter(gone -> gone.id.equals(departed))
+                .findFirst().orElseThrow();
+        var field = RemembranceDay.class.getDeclaredField("lit");
+        field.setAccessible(true);
+        @SuppressWarnings("unchecked")
+        var lit = (java.util.function.BiConsumer<com.minecolonies.api.colony.IColony, RemembranceDay.Lit>) field.get(remembrance);
+        lit.accept(colony, new RemembranceDay.Lit(one.id, one.name, one.day, one.job, new java.util.UUID(0, 1)));
+    }
 }

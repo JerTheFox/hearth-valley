@@ -6,7 +6,7 @@ Hearth Valley is an addon for [MineColonies](https://github.com/ldtteam/minecolo
 
 In my earlier addon, [Living Colonists](https://github.com/JerTheFox/minecolonies-living-colonists), you could chat with colonists. It turned out I had more fun finding out what to give someone for their birthday and reading the letters they sent me. So I put that project on hold and started Hearth Valley.
 
-**This is an open beta.** 0.6 is the first public version, so back up your world before trying it. Get it on [CurseForge](https://www.curseforge.com/minecraft/mc-mods/hearth-valley).
+**This is an open beta**, so back up your world before you try it or update. Get it on [CurseForge](https://www.curseforge.com/minecraft/mc-mods/hearth-valley).
 
 **NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.** I'm JerTheFox, and I make this mod with my wife. Write to me on [GitHub Issues](https://github.com/JerTheFox/hearth-valley/issues).
 
@@ -24,7 +24,7 @@ My wife can be good friends with someone in our colony who hardly knows me. A fr
 
 ![A letter from Marina R. Cod with a Potion of Luck in it](screenshots/letter.png)
 
-## Requests, new in 0.6
+## Requests
 
 Look for a "!" over someone's head in the morning. They might want you to check on a neighbor, settle a quarrel or take something around to three people. On a hunt, other players from your colony can lend a hand if they're nearby.
 
@@ -38,6 +38,14 @@ Every citizen has a birthday, and the colony keeps seven holidays a year. At the
 
 ![A citizen thanks a neighbor for a bouquet among hearts and petals](screenshots/flower-festival.png)
 
+## The village chronicle, new in 0.7
+
+One of your citizens writes down what happens in the village: who arrived, was born or died, who made peace, who won a title. When a season ends, they add a few words about it. The colony's owner and officers can hand the chronicle to somebody else if they like their writing better.
+
+Every citizen has a past you can read in the book, and it stays there after they die. Now and then they bring it up themselves, a year after it happened or when the same thing happens to a neighbor.
+
+If your village is older than 0.7, the chronicle starts with what the mod already knew about it.
+
 ## Requirements
 
 Minecraft 1.21.1, NeoForge and MineColonies. Everyone playing needs the same version of Hearth Valley as the server. It comes in English and Russian.
@@ -48,7 +56,7 @@ Found a bug? Tell me on [GitHub Issues](https://github.com/JerTheFox/hearth-vall
 
 ## Plans
 
-For 0.7 I'd like to try stories where a choice you make comes back a week later. 0.8 is for consequences when you treat people badly, a village chronicle, a memorial stone and keepsakes. I plan to spend 0.9 on large colonies, modpacks, balance, writing and artwork before 1.0. The order may change.
+Next comes an album for keepsakes from the holidays. After that I'd like to try stories in several steps, where a choice you make comes back a week later. Then there will be consequences when you treat people badly, and work on large colonies, modpacks and balance before 1.0. The order may change.
 
 ## About us
 

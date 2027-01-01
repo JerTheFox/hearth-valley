@@ -51,6 +51,10 @@ class HolidayPictureTest {
         List<BonusRow.Part> parts = BonusRow.parts(new Effect(0.07, 0.15, 0.1));
         assertEquals(List.of("+7%", "+15%", "+10%"), parts.stream().map(BonusRow.Part::share).toList());
         parts.forEach(part -> drawn(part.picture()));
+        List<BonusRow.Part> slower = BonusRow.parts(new Effect(-0.03, -0.05, 0));
+        assertEquals(List.of("-3%", "-5%"), slower.stream().map(BonusRow.Part::share).toList());
+        slower.forEach(part -> assertEquals(BookStyle.URGENT, part.color()));
+        assertEquals(BookStyle.BONUS, parts.getFirst().color());
         assertEquals(List.of("+5%"), BonusRow.parts(new Effect(0, 0.05, 0)).stream().map(BonusRow.Part::share).toList());
     }
 

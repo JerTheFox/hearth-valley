@@ -176,11 +176,19 @@ public final class TalkMenuHooks {
         state(player, citizen, Component.empty(), open, true);
         int colonyId = citizen.getColony().getID();
         int citizenId = citizen.getId();
+        answer.telling().begins();
         pacer.after(ANSWER_TICKS, () -> {
-            var colony = IColonyManager.getInstance().getColonyByDimension(colonyId, player.level().dimension());
-            ICitizenData still = colony == null ? null : colony.getCitizenManager().getCivilian(citizenId);
-            if (still != null && !player.hasDisconnected()) {
-                show(player, still, line, false, false, menu.options(still, player.getUUID()), holds.holding(player.getUUID(), ColonyKey.of(colony), citizenId));
+            boolean seen = false;
+            try {
+                var colony = IColonyManager.getInstance().getColonyByDimension(colonyId, player.level().dimension());
+                ICitizenData still = colony == null ? null : colony.getCitizenManager().getCivilian(citizenId);
+                if (still != null && !player.hasDisconnected()) {
+                    show(player, still, line, false, false, menu.options(still, player.getUUID()), holds.holding(player.getUUID(), ColonyKey.of(colony), citizenId));
+                    // A menu closed meanwhile shows nothing.
+                    seen = holds.talking(player.getUUID(), ColonyKey.of(colony), citizenId);
+                }
+            } finally {
+                answer.telling().ended(seen);
             }
         });
     }

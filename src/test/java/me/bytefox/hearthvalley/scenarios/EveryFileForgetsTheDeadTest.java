@@ -18,16 +18,19 @@ import me.bytefox.hearthvalley.afterlife.AfterlifeData;
 import me.bytefox.hearthvalley.book.HandoverData;
 import me.bytefox.hearthvalley.care.Care;
 import me.bytefox.hearthvalley.care.CareTable;
+import me.bytefox.hearthvalley.chronicle.ChronicleData;
 import me.bytefox.hearthvalley.colony.GameDaysData;
 import me.bytefox.hearthvalley.feed.FeedData;
 import me.bytefox.hearthvalley.friendship.OccasionData;
 import me.bytefox.hearthvalley.friendship.Occasions;
 import me.bytefox.hearthvalley.growth.GrowthData;
 import me.bytefox.hearthvalley.needs.NeedsData;
+import me.bytefox.hearthvalley.recollection.RecollectionData;
 import me.bytefox.hearthvalley.requests.Answer;
 import me.bytefox.hearthvalley.requests.Difficulty;
 import me.bytefox.hearthvalley.requests.Request;
 import me.bytefox.hearthvalley.requests.RequestKind;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CollectionTag;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NumericTag;
@@ -45,7 +48,7 @@ class EveryFileForgetsTheDeadTest {
     private static final int TOM = 77_003;
     private static final int BACK = 88_004;
     /** These keep nobody by number. */
-    private static final Set<String> NOBODY = Set.of(HandoverData.NAME, GameDaysData.NAME);
+    private static final Set<String> NOBODY = Set.of(HandoverData.NAME, GameDaysData.NAME, RecollectionData.NAME);
     /** News stays as it was, with the names it was told with; whoever reads it compares them. */
     private static final Set<String> BY_NAME_TOO = Set.of(FeedData.NAME);
     /** What was put aside about the dead, how they grew up and what to thank them for is let go at once: nothing waits for them. */
@@ -91,6 +94,7 @@ class EveryFileForgetsTheDeadTest {
         stage.needs.cards(stage.colony, alex);
         assertTrue(stage.needs.snooze(stage.colony, alex, "homeless|citizen:" + TOM));
         stage.requests.memory.set(tom, alex, RequestKind.BRING, 2);
+        stage.chronicle.look(stage.colony);
     }
 
     /** Tom asked for one himself and was let down; Anna's about him is done, and only her thanks are to come. */
@@ -181,6 +185,22 @@ class EveryFileForgetsTheDeadTest {
         before.removeAll(LET_GO);
         before.removeAll(BY_NAME_TOO);
         assertEquals(before, new TreeSet<>(naming(BACK).keySet()));
+    }
+
+    /** Nobody told of Tom's death: the mod was taken out then, and its files are as they were. */
+    @Test
+    void nothingSticksToWhoeverGotANumberWhileTheModWasAway() {
+        stage.citizens.remove(tom);
+        stage.newcomer(TOM, "Rowan Hale");
+        stage.chronicle.attach(ChronicleData.factory().deserializer().apply(stage.saved().get(ChronicleData.NAME), RegistryAccess.EMPTY));
+        stage.chronicle.look(stage.colony);
+        Map<String, List<String>> left = naming(TOM);
+        left.keySet().removeAll(BY_NAME_TOO);
+        // Rowan is written down there by now, and nothing is told of them.
+        left.remove(ChronicleData.NAME);
+        // A need put aside is back the next day by itself.
+        left.remove(NeedsData.NAME);
+        assertEquals(Map.of(), left);
     }
 
     /** The grave was given up before anybody new came. */

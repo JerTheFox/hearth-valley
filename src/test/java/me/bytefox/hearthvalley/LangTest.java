@@ -32,7 +32,7 @@ class LangTest {
     private static final Pattern WORD = Pattern.compile("[A-Za-z][A-Za-z0-9_]*");
     /** About two colonists, or the player's own words to one. */
     private static final Set<String> TWO_OF_THEM = Set.of("hearthvalley.help.people.grief", "hearthvalley.help.people.friendship",
-            "hearthvalley.help.start.meet");
+            "hearthvalley.help.start.meet", "hearthvalley.chronicle.past.best_friend", "hearthvalley.help.chronicle.name");
     /** The Russian name of a film. */
     private static final Set<String> QUOTED = Set.of("advancements.hearthvalley.friend_letter.title");
     /** Letters of old worlds still name Year's End. */

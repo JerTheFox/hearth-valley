@@ -64,6 +64,14 @@ class ExperienceTest {
     }
 
     @Test
+    void inAColonyThatFellApartAShareOfItIsLost() {
+        life.experience(darcy, -0.05);
+        learned(140);
+        life.experience(darcy, -0.05);
+        verify(skills, times(1)).addXpToSkill(eq(Skill.Strength), eq(-2.0), any());
+    }
+
+    @Test
     void nothingForWhatTheyLearnedAtOtherWorkOrNone() {
         life.experience(darcy, 0.5);
         job(Skill.Focus);

@@ -9,6 +9,8 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.function.BiFunction;
 import java.util.function.Function;
+import java.util.function.ToIntBiFunction;
+import java.util.function.ToIntFunction;
 
 import com.minecolonies.api.colony.ICitizenData;
 import com.minecolonies.api.colony.IColony;
@@ -55,11 +57,11 @@ public final class MayorBook {
      * player knows it and "" where they don't yet; this week's gifts so far, and in how many days one counts again (0
      * now); what the player can praise them for ("" nothing) and in how many days praise counts again; friends and
      * quarrels among the colonists by citizen id; the tastes the player hasn't looked at since learning them; their
-     * birthday if the player knows it (year 0), else null; and the id of their character, "" until the player has had to do
-     * with them.
+     * birthday if the player knows it (year 0), else null; the id of their character, "" until the player has had to do
+     * with them; and their number in the chronicle, by which their past is asked for, 0 if it doesn't have them yet.
      */
     public record Known(int colonyId, int citizenId, String name, List<List<String>> tastes, int giftsThisWeek, int giftIn,
-                        String praise, int praiseIn, List<Integer> friends, List<Integer> odds, List<String> newTastes, Date birthday, String character) {
+                        String praise, int praiseIn, List<Integer> friends, List<Integer> odds, List<String> newTastes, Date birthday, String character, int past) {
         /** How much of their set the player knows. */
         public int known() {
             return (int) tastes.stream().flatMap(List::stream).filter(id -> !id.isEmpty()).count();
@@ -103,7 +105,15 @@ public final class MayorBook {
 
     /** The whole book, as the server sends it. */
     public record Contents(List<Friend> friends, List<Known> album, int albumPercent, List<Village> villages, List<Calendar> calendars,
-                           List<Letter> letters, Board requests) {
+                           List<Letter> letters, Board requests, Chronicle chronicle) {
+    }
+
+    /**
+     * Whose chronicle the book has, 0 for no colony: its pages come one at a time, see {@link ChroniclePages}. {@code unread}
+     * is the last season whose end the player hasn't read of, counted from the first spring; -1 for none.
+     */
+    public record Chronicle(int colonyId, int unread) {
+        public static final Chronicle NONE = new Chronicle(0, -1);
     }
 
     /** What a request is to the reader: free to take, theirs, theirs and done, failed or closed today, or taken by another player. */
@@ -207,6 +217,8 @@ public final class MayorBook {
     private BiFunction<UUID, Set<ColonyKey>, List<Letter>> letters = (player, colonies) -> List.of();
     private Function<ICitizenData, String> characters = citizen -> "";
     private BiFunction<List<IColony>, ServerPlayer, Board> requests = (colonies, player) -> Board.NONE;
+    private ToIntBiFunction<IColony, UUID> unread = (colony, player) -> -1;
+    private Function<IColony, ToIntFunction<ICitizenData>> numbers = colony -> citizen -> 0;
 
     public MayorBook(FriendshipService friendship, GiftService gifts) {
         this(friendship, gifts, (colony, player) -> null);
@@ -257,6 +269,16 @@ public final class MayorBook {
         this.requests = requests;
     }
 
+    /** @param unread the season of a colony's chronicle whose end a player hasn't read of, see {@link Chronicle} */
+    public void chronicle(ToIntBiFunction<IColony, UUID> unread) {
+        this.unread = unread;
+    }
+
+    /** @param numbers for a colony, the numbers its colonists have in its chronicle, 0 for none */
+    public void numbers(Function<IColony, ToIntFunction<ICitizenData>> numbers) {
+        this.numbers = numbers;
+    }
+
     /** The book over every colony the player has a place in (the stand's and debug's view). */
     public Contents contents(ServerPlayer player) {
         return contents(player, Colonies.all());
@@ -293,6 +315,7 @@ public final class MayorBook {
                 pages.add(calendar);
             }
             Function<ICitizenData, Place> places = Whereabouts.of(colony, player);
+            ToIntFunction<ICitizenData> pasts = numbers.apply(colony);
             for (ICitizenData citizen : colony.getCitizenManager().getCitizens()) {
                 int rapportOf = friendship.rapport(citizen, id);
                 long contact = friendship.lastContact(citizen, Set.of(id));
@@ -316,7 +339,7 @@ public final class MayorBook {
                         // Only what the page shows: a mark on anything else could never be looked at.
                         news == null ? List.of() : news.newTastes(citizen, id).stream()
                                 .filter(item -> learnt.contains(item) && set.taste(item).isPresent()).toList(), birthdays.apply(citizen, id),
-                        contact < 0 ? "" : characters.apply(citizen));
+                        contact < 0 ? "" : characters.apply(citizen), pasts.applyAsInt(citizen));
                 album.add(albumPage);
                 learned += albumPage.known();
                 toLearn += albumPage.size();
@@ -325,7 +348,8 @@ public final class MayorBook {
         friends.sort(Comparator.comparingInt((Friend friend) -> -rapport.get(friend)));
         int percent = toLearn == 0 ? 0 : Math.round(100f * learned / toLearn);
         return new Contents(List.copyOf(friends), List.copyOf(album), percent, List.copyOf(villages), List.copyOf(pages),
-                List.copyOf(letters.apply(id, shown)), requests.apply(theirs, player));
+                List.copyOf(letters.apply(id, shown)), requests.apply(theirs, player),
+                theirs.isEmpty() ? Chronicle.NONE : new Chronicle(theirs.getFirst().getID(), unread.applyAsInt(theirs.getFirst(), id)));
     }
 
     public static String jobKey(ICitizenData citizen) {

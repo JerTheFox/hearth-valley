@@ -1,0 +1,83 @@
+{
+    births: {
+        "1@minecraft/overworld:1": 1,
+        "1@minecraft/overworld:2": 2,
+        "1@minecraft/overworld:3": 3,
+        "1@minecraft/overworld:7": 0
+    },
+    colonies: {
+        "1@minecraft/overworld": {
+            candles: [],
+            chronicle: [],
+            countedOn: 0L,
+            day: 54,
+            departed: [
+                {
+                    born: 3,
+                    candle: 0b,
+                    citizen: "1@minecraft/overworld:3",
+                    close: [
+                        {
+                            barely: 1b,
+                            citizen: "1@minecraft/overworld:1"
+                        },
+                        {
+                            barely: 1b,
+                            citizen: "1@minecraft/overworld:2"
+                        },
+                        {
+                            barely: 1b,
+                            citizen: "1@minecraft/overworld:7"
+                        }
+                    ],
+                    day: 30,
+                    id: [I; 833656881, -1830599391, -1844987083, 71791589],
+                    job: "",
+                    name: "Kim Lee",
+                    visited: -1,
+                    visitors: []
+                }
+            ],
+            died: 1b,
+            festival: {
+                bouquets: {},
+                day: 43,
+                nominees: [],
+                told: [
+                    [I; 0, 0, 0, 1]
+                ],
+                treated: {}
+            },
+            honors: {},
+            last: {
+                arrived: 0,
+                birthdays: 0,
+                born: 0,
+                died: 0,
+                holidays: 0
+            },
+            near: 0L,
+            nearOn: -1L,
+            spent: [],
+            year: {
+                arrived: 1,
+                birthdays: 3,
+                born: 0,
+                died: 1,
+                holidays: 3
+            },
+            yearOf: 1
+        }
+    },
+    formatVersion: 3,
+    greeted: {},
+    known: [],
+    settled: {
+        "1@minecraft/overworld:7": {
+            day: 11,
+            grown: 0b,
+            guessed: 0b
+        }
+    },
+    wished: {}
+}

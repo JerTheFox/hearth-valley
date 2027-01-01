@@ -37,8 +37,8 @@ public final class AdminCommands {
     public static LiteralArgumentBuilder<CommandSourceStack> root(String name, Systems systems) {
         var root = Commands.literal(name).requires(source -> source.hasPermission(Commands.LEVEL_GAMEMASTERS));
         var parts = systems.parts();
-        Stream.of(ColonistCommands.all(systems), VillageCommands.all(parts), CalendarCommands.all(parts), List.of(RequestCommands.make(parts.requests)),
-                PlayerCommands.all(parts)).flatMap(List::stream).forEach(root::then);
+        Stream.of(ColonistCommands.all(systems), VillageCommands.all(parts), CalendarCommands.all(parts), ChronicleCommands.all(parts),
+                List.of(RequestCommands.make(parts.requests)), PlayerCommands.all(parts)).flatMap(List::stream).forEach(root::then);
         return root.then(Commands.literal("reload").executes(context -> {
             systems.reload().run();
             return CommandKit.announce(context, "Content files read again from config/hearthvalley/content");

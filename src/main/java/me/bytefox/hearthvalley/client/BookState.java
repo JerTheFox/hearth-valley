@@ -38,9 +38,13 @@ final class BookState {
     private final Map<Integer, MayorBook.Somebody> boxes = new HashMap<>();
 
     private final RequestList requests;
+    final ChronicleShelf chronicle;
+    final ChroniclerChoice chroniclers;
 
     BookState(MayorBook.Contents contents) {
         this.contents = contents;
+        chronicle = new ChronicleShelf(contents.chronicle(), PacketDistributor::sendToServer);
+        chroniclers = new ChroniclerChoice(contents.chronicle().colonyId(), PacketDistributor::sendToServer, chronicle::chronicler);
         contents.friends().forEach(friend -> people.put(Citizens.inBook(friend.colonyId(), friend.citizenId()), friend));
         List<MayorBook.Asked> asked = contents.requests().all();
         // A book is of one colony.

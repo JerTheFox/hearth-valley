@@ -2,19 +2,23 @@ package me.bytefox.hearthvalley.client;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 import me.bytefox.hearthvalley.bonus.Effect;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 
-/** What the village's cohesion gives: a picture and a number each in a row, and the same in words for a tooltip. */
+/** What the village's cohesion gives or takes: a picture and a number each in a row, and the same in words for a tooltip. */
 final class BonusRow {
     private static final int PICTURE = 11;
     private static final int GAP = 6;
 
-    record Part(String id, String share) {
+    /** @param less it is taken, however little: the share may be rounded to nothing */
+    record Part(String id, String share, boolean less) {
+        int color() {
+            return less ? BookStyle.URGENT : BookStyle.BONUS;
+        }
+
         ResourceLocation picture() {
             return BookStyle.picture("bonus_" + switch (id) {
                 case "xp" -> "skill";
@@ -37,7 +41,7 @@ final class BonusRow {
 
     private static void add(List<Part> parts, String id, double share) {
         if (share != 0) {
-            parts.add(new Part(id, String.format(Locale.ROOT, "%+d%%", Math.round(share * 100))));
+            parts.add(new Part(id, (share < 0 ? "-" : "+") + Math.abs(Math.round(share * 100)) + "%", share < 0));
         }
     }
 
@@ -57,7 +61,7 @@ final class BonusRow {
     static void draw(BookCanvas canvas, Effect effect, int x, int y) {
         for (Part part : parts(effect)) {
             BookStyle.mark(canvas.graphics, part.picture(), x, y - 1);
-            canvas.text(Component.literal(part.share()), x + PICTURE, y, BookStyle.BONUS);
+            canvas.text(Component.literal(part.share()), x + PICTURE, y, part.color());
             x += PICTURE + canvas.font.width(part.share()) + GAP;
         }
     }

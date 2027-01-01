@@ -295,6 +295,8 @@ class PresentScenariosTest {
     @Test
     void aChildSendsTheirTreasuresAndNoSpecialPresents() {
         when(darcy.isChild()).thenReturn(true);
+        // A grown-up who is a child all at once is somebody else, whom nobody knows yet.
+        stage.chronicle.look(stage.colony);
         stage.friendship.change(darcy, alex, 90);
         stage.dice(0);
         days(1);

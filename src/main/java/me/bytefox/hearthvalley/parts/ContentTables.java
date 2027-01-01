@@ -68,7 +68,8 @@ public final class ContentTables implements Tables {
         requests = RequestTable.parse(content.text(RequestTable.FILE));
         requestThings = RequestThings.parse(content.text(RequestThings.FILE));
         huntTargets = HuntTargets.parse(content.text(HuntTargets.FILE));
-        calendar = CalendarTable.parse(content.text(CalendarTable.FILE));
+        CalendarTable read = CalendarTable.parse(content.text(CalendarTable.FILE));
+        calendar = content.unread(CalendarTable.FILE) ? read.guessed() : read;
     }
 
     @Override

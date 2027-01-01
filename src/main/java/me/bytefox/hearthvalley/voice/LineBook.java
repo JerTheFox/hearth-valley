@@ -84,6 +84,11 @@ public final class LineBook {
         return keys.stream().anyMatch(key -> key.startsWith(stem));
     }
 
+    /** Whose lines the voice has for the occasion: its own, or those of the character that stands for its family. */
+    public Optional<String> speaker(String occasion, Voice voice) {
+        return voice.chain().stream().filter(who -> !who.isEmpty() && count(PREFIX + occasion + "." + who + ".") > 0).findFirst();
+    }
+
     /**
      * A line for the occasion: the tone first, then plain, each down the voice's chain; then the occasion's general one
      * ("how.homeless", then "how"); empty if nobody has any.
@@ -101,10 +106,14 @@ public final class LineBook {
         return find(occasion, voice, tone, (stem, count) -> stem + (1 + new Random(seed).nextInt(count))).map(key -> form(key, voice));
     }
 
-    /** The line to send to players: one whose language has no feminine form reads the usual line in English. */
+    /** The line to send to players: one whose language has no feminine form reads the usual line in English, and
+     * a line that has none anywhere is the usual one. */
     public Component words(String key, Object... args) {
         String usual = feminine.get(key);
-        return usual == null ? Component.translatable(key, args) : Component.translatableWithFallback(key, usual, args);
+        if (usual != null) {
+            return Component.translatableWithFallback(key, usual, args);
+        }
+        return Component.translatable(key.endsWith(FEMININE) ? usual(key) : key, args);
     }
 
     /**

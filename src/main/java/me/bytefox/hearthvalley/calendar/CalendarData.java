@@ -173,6 +173,17 @@ public final class CalendarData extends SavedData {
         setDirty();
     }
 
+    /** Since when the colony's colonists live here, the dead whose data waits among them; by {@code colony:citizen}. */
+    Map<String, Settled> settled(ColonyKey colony) {
+        Map<String, Settled> theirs = new HashMap<>();
+        settled.forEach((key, since) -> {
+            if (Citizens.isIn(key, colony)) {
+                theirs.put(key, since);
+            }
+        });
+        return theirs;
+    }
+
     /** The birthdays taken in a colony. */
     Set<Integer> births(ColonyKey colony) {
         Set<Integer> taken = new HashSet<>();

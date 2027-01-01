@@ -58,6 +58,9 @@ public final class ColonyWatch {
     /** Told what a colonist may be thanked for; none until the mod sets it. */
     private BiConsumer<ICitizenData, String> occasions = (citizen, kind) -> {
     };
+    /** Told of a child of this name born in the colony; nobody until the mod sets it. */
+    private BiConsumer<IColony, String> births = (colony, name) -> {
+    };
     private final Guarded guarded = new Guarded("The colonies' mood");
     /** Since when each colony has been unhappy, in server ticks. */
     private final Map<ColonyKey, Long> unhappySince = new HashMap<>();
@@ -86,6 +89,11 @@ public final class ColonyWatch {
     /** Who hears of what each colonist lived through: a raid, a child born, an illness over, a new level ({@link Occasions}' kinds). */
     public void occasions(BiConsumer<ICitizenData, String> occasions) {
         this.occasions = occasions;
+    }
+
+    /** Who hears of each birth: MineColonies tells of one nowhere but in its log. */
+    public void births(BiConsumer<IColony, String> births) {
+        this.births = births;
     }
 
     public void tick(net.minecraft.server.MinecraftServer server) {
@@ -290,6 +298,7 @@ public final class ColonyWatch {
                     Set<Integer> parents = family(colony, name);
                     moods.raise(colony, "birth", List.of(name), parents);
                     news.born(colony, name);
+                    births.accept(colony, name);
                     colony.getCitizenManager().getCitizens().stream().filter(other -> parents.contains(other.getId()))
                             .forEach(parent -> occasions.accept(parent, Occasions.CHILD));
                 }

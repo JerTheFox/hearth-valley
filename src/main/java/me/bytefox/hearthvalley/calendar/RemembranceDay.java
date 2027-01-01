@@ -61,11 +61,22 @@ public final class RemembranceDay implements HolidayActivity, CandleBlock.Keeper
         }
     }
 
+    /**
+     * A mayor's candle was put down for the first time on this Night of Remembrance.
+     *
+     * @param day the calendar day the departed died on, -1 for unknown
+     */
+    public record Lit(UUID departed, String name, int day, String job, UUID mayor) {
+    }
+
     private final ColonyCalendar calendar;
     private final ColonistBonds bonds;
     private final HolidayHands hands;
     private final Celebrations celebrations;
     private final CandleWorld world;
+    /** Told of each candle that is lit; nobody until the mod sets it. */
+    private java.util.function.BiConsumer<IColony, Lit> lit = (colony, candle) -> {
+    };
 
     public RemembranceDay(ColonyCalendar calendar, ColonistBonds bonds, ModEvents events, HolidayHands hands, Celebrations celebrations, CandleWorld world) {
         this.calendar = calendar;
@@ -81,6 +92,10 @@ public final class RemembranceDay implements HolidayActivity, CandleBlock.Keeper
                 calendar.data().setDirty();
             }
         });
+    }
+
+    public void onLit(java.util.function.BiConsumer<IColony, Lit> lit) {
+        this.lit = lit;
     }
 
     @Override
@@ -208,6 +223,8 @@ public final class RemembranceDay implements HolidayActivity, CandleBlock.Keeper
                     calendar.did(colony, HOLIDAY, player);
                 }
                 celebrations.announce(colony, Component.translatable("hearthvalley.feed.holiday." + LIT, names.toArray()));
+                clock.departed.stream().filter(one -> one.id.equals(taken.departed())).findFirst()
+                        .ifPresent(one -> lit.accept(colony, new Lit(one.id, one.name, one.day, one.job, note.mayor())));
             }
         }
         celebrations.candle(level, at.pos());

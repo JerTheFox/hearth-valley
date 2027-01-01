@@ -88,7 +88,7 @@ public final class CommandKit {
         return who("colonist");
     }
 
-    static RequiredArgumentBuilder<CommandSourceStack, String> who(String argument) {
+    public static RequiredArgumentBuilder<CommandSourceStack, String> who(String argument) {
         return Commands.argument(argument, StringArgumentType.string()).suggests((context, builder) -> {
             ServerPlayer player = context.getSource().getPlayer();
             if (player != null) {
@@ -112,7 +112,7 @@ public final class CommandKit {
         return citizen(context, "colonist");
     }
 
-    static ICitizenData citizen(CommandContext<CommandSourceStack> context, String argument) throws CommandSyntaxException {
+    public static ICitizenData citizen(CommandContext<CommandSourceStack> context, String argument) throws CommandSyntaxException {
         String who = StringArgumentType.getString(context, argument);
         IColony colony = colony(context);
         List<ICitizenData> found = matching(colony, who);

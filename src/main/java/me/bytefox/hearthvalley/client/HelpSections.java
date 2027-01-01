@@ -6,6 +6,7 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 
 import me.bytefox.hearthvalley.bonus.ColonyEffects;
+import me.bytefox.hearthvalley.chronicle.VillageChronicle;
 import me.bytefox.hearthvalley.gifts.GiftService;
 import me.bytefox.hearthvalley.gifts.Taste;
 import me.bytefox.hearthvalley.grief.Grief;
@@ -59,6 +60,7 @@ final class HelpSections {
                     row("friendship_heart_full", "village.cohesion"),
                     row("person_praise", "village.bonuses", facts -> ColonyEffects.GOOD, facts -> ColonyEffects.TOP,
                             facts -> Component.translatable("com.hearthvalley.research.community.strong_community.name")).when(HelpFacts::bonuses),
+                    row("bonus_walk", "village.slow", facts -> ColonyEffects.LOW).when(HelpFacts::bonuses),
                     title("book.village.need"),
                     text("village.need"),
                     row(NEED + "sick_no_healer", "village.sick"),
@@ -74,6 +76,7 @@ final class HelpSections {
                     row("friendship_heart_full", "people.friendship"),
                     row("friendship_heart_empty", "people.cooling"),
                     row("person_praise", "people.praise", facts -> words("menu.praise")),
+                    row("letter_read", "people.past", facts -> words("book.page.side.past")),
                     text("people.bonuses").when(HelpFacts::bonuses),
                     title("help.people.gifts"),
                     text("people.tastes", facts -> words("menu.likes"), facts -> words("menu.think")),
@@ -85,6 +88,7 @@ final class HelpSections {
             new Section("calendar", words("book.calendar"), List.of(
                     text("calendar.day", HelpFacts::seasonDays).when(facts -> facts.seasonDays() != null),
                     row("birthday_mark", "calendar.birthday", facts -> words("menu.likes"), facts -> words("menu.birthday")),
+                    text("calendar.birthday_told", facts -> words("menu.think")),
                     title("help.calendar.holidays"),
                     text("calendar.page"),
                     holiday("founding"), holiday("flowers"), holiday("fair"), holiday("tournament"), holiday("harvest"),
@@ -109,7 +113,15 @@ final class HelpSections {
                     row("friendship_heart_empty", "requests.failed", facts -> facts.requests().waryDays()),
                     text("requests.deliver"),
                     row("kind_hunt", "requests.hunt"),
-                    row("village_quarrel", "requests.quarrel"))));
+                    row("village_quarrel", "requests.quarrel"))),
+            new Section("chronicle", words("book.chronicle"), List.of(
+                    row("letter_read", "chronicle.writes"),
+                    text("chronicle.season", facts -> VillageChronicle.ROOM),
+                    row("new_star", "chronicle.star"),
+                    text("chronicle.years"),
+                    text("chronicle.name"),
+                    text("chronicle.choose"),
+                    row("village_grief", "chronicle.former", facts -> words("book.chronicle.former")))));
 
     private HelpSections() {
     }

@@ -1,0 +1,11 @@
+{
+    formatVersion: 4,
+    read: {
+        "1@minecraft/overworld:00000000-0000-0000-0000-000000000001": 0
+    },
+    unseen: {
+        "1@minecraft/overworld:1:00000000-0000-0000-0000-000000000001": {
+            "#level": 0
+        }
+    }
+}

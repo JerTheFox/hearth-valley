@@ -9,6 +9,7 @@ import java.util.regex.Pattern;
 
 import com.google.gson.JsonObject;
 import me.bytefox.hearthvalley.book.MayorBook;
+import me.bytefox.hearthvalley.bonus.ColonyEffects;
 import me.bytefox.hearthvalley.bonus.ColonyLife;
 import me.bytefox.hearthvalley.bonus.Effect;
 import net.minecraft.network.chat.Component;
@@ -62,15 +63,20 @@ class TooltipWidthTest {
         Effect good = new Effect(0.05, 0.1, 0.05);
         Effect top = new Effect(0.08, 0.2, 0.1);
         for (boolean open : new boolean[] {false, true}) {
-            for (int cohesion : new int[] {10, 70, 95}) {
-                Effect now = cohesion < 65 ? Effect.NONE : cohesion < 90 || !open ? good : top;
-                List<Component> lines = VillageTab.steps(new MayorBook.Village("Bytefox", 1, cohesion, "", 0, 5, "calm", "", 1, 0, 0, 0,
-                        List.of(), List.of(), 0, List.of(), 0, List.of(), List.of(), List.of(), now, new ColonyLife.Steps(good, top, open), null));
+            for (int cohesion : new int[] {10, 39, 40, 70, 95}) {
+                Effect now = cohesion < 40 ? ColonyEffects.low(good) : cohesion < 65 ? Effect.NONE : cohesion < 90 || !open ? good : top;
+                MayorBook.Village village = new MayorBook.Village("Bytefox", 1, cohesion, "", 0, 5, "calm", "", 1, 0, 0, 0,
+                        List.of(), List.of(), 0, List.of(), 0, List.of(), List.of(), List.of(), now, new ColonyLife.Steps(good, top, open), null);
+                List<Component> lines = VillageTab.steps(village);
                 assertTrue(lines.size() <= 2, lines.toString());
-                assertEquals(!open, lines.toString().contains("strong_community"), "the research is named while it is needed");
+                assertEquals(cohesion < 40, lines.toString().contains("step.slow"), "why the work is slower, below 40 alone: " + cohesion);
+                assertEquals(!open && cohesion >= 40, lines.toString().contains("strong_community"), "the research is named while it is needed");
+                List<Component> mark = VillageTab.low(village);
+                assertEquals(2, mark.size());
                 for (String code : LANGUAGES) {
                     JsonObject lang = FontWidths.lang(code);
                     lines.forEach(line -> fits(code, "cohesion", said(lang, line)));
+                    mark.forEach(line -> fits(code, "the mark at 40", said(lang, line)));
                 }
             }
         }

@@ -3,8 +3,10 @@ package me.bytefox.hearthvalley.dev;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.minecolonies.api.IMinecoloniesAPI;
 import com.minecolonies.api.colony.ICitizenData;
 import com.minecolonies.api.colony.IColony;
+import com.minecolonies.api.eventbus.events.colony.citizens.CitizenAddedModEvent;
 import me.bytefox.hearthvalley.afterlife.AfterlifeData;
 import me.bytefox.hearthvalley.calendar.CalendarData;
 import me.bytefox.hearthvalley.friendship.FriendshipData;
@@ -14,9 +16,9 @@ import net.minecraft.world.level.saveddata.SavedData;
 
 /**
  * The undertaker's work on real MineColonies: a friend dies, and {@code resurrectCivilianData} brings them back, first under
- * their own number, then, with a newcomer in their place, under another. PASS when each time MineColonies' own word is
- * enough for the mod, in the same tick: the friendship is theirs under the number they have now, and there is no grave and
- * no candle left for them.
+ * their own number, then, with a newcomer in their place, under another, and at last beside a hired namesake. PASS when
+ * each time MineColonies' own word is enough for the mod, in the same tick: the friendship is theirs under the number they
+ * have now, never the namesake's, and there is no grave and no candle left for them.
  */
 final class ResurrectCheck {
     private static final int STEP = 40;
@@ -62,7 +64,18 @@ final class ResurrectCheck {
         } else if (ticks == 9 * STEP) {
             // The look round has come by since.
             alive();
-            LiveRuns.report(wrong.isEmpty() ? "PASS, brought back twice, a friend each time" : "FAIL: " + wrong);
+            dies();
+        } else if (ticks == 10 * STEP) {
+            dead();
+            hired();
+        } else if (ticks == 14 * STEP) {
+            // The look round has come by since.
+            check(!friendships().contains(key(friend)), "the namesake is taken for the dead one");
+            check(kept(AfterlifeData.factory(), AfterlifeData.NAME).contains(name), "no grave beside the namesake");
+            comesBack(false);
+        } else if (ticks == 18 * STEP) {
+            alive();
+            LiveRuns.report(wrong.isEmpty() ? "PASS, brought back three times, a friend each time, and a namesake is nobody's friend" : "FAIL: " + wrong);
             LiveRuns.ongoing = null;
         }
     }
@@ -75,6 +88,15 @@ final class ResurrectCheck {
         // A placed one takes no damage.
         colonist.die(colonist.damageSources().genericKill());
         LiveRuns.report("{} (number {}) dies", name, friend);
+    }
+
+    /** Somebody of the dead one's very name comes in their place. The tavern can't be made to have one: its word is said by hand. */
+    private void hired() {
+        ICitizenData namesake = colony.getCitizenManager().spawnOrCreateCivilian(null, colony.getWorld(), List.of(player.blockPosition()), true);
+        namesake.setName(name);
+        IMinecoloniesAPI.getInstance().getEventBus().post(new CitizenAddedModEvent(namesake, CitizenAddedModEvent.CitizenAddedSource.HIRED));
+        LiveRuns.report("a namesake, {}, has number {}", namesake.getName(), namesake.getId());
+        check(namesake.getId() == friend, "the namesake didn't take the place");
     }
 
     private void dead() {

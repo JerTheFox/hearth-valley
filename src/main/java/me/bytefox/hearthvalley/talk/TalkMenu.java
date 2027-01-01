@@ -39,6 +39,7 @@ import me.bytefox.hearthvalley.growth.GrowingUp;
 import me.bytefox.hearthvalley.personality.PersonalityService;
 import me.bytefox.hearthvalley.requests.RequestKind;
 import me.bytefox.hearthvalley.research.Research;
+import me.bytefox.hearthvalley.voice.Telling;
 import me.bytefox.hearthvalley.voice.Tone;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -56,14 +57,19 @@ public final class TalkMenu {
      * What the colonist answers: the occasion of the set line and what goes into it; {@code note} is what the menu itself
      * adds under the line, null for nothing.
      */
-    public record Answer(String occasion, Object[] args, Component note) {
+    public record Answer(String occasion, Object[] args, Component note, Telling telling) {
         public Answer(String occasion, Object... args) {
-            this(occasion, args, null);
+            this(occasion, args, null, Telling.NONE);
+        }
+
+        /** The same, and this hears whether the player sees it. */
+        public Answer counted(Telling telling) {
+            return new Answer(occasion, args, note, telling);
         }
 
         /** The same with this under the line. */
         public Answer noted(Component note) {
-            return new Answer(occasion, args, note);
+            return new Answer(occasion, args, note, telling);
         }
     }
 
@@ -132,6 +138,8 @@ public final class TalkMenu {
     private IntPredicate grudge = rapport -> false;
     /** What help of the player the colonist brings up this time, if any. */
     private BiFunction<ICitizenData, UUID, Optional<RequestKind>> help = (citizen, player) -> Optional.empty();
+    /** What of the past they bring up instead, if anything. */
+    private BiFunction<ICitizenData, UUID, Optional<Answer>> past = (citizen, player) -> Optional.empty();
 
     public TalkMenu(FriendshipService friendship, GiftService gifts, ColonistBonds bonds, Feed feed, PersonalityService personalities,
                     LongSupplier today) {
@@ -191,6 +199,11 @@ public final class TalkMenu {
         this.help = help;
     }
 
+    /** What of the past a colonist greets a player with; asked once a day, if there is no help to bring up. */
+    public void past(BiFunction<ICitizenData, UUID, Optional<Answer>> past) {
+        this.past = past;
+    }
+
     /** The colony calendar: birthdays to wish and tell, holidays to talk about. */
     public void calendar(TalkCalendar calendar) {
         this.calendar = calendar;
@@ -217,9 +230,19 @@ public final class TalkMenu {
         if (troubled(citizen, player.getUUID())) {
             return new Answer("greet");
         }
-        // On a holiday some speak of it first. On another day it may be the player's help they think of.
-        return new Answer(calendar.opening(citizen, player.getUUID())
-                .or(() -> help.apply(citizen, player.getUUID()).map(kind -> "request.memory." + kind.id())).orElse("greet"));
+        // On a holiday some speak of it first. On another day it may be the player's help they think of, or the past.
+        return calendar.opening(citizen, player.getUUID())
+                .or(() -> help.apply(citizen, player.getUUID()).map(kind -> "request.memory." + kind.id())).map(occasion -> new Answer(occasion))
+                .or(() -> remembers(citizen, player.getUUID())).orElseGet(() -> new Answer("greet"));
+    }
+
+    /** The next talk may open with the past, even if they have talked today (a debug command). */
+    public void pastAgain(ICitizenData citizen, UUID player) {
+        data.forget(key("past", citizen, player));
+    }
+
+    private Optional<Answer> remembers(ICitizenData citizen, UUID player) {
+        return data.count(key("past", citizen, player), today.getAsLong()) == 1 ? past.apply(citizen, player) : Optional.empty();
     }
 
     /** Ill, in mourning, hungry or holding a grudge against the player. */

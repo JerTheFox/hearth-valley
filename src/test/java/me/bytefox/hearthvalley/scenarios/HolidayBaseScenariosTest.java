@@ -27,7 +27,9 @@ import me.bytefox.hearthvalley.calendar.HolidayBase;
 import me.bytefox.hearthvalley.calendar.HolidayEvening;
 import me.bytefox.hearthvalley.calendar.HolidayItem;
 import me.bytefox.hearthvalley.calendar.HolidayNote;
+import me.bytefox.hearthvalley.calendar.PastHolidays;
 import me.bytefox.hearthvalley.colony.Citizens;
+import me.bytefox.hearthvalley.colony.ColonyKey;
 import me.bytefox.hearthvalley.gifts.GiftMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.RegistryAccess;
@@ -422,6 +424,20 @@ class HolidayBaseScenariosTest {
         stage.calendar.next(stage.colony);
         assertFalse(pages.ask(stage.colony, stage.player, "candle"));
         assertEquals(List.of("fair candle", "fair no"), asked);
+    }
+
+    /** The book's page and whoever else asks are told the same, of that colony alone. */
+    @Test
+    void whatTheHolidaysAreRememberedFor() {
+        CalendarPages pages = new CalendarPages(stage.calendar, stage.birthdays, List.of(), stage.honors);
+        assertEquals(List.of(), pages.past(Stage.COLONY));
+        fair();
+        PastHolidays.record(stage.calendar, stage.colony, "fair", "fair.won", "Colonist 1", "miner");
+        PastHolidays.record(stage.calendar, stage.colony, "tournament", "tournament.winner", "Colonist 2");
+        assertEquals(List.of(new MayorBook.Past(1, "fair", "fair.won", List.of("Colonist 1", "miner")),
+                new MayorBook.Past(1, "tournament", "tournament.winner", List.of("Colonist 2"))), pages.past(Stage.COLONY));
+        assertEquals(pages.past(Stage.COLONY), pages.page(stage.colony, stage.player.getUUID()).past());
+        assertEquals(List.of(), pages.past(new ColonyKey(77, Stage.COLONY.dimension())));
     }
 
     private static HolidayActivity activity(String holiday, List<String> asked) {

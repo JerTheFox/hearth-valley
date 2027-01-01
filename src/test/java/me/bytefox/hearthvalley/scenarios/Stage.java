@@ -63,6 +63,7 @@ import me.bytefox.hearthvalley.calendar.TournamentDay;
 import me.bytefox.hearthvalley.care.Care;
 import me.bytefox.hearthvalley.care.CareTable;
 import me.bytefox.hearthvalley.colony.Colonies;
+import me.bytefox.hearthvalley.chronicle.VillageChronicle;
 import me.bytefox.hearthvalley.colony.ColonyKey;
 import me.bytefox.hearthvalley.content.ContentLibrary;
 import me.bytefox.hearthvalley.events.ModEvents;
@@ -181,7 +182,8 @@ final class Stage implements AutoCloseable {
     /** The gift tastes the mod reads, as the server's file has them; a test can swap them. */
     java.util.function.Supplier<GiftTastes> tastes = () -> BUNDLED_TASTES;
     private static final GiftTastes BUNDLED_TASTES = GiftTastes.parse(ContentLibrary.bundled(GiftTastes.FILE));
-    final CalendarTable calendarTable = CalendarTable.parse(ContentLibrary.bundled(CalendarTable.FILE));
+    /** The server's calendar.json; a test can swap it. */
+    CalendarTable calendarTable = CalendarTable.parse(ContentLibrary.bundled(CalendarTable.FILE));
     /** The players' advancements: none here, unless a test brings the game's own. */
     Awards awards = mock(Awards.class);
     /** The server's say on colony life in the work. */
@@ -316,6 +318,7 @@ final class Stage implements AutoCloseable {
     /** They have nothing to give but kind words: the tests of the care make their own. */
     final Care care = parts.care.care;
     final RequestPart requests = parts.requests;
+    final VillageChronicle chronicle = parts.chronicles.chronicle;
     final Achievements achievements = parts.advancements.achievements;
     final Handover handover = parts.care.handover;
 
@@ -806,6 +809,14 @@ final class Stage implements AutoCloseable {
     ICitizenData resurrected(int id, String name) {
         ICitizenData citizen = newcomer(id, name);
         afterlife.resurrected(citizen);
+        return citizen;
+    }
+
+    /** MineColonies says that somebody new is there, as {@link me.bytefox.hearthvalley.parts.GameHooks} passes it on. */
+    ICitizenData arrives(int id, String name, com.minecolonies.api.eventbus.events.colony.citizens.CitizenAddedModEvent.CitizenAddedSource source) {
+        ICitizenData citizen = newcomer(id, name);
+        afterlife.arrived(citizen, source);
+        parts.chronicles.chronicle.arrived(citizen, source);
         return citizen;
     }
 

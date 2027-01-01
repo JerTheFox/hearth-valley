@@ -78,7 +78,7 @@ final class PeopleList {
     }
 
     /** Small letters without their marks: "Rénald" is found by "renald", "шахтёр" by "шахтер". */
-    private static String plain(String text) {
+    static String plain(String text) {
         return Normalizer.normalize(text, Normalizer.Form.NFD).replaceAll("\\p{M}", "").toLowerCase(Locale.ROOT);
     }
 }

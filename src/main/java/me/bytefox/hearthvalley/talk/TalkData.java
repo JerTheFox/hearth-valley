@@ -40,6 +40,12 @@ public final class TalkData extends SavedData {
         return done.merge(key, 1, Integer::sum);
     }
 
+    /** As if it hadn't been today. */
+    void forget(String key) {
+        done.remove(key);
+        setDirty();
+    }
+
     void move(String from, String to) {
         if (Citizens.move(done, from, to)) {
             setDirty();

@@ -59,9 +59,14 @@ public final class CalendarPages {
                 calendar.today(ColonyKey.of(colony)).isPresent(), calendar.holiday(ColonyKey.of(colony)).map(Holiday::id).orElse(""), now.seasonDays(),
                 List.copyOf(holidays), List.copyOf(known), year(colony, player, false, now.year()), year(colony, player, true, now.year() - 1),
                 calendar.departed(ColonyKey.of(colony)), festivity(colony, player),
-                calendar.chronicle(ColonyKey.of(colony)).stream().map(entry -> new MayorBook.Past(entry.year(), entry.holiday(), entry.event(), entry.names())).toList(),
+                past(ColonyKey.of(colony)),
                 honors.titles(colony).stream().map(title -> new MayorBook.Title(title.citizen().getId(), title.title(),
                         honors.percent(title.title()))).toList());
+    }
+
+    /** What the colony's holidays are remembered for, oldest first. */
+    public List<MayorBook.Past> past(ColonyKey colony) {
+        return calendar.chronicle(colony).stream().map(entry -> new MayorBook.Past(entry.year(), entry.holiday(), entry.event(), entry.names())).toList();
     }
 
     private MayorBook.Festivity festivity(IColony colony, UUID player) {

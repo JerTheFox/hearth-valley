@@ -191,6 +191,113 @@ class LineCoverageTest {
         assertTrue(checked[0] >= 36 + 17 + 8 + 36 + 17 + 10 + 8 + 4 + 3 * 17 + 4 * 6 && checked[1] >= 9 * 17 + 3 * 17 + 4 + 3 * 17 + 5 * 17, checked[0] + " in bubbles, " + checked[1] + " in the menu");
     }
 
+    /** What a chronicler has words for: how many ways each character puts it, and how many names go in. */
+    private static final Map<String, int[]> CHRONICLE = Map.ofEntries(Map.entry("founded", new int[]{1, 0}), Map.entry("old_village", new int[]{1, 0}),
+            Map.entry("people.25", new int[]{1, 0}), Map.entry("people.50", new int[]{1, 0}), Map.entry("people.100", new int[]{1, 0}),
+            Map.entry("born_first", new int[]{1, 1}), Map.entry("died", new int[]{3, 1}), Map.entry("died_raid", new int[]{3, 1}),
+            Map.entry("returned", new int[]{3, 1}), Map.entry("candle", new int[]{3, 1}), Map.entry("fair", new int[]{3, 1}),
+            Map.entry("tournament", new int[]{3, 1}), Map.entry("helped", new int[]{3, 2}), Map.entry("reconciled", new int[]{3, 2}),
+            Map.entry("fair.self", new int[]{1, 0}), Map.entry("tournament.self", new int[]{1, 0}), Map.entry("helped.self", new int[]{1, 1}),
+            Map.entry("reconciled.self", new int[]{1, 1}), Map.entry("handed", new int[]{3, 1}), Map.entry("successor", new int[]{3, 1}),
+            Map.entry("sample", new int[]{1, 0}), Map.entry("season.usual", new int[]{3, 0}), Map.entry("season.hard", new int[]{3, 0}),
+            Map.entry("season.quiet", new int[]{3, 0}), Map.entry("year_ago.died", new int[]{2, 1}), Map.entry("year_ago.born", new int[]{2, 1}),
+            Map.entry("year_ago.reconciled", new int[]{2, 2}));
+
+    /** Every name is told once and nothing is left of the pattern; no line is there that nobody asks for. */
+    @ParameterizedTest
+    @ValueSource(strings = {"en_us", "ru_ru"})
+    void theChroniclerHasWordsForEverything(String language) throws Exception {
+        Map<String, String> texts = texts(language);
+        Set<String> expected = new TreeSet<>();
+        List<String> bad = new ArrayList<>();
+        CHRONICLE.forEach((occasion, plan) -> voices().stream().filter(voice -> !voice.equals("child")).forEach(voice -> {
+            for (int number = 1; number <= plan[0]; number++) {
+                String key = PREFIX + "chronicle." + occasion + "." + voice + "." + number;
+                expected.add(key);
+                for (String one : texts.containsKey(key + LineBook.FEMININE) ? List.of(key, key + LineBook.FEMININE) : List.of(key)) {
+                    String told = String.format(texts.getOrDefault(one, ""), "Rowan", "Hazel");
+                    if (told.isBlank() || told.contains("%") || told.split("Rowan", -1).length != (plan[1] > 0 ? 2 : 1)
+                            || told.split("Hazel", -1).length != (plan[1] > 1 ? 2 : 1)) {
+                        bad.add(one + " = " + told);
+                    }
+                }
+            }
+        }));
+        assertEquals(List.of(), bad);
+        Set<String> written = texts.keySet().stream().filter(key -> key.startsWith(PREFIX + "chronicle.") && !key.endsWith(LineBook.FEMININE))
+                .collect(Collectors.toCollection(TreeSet::new));
+        assertEquals(expected, written);
+    }
+
+    /** Words about death, were it only to say there was none. */
+    private static final Map<String, Pattern> DEATH = Map.of(
+            "en_us", Pattern.compile("\\b(died?|dies|dead|deaths?|dying|buried|burying|funerals?|graves?)\\b"
+                    + "|\\b(lose|losing|lost)\\s+(a soul|a single|any ?one|any ?body|no ?body|no one|some ?one|some ?body)\\b"),
+            "ru_ru", Pattern.compile("умер|умир|смерт|погиб|мёртв|мертв|хорон|могил|(никого|никто)\\s+не\\s+(по)?теря|без\\s+потерь"));
+
+    /** A season is a usual one also when somebody died and was brought back: its page tells of both, so the summary can't say nobody died. */
+    @ParameterizedTest
+    @ValueSource(strings = {"en_us", "ru_ru"})
+    void aUsualSeasonSaysNothingOfDeaths(String language) throws Exception {
+        Map<String, String> usual = new TreeMap<>(texts(language));
+        usual.keySet().removeIf(key -> !key.startsWith(PREFIX + "chronicle.season.usual."));
+        assertTrue(usual.size() >= 51, usual.size() + " lines");
+        usual.values().removeIf(line -> !DEATH.get(language).matcher(line.toLowerCase(Locale.ROOT)).find());
+        assertEquals(Map.of(), usual);
+    }
+
+    /** What colonists remember aloud, and how many names go in: {@code Recollections} asks for these. */
+    private static final Map<String, Integer> PAST = Map.ofEntries(Map.entry("year.founded", 0), Map.entry("year.arrived", 0), Map.entry("year.born", 1),
+            Map.entry("year.grew_up", 0), Map.entry("year.returned", 0), Map.entry("year.fair", 0), Map.entry("year.tournament", 0),
+            Map.entry("year.helped", 1), Map.entry("year.was_helped", 1), Map.entry("year.reconciled", 1), Map.entry("year.best_friend", 0),
+            Map.entry("year.defended", 0), Map.entry("year.hard_request", 0), Map.entry("like.arrived", 0), Map.entry("like.born", 1),
+            Map.entry("like.grew_up", 0), Map.entry("like.returned", 0), Map.entry("like.reconciled", 1), Map.entry("holiday.founding", 2),
+            Map.entry("holiday.flowers", 2), Map.entry("holiday.fair", 1), Map.entry("holiday.tournament", 1), Map.entry("holiday.harvest", 2),
+            Map.entry("holiday.remembrance", 1), Map.entry("holiday.gift_exchange", 1));
+
+    /** One line of each character's own for each, short enough for a bubble, or on a holiday for the menu; none that nobody asks for. */
+    @ParameterizedTest
+    @ValueSource(strings = {"en_us", "ru_ru"})
+    void whatIsRememberedAloudHasItsLines(String language) throws Exception {
+        Map<String, String> texts = texts(language);
+        Set<String> expected = new TreeSet<>();
+        List<String> bad = new ArrayList<>();
+        PAST.forEach((occasion, names) -> voices().stream().filter(voice -> !voice.equals("child")).forEach(voice -> {
+            String key = PREFIX + "past." + occasion + "." + voice + ".1";
+            expected.add(key);
+            // A name takes as much as "Rowan T. Ellis" and a space; a holiday's first is within its eighty.
+            int longest = occasion.startsWith("holiday.") ? 80 + 15 * (names - 1) : 60 + 15 * names;
+            for (String one : texts.containsKey(key + LineBook.FEMININE) ? List.of(key, key + LineBook.FEMININE) : List.of(key)) {
+                String told = String.format(texts.getOrDefault(one, ""), "Rowan T. Ellis", "Hazel M. Brook");
+                if (told.isBlank() || told.contains("%") || told.length() > longest || told.split("Rowan T. Ellis", -1).length != (names > 0 ? 2 : 1)
+                        || told.split("Hazel M. Brook", -1).length != (names > 1 ? 2 : 1)) {
+                    bad.add(one + " = " + told);
+                }
+            }
+        }));
+        assertEquals(List.of(), bad);
+        assertEquals(expected, texts.keySet().stream().filter(key -> key.startsWith(PREFIX + "past.") && !key.endsWith(LineBook.FEMININE))
+                .collect(Collectors.toCollection(TreeSet::new)));
+    }
+
+    @Test
+    void aWomanRemembersInHerOwnForm() throws Exception {
+        LineBook book = LineBook.bundled();
+        Set<String> russian = keys("ru_ru");
+        int feminine = 0;
+        for (String occasion : PAST.keySet()) {
+            for (String voice : voices().stream().filter(one -> !one.equals("child")).toList()) {
+                String key = PREFIX + "past." + occasion + "." + voice + ".1";
+                boolean hers = russian.contains(key + LineBook.FEMININE);
+                feminine += hers ? 1 : 0;
+                assertEquals(key, book.pick("him", "past." + occasion, new Voice(voice, "quiet", false, false), Tone.PLAIN, new java.util.Random(1)).orElseThrow());
+                assertEquals(hers ? key + LineBook.FEMININE : key,
+                        book.pick("her", "past." + occasion, new Voice(voice, "quiet", false, true), Tone.WARM, new java.util.Random(1)).orElseThrow());
+            }
+        }
+        assertTrue(feminine > 200, "only " + feminine);
+    }
+
     /** A letter keeps the key of its words: those of the last released version stay, or old letters would show the key. */
     @Test
     void lettersOfSpecialPresentsWrittenBeforeStillHaveTheirWords() throws Exception {

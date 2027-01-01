@@ -3,6 +3,8 @@ package me.bytefox.hearthvalley.client;
 import java.util.List;
 
 import me.bytefox.hearthvalley.book.MayorBook;
+import me.bytefox.hearthvalley.network.ChronicleAnswer;
+import me.bytefox.hearthvalley.network.ChroniclerAnswer;
 import me.bytefox.hearthvalley.network.MayorBookContents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -19,6 +21,7 @@ import net.minecraft.sounds.SoundEvents;
 public final class MayorBookScreen extends Screen {
     private static final int ICON = 20;
 
+    private final BookState state;
     private final PeopleTab people;
     private final List<BookTab> tabs;
     private BookTab tab;
@@ -34,7 +37,7 @@ public final class MayorBookScreen extends Screen {
 
     private MayorBookScreen(MayorBook.Contents contents) {
         super(Component.translatable("item.hearthvalley.mayor_book"));
-        BookState state = new BookState(contents);
+        state = new BookState(contents);
         people = new PeopleTab(state, this::focus, this::back);
         // The village is the book's home page: it always opens there.
         CalendarTab calendar = new CalendarTab(state, this::openPerson);
@@ -44,7 +47,7 @@ public final class MayorBookScreen extends Screen {
         }, () -> {
             open(4);
             turnPage();
-        }), people, calendar, new LettersTab(state), new RequestsTab(state, this::openPerson));
+        }), people, calendar, new LettersTab(state), new RequestsTab(state, this::openPerson), new ChronicleTab(state, this::focus));
         tab = tabs.get(0);
         facts = new HelpFacts(contents, ClientSettings.SWAP_TALK_CLICK.get());
     }
@@ -52,6 +55,20 @@ public final class MayorBookScreen extends Screen {
     /** What the server sent: opens the book. */
     public static void apply(MayorBookContents packet) {
         Minecraft.getInstance().setScreen(new MayorBookScreen(packet.contents()));
+    }
+
+    /** A page of the chronicle the book asked for; nobody waits for it once the book is closed. */
+    public static void apply(ChronicleAnswer answer) {
+        if (Minecraft.getInstance().screen instanceof MayorBookScreen book) {
+            book.state.chronicle.arrived(answer);
+        }
+    }
+
+    /** Who could write the chronicle, and what came of handing it over. */
+    public static void apply(ChroniclerAnswer answer) {
+        if (Minecraft.getInstance().screen instanceof MayorBookScreen book) {
+            book.state.chroniclers.arrived(answer);
+        }
     }
 
     static void turnPage() {

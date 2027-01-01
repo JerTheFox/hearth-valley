@@ -458,6 +458,7 @@ class VisitAndReconcileScenariosTest {
         assertEquals(8, stage.friendship.rapport(anna, stage.player.getUUID()));
         assertEquals(-20, stage.bonds.rapport(anna, bert));
         assertNull(sees(stage.player, anna));
+        assertEquals(List.of("reconciled Anna Bert"), Chronicles.village(stage));
     }
 
     @Test
@@ -486,6 +487,7 @@ class VisitAndReconcileScenariosTest {
         answer(stage.player, request, anna, Answer.JOKE);
         answer(stage.player, request, bert, Answer.LISTEN);
         assertEquals(RequestState.DONE, request.state());
+        assertEquals(List.of("reconciled Anna Bert"), Chronicles.village(stage), "the two, not who asked");
         assertEquals("thanks.reconcile", said(sees(stage.player, cora).words()));
     }
 

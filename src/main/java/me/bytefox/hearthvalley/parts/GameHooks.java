@@ -12,6 +12,7 @@ import com.minecolonies.api.eventbus.events.colony.ColonyDeletedModEvent;
 import com.minecolonies.api.eventbus.events.colony.buildings.BuildingConstructionModEvent;
 import com.minecolonies.api.eventbus.events.colony.citizens.CitizenAddedModEvent;
 import com.minecolonies.api.eventbus.events.colony.citizens.CitizenJobChangedModEvent;
+import com.minecolonies.api.entity.citizen.AbstractEntityCitizen;
 import me.bytefox.hearthvalley.ServerSettings;
 import me.bytefox.hearthvalley.advancements.Achievements;
 import me.bytefox.hearthvalley.afterlife.AfterlifeHooks;
@@ -21,6 +22,8 @@ import me.bytefox.hearthvalley.calendar.ColonyCalendar;
 import me.bytefox.hearthvalley.calendar.Evenings;
 import me.bytefox.hearthvalley.calendar.ExchangeDay;
 import me.bytefox.hearthvalley.care.CareHooks;
+import me.bytefox.hearthvalley.chronicle.Raids;
+import me.bytefox.hearthvalley.chronicle.VillageChronicle;
 import me.bytefox.hearthvalley.colony.Colonies;
 import me.bytefox.hearthvalley.colony.ColonyKey;
 import me.bytefox.hearthvalley.data.DataVersions;
@@ -60,6 +63,8 @@ public final class GameHooks {
         bus.addListener((ServerStartingEvent event) -> game.started(event.getServer()));
         Guarded last = new Guarded("The colonies' last news");
         bus.addListener((ServerStoppingEvent event) -> last.run(parts.talks.watch::look));
+        Guarded written = new Guarded("The chronicles' last look");
+        bus.addListener((ServerStoppingEvent event) -> written.run(parts.chronicles.chronicle::look));
         bus.addListener((ServerStoppedEvent event) -> {
             game.stopped();
             parts.clear();
@@ -71,6 +76,11 @@ public final class GameHooks {
         everyTick("Words in passing", parts.talks.barks::tick);
         everyTick("Handing over the book", parts.care.handover::tick);
         everyTick("The colonies' mood", parts.talks.watch::tick);
+        everyTick("The chronicles", server -> {
+            if (server.getTickCount() % VillageChronicle.CHECK_TICKS == 0) {
+                parts.chronicles.chronicle.look();
+            }
+        });
         everyTick("Colony life in the work", parts.talks.life::tick);
         everyTick("Growing up", parts.talks.growing::tick);
         everyTick("Requests", parts.requests.days::tick);
@@ -79,6 +89,14 @@ public final class GameHooks {
         bus.addListener(EventPriority.LOWEST, (LivingDeathEvent event) -> {
             if (!event.getEntity().level().isClientSide()) {
                 kills.run(() -> parts.requests.hunt.died(event.getEntity(), event.getSource()));
+            }
+        });
+        Guarded struck = new Guarded("Who fell in a raid");
+        // Before the mod tells of the death, and one that another mod cancels too: see AfterlifeHooks.
+        bus.addListener(EventPriority.HIGH, true, LivingDeathEvent.class, event -> {
+            if (event.getEntity() instanceof AbstractEntityCitizen citizen && !citizen.level().isClientSide()
+                    && AfterlifeHooks.colonist(citizen.getCitizenData())) {
+                struck.run(() -> parts.chronicles.chronicle.struck(citizen.getCitizenData(), Raids.of(citizen.getCitizenData(), event.getSource())));
             }
         });
         everyTick("The holidays' evenings", server -> {
@@ -160,18 +178,29 @@ public final class GameHooks {
         Guarded founded = new Guarded("What a new colony's news begin from");
         modBus.addListener((FMLCommonSetupEvent event) -> founded.run(() -> IMinecoloniesAPI.getInstance().getEventBus().subscribe(
                 ColonyCreatedModEvent.class, created -> founded.run(() -> parts.talks.watch.remember(created.getColony())))));
+        Guarded begun = new Guarded("A new colony's chronicle");
+        modBus.addListener((FMLCommonSetupEvent event) -> begun.run(() -> IMinecoloniesAPI.getInstance().getEventBus().subscribe(
+                ColonyCreatedModEvent.class, created -> begun.run(() -> parts.chronicles.chronicle.founded(created.getColony())))));
+        // First of all who hear of them: what waits for a dead one is out of a newcomer's place before anybody asks of it.
+        Guarded back = new Guarded("Who is and who isn't back from the dead");
+        modBus.addListener((FMLCommonSetupEvent event) -> back.run(() -> IMinecoloniesAPI.getInstance().getEventBus().subscribe(
+                CitizenAddedModEvent.class, added -> back.run(() -> {
+                    if (added.getCitizen() instanceof ICitizenData citizen) {
+                        parts.people.afterlife.arrived(citizen, added.getSource());
+                    }
+                }))));
+        Guarded settled = new Guarded("Newcomers in the chronicle");
+        modBus.addListener((FMLCommonSetupEvent event) -> settled.run(() -> IMinecoloniesAPI.getInstance().getEventBus().subscribe(
+                CitizenAddedModEvent.class, added -> settled.run(() -> {
+                    if (added.getCitizen() instanceof ICitizenData citizen) {
+                        parts.chronicles.chronicle.arrived(citizen, added.getSource());
+                    }
+                }))));
         // The builder of a new or upgraded building can be thanked for it.
         Guarded built = new Guarded("Praise for a finished building");
         modBus.addListener((FMLCommonSetupEvent event) -> built.run(() -> IMinecoloniesAPI.getInstance().getEventBus().subscribe(
                 BuildingConstructionModEvent.class,
                 done -> built.run(() -> parts.people.occasions.finished(done.getColony(), done.getWorkOrder())))));
-        Guarded resurrected = new Guarded("The undertaker's resurrections");
-        modBus.addListener((FMLCommonSetupEvent event) -> resurrected.run(() -> IMinecoloniesAPI.getInstance().getEventBus().subscribe(
-                CitizenAddedModEvent.class, added -> resurrected.run(() -> {
-                    if (added.getSource() == CitizenAddedModEvent.CitizenAddedSource.RESURRECTED && added.getCitizen() instanceof ICitizenData citizen) {
-                        parts.people.afterlife.resurrected(citizen);
-                    }
-                }))));
         Guarded arrived = new Guarded("Newcomers");
         modBus.addListener((FMLCommonSetupEvent event) -> arrived.run(() -> IMinecoloniesAPI.getInstance().getEventBus().subscribe(
                 CitizenAddedModEvent.class, added -> arrived.run(() -> {

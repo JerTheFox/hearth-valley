@@ -35,6 +35,9 @@ class FeminineLinesTest {
     private static final Pattern MAN = Pattern.compile("(?iu)(?<![а-яё])я (?:(?:не|бы|уже|и|ещё|так|сам|сначала) ){0,2}(?:[а-яё]{2,}(?:ал|ял|ел|ил|ыл|ул|ол|ёл|лся)|[а-яё]*(?:мог|нёс|шёл)|ел|рад|готов|должен|сам)(?![а-яё])");
     private static final Pattern WOMAN = Pattern.compile("(?iu)(?<![а-яё])я (?:(?:не|бы|уже|и|ещё|так|сама|сначала) ){0,2}(?!сначала)(?:[а-яё]{2,}(?:ла|лась)|рада|готова|должна|сама)(?![а-яё])");
 
+    /** Pairs that share no stem: who a parent is, and a vowel that comes and goes. */
+    private static final Map<String, String> PAIRS = Map.of("папа", "мама", "папой", "мамой", "отцом", "матерью", "сжёг", "сожгла");
+
     private final Language before = Language.getInstance();
     private final LineBook book = LineBook.bundled();
 
@@ -157,6 +160,8 @@ class FeminineLinesTest {
     void aSlipInAFormIsCaught() {
         assertTrue(sameButForEndings("Я пришёл сам, должен был.", "Я пришла сама, должна была."));
         assertTrue(sameButForEndings("Нашёл один и принёс. Боялся!", "Нашла одна и принесла. Боялась!"));
+        assertTrue(sameButForEndings("Я стал папой.", "Я стала мамой."));
+        assertFalse(sameButForEndings("Я стал папой.", "Я стала мама."), "another case");
         assertFalse(sameButForEndings("Я устал.", "Я устал."), "nothing changed");
         assertFalse(sameButForEndings("Я устал за день.", "Я устала."), "a word lost");
         assertFalse(sameButForEndings("Я устал за день.", "Я утомилась за вечер."), "another word");
@@ -233,7 +238,7 @@ class FeminineLinesTest {
             while (shared < Math.min(his1.length(), hers1.length()) && his1.charAt(shared) == hers1.charAt(shared)) {
                 shared++;
             }
-            boolean stem = shared >= Math.max(1, Math.min(his1.length(), hers1.length()) / 2);
+            boolean stem = shared >= Math.max(1, Math.min(his1.length(), hers1.length()) / 2) || hers1.equals(PAIRS.get(his1));
             if (!his[i].equals(hers[i]) && (!stem || !his[i].replace(his1, "").equals(hers[i].replace(hers1, "")))) {
                 return false;
             }

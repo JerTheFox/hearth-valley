@@ -95,6 +95,45 @@ public final class ColonyCalendar {
         data.forget(colony);
     }
 
+    /** Who a dead colonist is among the departed, for as long as they are remembered by name; empty for the living. */
+    public Optional<UUID> departedId(com.minecolonies.api.colony.ICitizenData dead) {
+        CalendarData.Clock clock = data.existing(ColonyKey.of(dead.getColony()));
+        String citizen = me.bytefox.hearthvalley.colony.Citizens.key(dead);
+        return clock == null ? Optional.empty() : clock.departed.stream().filter(one -> one.citizen.equals(citizen)).map(one -> one.id).findFirst();
+    }
+
+    /** The birthday of one of the departed as a day of the year, -1 if the colony no longer knows it. */
+    public int birthday(ColonyKey colony, UUID departed) {
+        CalendarData.Clock clock = data.existing(colony);
+        return clock == null ? -1 : clock.departed.stream().filter(one -> one.id.equals(departed)).mapToInt(one -> one.born).findFirst().orElse(-1);
+    }
+
+    /** All that is known of the colony's past; it only reads. */
+    public KnownPast knownPast(ColonyKey colony) {
+        CalendarData.Clock clock = data.existing(colony);
+        java.util.List<KnownPast.Dead> dead = clock == null ? java.util.List.of() : clock.departed.stream()
+                .map(one -> new KnownPast.Dead(one.id, one.citizen, one.name, one.job, one.born, one.day, one.candle)).toList();
+        Map<String, CalendarData.Settled> all = data.settled(colony);
+        Map<String, KnownPast.Came> came = new java.util.TreeMap<>();
+        Map<String, Integer> guessed = new java.util.TreeMap<>();
+        all.forEach((citizen, settled) -> {
+            if (settled.guessed()) {
+                guessed.put(citizen, settled.day());
+            } else {
+                came.put(citizen, new KnownPast.Came(settled.day(), settled.grown()));
+            }
+        });
+        return new KnownPast(came, dead, chronicle(colony).stream().flatMap(entry -> day(entry).stream()
+                .mapToObj(day -> new KnownPast.Held(day, entry.event(), entry.names()))).toList(), guessed);
+    }
+
+    /** The calendar day of what a holiday is remembered for; empty for a holiday this server doesn't have, or no real year. */
+    private java.util.OptionalInt day(Chronicle.Entry entry) {
+        CalendarTable settings = table.get();
+        return entry.year() < 1 ? java.util.OptionalInt.empty() : settings.holidays().stream().filter(one -> one.id().equals(entry.holiday()))
+                .mapToInt(one -> (entry.year() - 1) * settings.yearDays() + one.season() * settings.seasonDays() + one.day() - 1).findFirst();
+    }
+
     CalendarData data() {
         return data;
     }

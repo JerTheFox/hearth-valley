@@ -37,6 +37,8 @@ public final class LiveRuns {
 
     /** What the client asks for in the chat: the server's time this many times faster than the game's. */
     static final String PACE = "[live run] pace ";
+    /** The client wants seasons of so many days in the server's calendar.json. */
+    static final String SEASON_DAYS = "[live run] season days ";
 
     private static int waited;
     private static boolean ready;
@@ -158,7 +160,7 @@ public final class LiveRuns {
                         GiftCheck.give(player, colonist, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.CAKE)));
             }
             case "festivals", "festivals-again", "bouquet", "bouquet-again", "tournament", "tournament-again", "founding", "founding-again",
-                    "remembrance", "remembrance-again", "exchange", "exchange-again", "pair" -> {
+                    "remembrance", "remembrance-again", "exchange", "exchange-again", "pair", "memories" -> {
                 if (run().equals("pair")) {
                     PairSetup.start(player, colony);
                 }
@@ -200,11 +202,17 @@ public final class LiveRuns {
             case "admin" -> {
                 // Sam is of the colony, an officer even, but no operator.
                 PairSetup.start(player, colony);
+                me.bytefox.hearthvalley.api.HearthValleyApi.events().on(me.bytefox.hearthvalley.api.event.ChroniclerChanged.class,
+                        changed -> report("another mod hears: {} writes the chronicle", changed.citizen().getName()));
                 server.getPlayerList().deop(server.getPlayerList().getPlayerByName(PairSetup.OTHER).getGameProfile());
             }
             case "heights" -> ongoing = HeightCheck.start(player, colony);
             case "gender" -> ongoing = GenderSetup.start(player, colony);
             case "delete" -> ongoing = DeleteCheck.start(player, colony);
+            case "chronicle", "chronicle-again" -> ongoing = ChronicleCheck.start(player, colony);
+            case "chronicler", "chronicler-again" -> ongoing = ChroniclerCheck.start(player, colony);
+            case "old-village-past" -> ongoing = OldVillagePast.start(player, colony);
+            case "old-village", "old-village-again", "old-village-lost", "old-village-new" -> ongoing = OldVillageCheck.start(player, colony);
             case "resurrect" -> ongoing = ResurrectCheck.start(player, colony);
             case "load" -> ongoing = LoadCheck.start(player, colony);
             case "exchange-day" -> ongoing = BoxCheck.Day.start(player, colony);
@@ -265,7 +273,7 @@ public final class LiveRuns {
                 ongoing = RequestSetup.start(player, colony);
             }
             case "achievements", "achievements-again" -> ongoing = RequestSetup.start(player, colony);
-            case "request-page" -> {
+            case "request-page", "chronicle-page", "chronicler-page", "person-past", "season-length", "season-length-again" -> {
                 player.getInventory().setItem(player.getInventory().selected,
                         new net.minecraft.world.item.ItemStack(me.bytefox.hearthvalley.book.MayorBookItem.BOOK.get()));
                 ongoing = RequestSetup.start(player, colony);
@@ -281,6 +289,19 @@ public final class LiveRuns {
         }
         // One player, but for the run of two.
         players.forEach(one -> one.sendSystemMessage(Component.literal(READY + colony.getID() + "|" + colony.getName())));
+    }
+
+    /** The administrator's edit of the file. */
+    private static void seasonDays(String days) {
+        java.nio.file.Path file = net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get().resolve("hearthvalley/content/calendar.json");
+        try {
+            String text = java.nio.file.Files.readString(file);
+            String edited = text.replaceFirst("\"seasonDays\":\\s*\\d+", "\"seasonDays\": " + Integer.parseInt(days));
+            java.nio.file.Files.writeString(file, edited);
+            report("seasons of {} days in {}", days, file);
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
     }
 
     @SubscribeEvent
@@ -320,6 +341,9 @@ public final class LiveRuns {
             event.setCanceled(true);
         } else if (!run().isEmpty() && event.getRawText().startsWith(PACE)) {
             pace(event.getPlayer().server, Integer.parseInt(event.getRawText().substring(PACE.length())));
+            event.setCanceled(true);
+        } else if (!run().isEmpty() && event.getRawText().startsWith(SEASON_DAYS)) {
+            seasonDays(event.getRawText().substring(SEASON_DAYS.length()));
             event.setCanceled(true);
         } else if (run().equals("news") && event.getRawText().equals(NewsSetup.LEAVE)) {
             NewsSetup.leave(event.getPlayer());

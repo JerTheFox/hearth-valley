@@ -42,6 +42,8 @@ public final class LiveRunsClient {
     static int frames;
     private static int colonyId = -1;
     private static String colony;
+    /** Ticks since the chronicle was told in the chat, 0 before. */
+    private static int told;
     private static int ticks;
     private static boolean done;
     private static WindowsSpike windows;
@@ -58,9 +60,14 @@ public final class LiveRunsClient {
     private static CalendarCheck calendar;
     private static MoodCheck moods;
     private static StarsCheck stars;
+    private static MemoryCheck memories;
     private static NewsCheck news;
     private static BookHelpCheck bookHelp;
     private static RequestPageCheck requestPage;
+    private static ChroniclePageCheck chroniclePage;
+    private static ChroniclerPageCheck chroniclerPage;
+    private static SeasonLengthCheck seasonLength;
+    private static PersonPastCheck personPast;
     private static AchievementCheck achievements;
     private static DebugCheck debug;
     private static AdminCheck admin;
@@ -103,6 +110,8 @@ public final class LiveRunsClient {
         } else if (text.startsWith(HelpView.TELL)) {
             HELP.tell(text.substring(HelpView.TELL.length()));
             event.setCanceled(true);
+        } else if (LiveRuns.run().startsWith("chronicle") && text.contains(", year 1, season 1") || text.startsWith(ChroniclerCheck.WORDS)) {
+            told = 1;
         } else if (text.startsWith(CareCheck.LETTERS)) {
             // An id that isn't theirs or is taken already does nothing on the server.
             for (int id = 0; id < 100; id++) {
@@ -196,6 +205,24 @@ public final class LiveRunsClient {
                 done = toasts.tick(minecraft);
             }
             case "help", "help-again" -> HELP.tick(minecraft);
+            // The server plays it all; the client takes a picture of what the commands answered.
+            case "chronicle", "chronicle-again" -> {
+                if (told > 0 && ++told == 20) {
+                    shot(minecraft, "live-" + LiveRuns.run());
+                }
+            }
+            case "chronicler", "old-village", "old-village-new" -> {
+                if (told > 0) {
+                    switch (++told) {
+                        case 10 -> Scenes.language(minecraft, "en_us");
+                        case 20 -> shot(minecraft, "live-" + LiveRuns.run() + "-en");
+                        case 22 -> Scenes.language(minecraft, "ru_ru");
+                        case 30 -> shot(minecraft, "live-" + LiveRuns.run() + "-ru");
+                        default -> {
+                        }
+                    }
+                }
+            }
             case "care" -> {
                 // The server plays it all; the client takes pictures of the guard's line.
                 HELP.tick(minecraft);
@@ -236,6 +263,22 @@ public final class LiveRunsClient {
                 bookHelp = bookHelp == null ? new BookHelpCheck(LiveRuns.run().endsWith("-again")) : bookHelp;
                 done = bookHelp.tick();
             }
+            case "chronicle-page" -> {
+                chroniclePage = chroniclePage == null ? new ChroniclePageCheck(() -> colonistId) : chroniclePage;
+                done = chroniclePage.tick();
+            }
+            case "chronicler-page" -> {
+                chroniclerPage = chroniclerPage == null ? new ChroniclerPageCheck(() -> colonistId) : chroniclerPage;
+                done = chroniclerPage.tick();
+            }
+            case "season-length", "season-length-again" -> {
+                seasonLength = seasonLength == null ? new SeasonLengthCheck(() -> colonistId, LiveRuns.run().endsWith("-again")) : seasonLength;
+                done = seasonLength.tick();
+            }
+            case "person-past" -> {
+                personPast = personPast == null ? new PersonPastCheck(() -> colonistId) : personPast;
+                done = personPast.tick();
+            }
             case "request-page" -> {
                 requestPage = requestPage == null ? new RequestPageCheck(() -> colonistId) : requestPage;
                 done = requestPage.tick();
@@ -247,6 +290,10 @@ public final class LiveRunsClient {
             case "news", "news-again" -> {
                 news = news == null ? new NewsCheck(colonyId, LiveRuns.run().endsWith("-again")) : news;
                 done = news.tick();
+            }
+            case "memories" -> {
+                memories = memories == null ? new MemoryCheck(colonyId) : memories;
+                done = memories.tick();
             }
             case "stars" -> {
                 stars = stars == null ? new StarsCheck() : stars;

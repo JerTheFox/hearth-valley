@@ -31,6 +31,7 @@ final class AdminCheck {
         scene("colonists", this::colonists, () -> { });
         scene("village", this::village, () -> { });
         scene("calendar", this::calendar, () -> { });
+        scene("chronicle", this::chronicle, () -> { });
         scene("requests", this::requests, () -> { });
         scene("another", this::another, this::given);
     }
@@ -158,6 +159,38 @@ final class AdminCheck {
         type("hearthvalley holiday gift_exchange", "; holiday gift_exchange;");
         type("hearthvalley festival box", "The box is yours");
         read("all", 0);
+    }
+
+    /** What is between a colonist and the player is left out, and it is there: a friendship of 100 writes it down. */
+    private void chronicle() {
+        people();
+        type("hearthvalley friendship <one> 100", ": friendship 100, ");
+        type("hearthvalley chronicler", " writes the chronicle");
+        type("hearthvalley chronicler <two>", " writes the chronicle now");
+        type("hearthvalley chronicler <one>", " writes the chronicle now");
+        type("hearthvalley chronicler <one>", " writes the chronicle already");
+        // Whichever of the two had it to begin with, another day the change is told.
+        type("hearthvalley calendar set winter 1", "winter 1");
+        clear();
+        type("hearthvalley chronicler <two>", " writes the chronicle now");
+        type("hearthvalley calendar set winter 2", "winter 2");
+        clear();
+        type("hearthvalley chronicle past <one>", "'s past:");
+        type("hearthvalley chronicle", ", the chronicle of year 1");
+        type("hearthvalley chronicle 50", ": nothing of year 50, the chronicle has years 1 to 1");
+        steps.add(() -> {
+            steps.chat().forEach(line -> LiveRunsClient.report("chronicle: {}", line.replace('\n', '|')));
+            if (steps.chat().stream().noneMatch(line -> line.contains("'s past:") && line.contains(" took over the chronicle"))
+                    || steps.chat().stream().noneMatch(line -> line.contains(" as chronicler. "))) {
+                steps.fail("the new chronicler isn't told of: " + steps.chat());
+            }
+            if (steps.chat().stream().anyMatch(line -> line.contains("best friends") || line.contains("hearthvalley."))) {
+                steps.fail("private or without words: " + steps.chat());
+            }
+            return true;
+        });
+        read("all", 0);
+        read("start", 100);
     }
 
     private void requests() {

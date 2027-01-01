@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.function.Consumer;
 
 import com.minecolonies.api.colony.ICitizenData;
 import me.bytefox.hearthvalley.api.ColonistVoice;
@@ -68,7 +69,7 @@ public final class Speech {
                     found -> sayLine(found.citizen(), found.players(), line, then), then));
             return;
         }
-        speak(citizen, to, line, true, then);
+        speak(citizen, to, line, true, shown -> then.run());
     }
 
     /** The remark they are typing won't come: the dots go too, for all who saw them. */
@@ -77,11 +78,16 @@ public final class Speech {
         Optional.ofNullable(typing.remove(key)).flatMap(Who::find).ifPresent(found -> output.typing(found.citizen(), found.players(), false));
     }
 
-    /** A remark in passing to the players nearby, in the voice the first of them would hear. */
-    public void remark(ICitizenData citizen, List<ServerPlayer> nearby, String occasion, Object... args) {
-        if (!nearby.isEmpty()) {
-            voice.line(citizen, nearby.get(0).getUUID(), occasion, args).ifPresent(line -> remarkLine(citizen, nearby, line));
-        }
+    /** A remark in passing to the players nearby, in the voice the first of them would hear; the ticks until it shows, or -1 if it won't. */
+    public long remark(ICitizenData citizen, List<ServerPlayer> nearby, String occasion, Object... args) {
+        return remarkThen(citizen, nearby, shown -> {
+        }, occasion, args);
+    }
+
+    /** The same; if they begin to type it, {@code ended} hears whether it shows once it is typed. */
+    public long remarkThen(ICitizenData citizen, List<ServerPlayer> nearby, Consumer<Boolean> ended, String occasion, Object... args) {
+        return nearby.isEmpty() ? -1 : voice.line(citizen, nearby.get(0).getUUID(), occasion, args)
+                .map(line -> remarkLine(citizen, nearby, line, ended)).orElse(-1L);
     }
 
     /**
@@ -89,6 +95,11 @@ public final class Speech {
      * colonist is busy, or nobody near may hear another remark now.
      */
     public long remarkLine(ICitizenData citizen, List<ServerPlayer> nearby, Component line) {
+        return remarkLine(citizen, nearby, line, shown -> {
+        });
+    }
+
+    private long remarkLine(ICitizenData citizen, List<ServerPlayer> nearby, Component line, Consumer<Boolean> ended) {
         long now = pacer.now();
         if (!airtime.free(Citizens.key(citizen), now)) {
             return -1;
@@ -99,8 +110,7 @@ public final class Speech {
             return -1;
         }
         airtime.heard(may, now);
-        return speak(citizen, audience, line, false, () -> {
-        });
+        return speak(citizen, audience, line, false, ended);
     }
 
     /** A written remark that starts after a while (an answer to a catchphrase), if the colonist and players are still there. */
@@ -135,7 +145,7 @@ public final class Speech {
         } else if (!airtime.free(key, pacer.now())) {
             return -1;
         }
-        return speak(citizen, nearby, line.get(), false, () -> {
+        return speak(citizen, nearby, line.get(), false, shown -> {
         }) + Pacing.shownTicks(length(line.get()));
     }
 
@@ -152,8 +162,10 @@ public final class Speech {
     /**
      * The colonist types, then the line shows. Only ids wait for it: the colonist and the players are found again when
      * it's typed, and a colonist who died or left, or players who left, have nothing said.
+     *
+     * @param ended whether it showed, when it is typed or would have been
      */
-    private long speak(ICitizenData citizen, List<ServerPlayer> audience, Component line, boolean personal, Runnable then) {
+    private long speak(ICitizenData citizen, List<ServerPlayer> audience, Component line, boolean personal, Consumer<Boolean> ended) {
         output.typing(citizen, audience, true);
         long ticks = Pacing.typingTicks(length(line));
         String key = Citizens.key(citizen);
@@ -161,12 +173,19 @@ public final class Speech {
         Who who = Who.of(citizen, audience);
         typing.put(key, who);
         pacer.after(ticks, () -> {
-            who.find().filter(found -> airtime.current(key, token)).ifPresent(found -> {
-                typing.remove(key, who);
-                output.line(found.citizen(), found.players(), line, personal);
-                events.post(new ColonistSpoke(found.citizen(), found.players().stream().map(ServerPlayer::getUUID).toList(), line, personal));
-            });
-            then.run();
+            boolean shown = false;
+            try {
+                Who.Found found = who.find().filter(one -> airtime.current(key, token)).orElse(null);
+                if (found != null) {
+                    typing.remove(key, who);
+                    output.line(found.citizen(), found.players(), line, personal);
+                    shown = true;
+                    events.post(new ColonistSpoke(found.citizen(), found.players().stream().map(ServerPlayer::getUUID).toList(), line, personal));
+                }
+            } finally {
+                // Whoever waits for the line hears of it even if it couldn't be shown.
+                ended.accept(shown);
+            }
         });
         return ticks;
     }

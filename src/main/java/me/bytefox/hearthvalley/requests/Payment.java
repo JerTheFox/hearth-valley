@@ -7,10 +7,13 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 import me.bytefox.hearthvalley.HearthValley;
+import me.bytefox.hearthvalley.SettingNames;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.common.TranslatableEnum;
 
 /**
  * What requests are paid in. Every sum is reckoned in emeralds; with Create: Numismatics it is paid in its coins, the
@@ -18,9 +21,14 @@ import net.minecraft.world.item.Items;
  */
 public final class Payment {
     /** The server's choice. */
-    public enum Currency {
+    public enum Currency implements TranslatableEnum {
         /** Coins if there are any, emeralds otherwise. */
-        AUTO, EMERALD, NUMISMATICS
+        AUTO, EMERALD, NUMISMATICS;
+
+        @Override
+        public Component getTranslatedName() {
+            return SettingNames.of("currency", this);
+        }
     }
 
     /** @param spurs how many spurs, the smallest coin, an emerald is worth */

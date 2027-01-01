@@ -8,14 +8,17 @@ import java.util.function.Predicate;
 import com.minecolonies.api.colony.ICitizenData;
 import me.bytefox.hearthvalley.afterlife.Afterlife;
 import me.bytefox.hearthvalley.api.event.CitizenCameBack;
+import me.bytefox.hearthvalley.api.event.ColonyDeleted;
 import me.bytefox.hearthvalley.api.event.FriendshipLevelReached;
 import me.bytefox.hearthvalley.api.event.TasteLearned;
 import me.bytefox.hearthvalley.colony.Citizens;
+import me.bytefox.hearthvalley.colony.ColonyKey;
 import me.bytefox.hearthvalley.events.ModEvents;
 
 /**
  * What is new in a player's book since they last looked: tastes just learned and a friendship grown a level, each with a
- * star. Opening the colonist's page makes it old, and so do {@link #DAYS} days the player plays. Server thread only.
+ * star. Opening the colonist's page makes it old, and so do {@link #DAYS} days the player plays. Also how far they have
+ * read the chronicle, whose star waits for them however long it takes. Server thread only.
  */
 public final class BookNews {
     /** The mark of a friendship grown a level, among the tastes' item ids. */
@@ -29,6 +32,7 @@ public final class BookNews {
         events.on(TasteLearned.class, learned -> data.add(key(learned.citizen(), learned.player()), learned.item()));
         events.on(FriendshipLevelReached.class, reached -> data.add(key(reached.citizen(), reached.player()), LEVEL));
         events.on(CitizenCameBack.class, back -> data.move(back.before(), back.after()));
+        events.on(ColonyDeleted.class, deleted -> data.forget(deleted.colony()));
         afterlife.onForget(gone -> data.removeIf(gone));
         afterlife.onPark((from, to) -> data.move(from, to));
     }
@@ -52,6 +56,20 @@ public final class BookNews {
     /** The player looked at it: an item id, or {@link #LEVEL}. */
     public void seen(ICitizenData citizen, UUID player, String what) {
         data.remove(key(citizen, player), what);
+    }
+
+    /** Seasons are this long: for what was saved as seasons, before days were. */
+    public void seasonDays(int days) {
+        data.seasonDays(days);
+    }
+
+    /** The last day of the last season whose end the player has read of in the colony's chronicle; -1 for none. */
+    int read(ColonyKey colony, UUID player) {
+        return data.read(Citizens.key(colony.toString(), player));
+    }
+
+    void read(ColonyKey colony, UUID player, int day) {
+        data.read(Citizens.key(colony.toString(), player), day);
     }
 
     /** A new game day: what is new to those who played the day that ended is a day older; for the others it waits. */

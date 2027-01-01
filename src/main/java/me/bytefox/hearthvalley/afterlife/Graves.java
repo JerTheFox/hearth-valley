@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -25,7 +26,7 @@ public final class Graves {
     /** How long a dead colonist's data waits: five game days. */
     public static final long KEEP_TICKS = 5 * 24000L;
 
-    /** @param namesakes the ids of those of the same name who lived in the colony then: they are not the dead one come back */
+    /** @param namesakes the ids of those of the same name who lived in the colony then or came to it since: they are not the dead one come back */
     private record Grave(String name, long diedAt, Set<Integer> namesakes) {
     }
 
@@ -72,6 +73,21 @@ public final class Graves {
         }
         return graves.entrySet().stream().filter(entry -> Citizens.isIn(entry.getKey(), colony) && entry.getValue().name().equals(name)
                 && may.test(entry.getValue())).max(Comparator.comparingLong(entry -> entry.getValue().diedAt())).map(Map.Entry::getKey);
+    }
+
+    /** This living colonist has come to the colony by themselves: of the dead of their name they are none. Whether there are any. */
+    public boolean stranger(ColonyKey colony, int id, String name) {
+        boolean any = false;
+        for (Map.Entry<String, Grave> entry : graves.entrySet()) {
+            Grave grave = entry.getValue();
+            if (Citizens.isIn(entry.getKey(), colony) && grave.name().equals(name)) {
+                Set<Integer> namesakes = new HashSet<>(grave.namesakes());
+                namesakes.add(id);
+                entry.setValue(new Grave(name, grave.diedAt(), Set.copyOf(namesakes)));
+                any = true;
+            }
+        }
+        return any;
     }
 
     /** The keys of the colony's graves. */
